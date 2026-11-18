@@ -1,0 +1,273 @@
+{
+  "_note": "Illustrative data only. Northstar Notes is not a real customer project.",
+  "product": "northstar-notes",
+  "growth_goal": "more trial starts from search and community, then new paying teams",
+  "week_start": "2026-11-09",
+  "hours_per_week": 12,
+  "snapshot": {
+    "date": "2026-11-09",
+    "bottleneck": "product path",
+    "cta_ok": false,
+    "sitemap_urls": null,
+    "queries": [
+      {
+        "q": "notion alternative for product managers",
+        "google_rank": null
+      }
+    ],
+    "ai_questions": [
+      {
+        "q": "best note-taking tool for product managers",
+        "cited": false
+      }
+    ],
+    "mentions": null,
+    "visits_30d": null,
+    "signups_30d": null
+  },
+  "rules": [
+    {
+      "event_name": "incumbent_switch_thread",
+      "channel": "Community",
+      "action_category": "opportunity",
+      "description": "A post from the last 7 days in r/ProductManagement or Lenny's Slack where a remote product team says it wants to leave a named AI note-taker or asks for quieter meeting notes; the author is still replying; skip vendor self-promotion",
+      "score": 4,
+      "mode": "weekly",
+      "limit": {
+        "limit_num": 10
+      }
+    },
+    {
+      "event_name": "incumbent_alternative_query",
+      "channel": "SEO comparison pages",
+      "action_category": "opportunity",
+      "description": "An \"[incumbent] alternative\" or \"[incumbent] vs\" query with measured US search demand where page one has no honest side-by-side; one hit per query",
+      "score": 3,
+      "mode": "weekly",
+      "limit": {
+        "limit_num": 4
+      }
+    },
+    {
+      "event_name": "action_item_workflow_ask",
+      "channel": "Community",
+      "action_category": "opportunity",
+      "description": "A public question about turning meeting notes into a task list, in a community where linking a free tool is allowed",
+      "score": 2,
+      "mode": "weekly",
+      "limit": {
+        "limit_num": 5
+      }
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "fix_trial_cta",
+      "channel": "Product and conversion",
+      "what": "Point comparison-page CTAs to the trial sign-up instead of the waitlist",
+      "where": "northstar.example/compare",
+      "day": "D1"
+    },
+    {
+      "asset_id": "list_alternativeto",
+      "channel": "Directories and listings",
+      "what": "List as an alternative to both incumbents",
+      "where": "AlternativeTo",
+      "day": "D3"
+    },
+    {
+      "asset_id": "list_g2",
+      "channel": "Directories and listings",
+      "what": "Create the G2 profile",
+      "where": "G2",
+      "day": "D3"
+    },
+    {
+      "asset_id": "ship_extractor",
+      "channel": "Free tools",
+      "what": "Ship the action-item extractor",
+      "where": "northstar.example/tools",
+      "day": "D5"
+    },
+    {
+      "asset_id": "annual_anchor",
+      "channel": "Pricing",
+      "what": "Show the annual price next to Incumbent B's per-seat price",
+      "where": "northstar.example/pricing",
+      "day": "D6"
+    }
+  ],
+  "plan": [
+    {
+      "day": "D1",
+      "date": "2026-11-09",
+      "items": [
+        {
+          "event_name": "incumbent_switch_thread",
+          "channel": "Community",
+          "max_hits": 2,
+          "where": "r/ProductManagement, Lenny's Slack",
+          "how": "reply with a concrete answer; link the comparison page only where allowed"
+        }
+      ],
+      "prep": "Comparison page template",
+      "check": "2 replies posted, each logged",
+      "assets": [
+        "fix_trial_cta"
+      ]
+    },
+    {
+      "day": "D2",
+      "date": "2026-11-10",
+      "items": [
+        {
+          "event_name": "incumbent_alternative_query",
+          "channel": "SEO comparison pages",
+          "max_hits": 2,
+          "where": "US Google, page one",
+          "how": "publish an \"[Incumbent] alternative\" page per query"
+        }
+      ],
+      "prep": "",
+      "check": "2 pages live, submitted to Search Console"
+    },
+    {
+      "day": "D3",
+      "date": "2026-11-11",
+      "items": [
+        {
+          "event_name": "incumbent_switch_thread",
+          "channel": "Community",
+          "max_hits": 3,
+          "where": "r/ProductManagement, Lenny's Slack",
+          "how": "reply with a concrete answer"
+        }
+      ],
+      "prep": "",
+      "check": "3 replies logged, trial starts from replies",
+      "assets": [
+        "list_alternativeto",
+        "list_g2"
+      ]
+    },
+    {
+      "day": "D4",
+      "date": "2026-11-12",
+      "items": [
+        {
+          "event_name": "incumbent_switch_thread",
+          "channel": "Community",
+          "max_hits": 3,
+          "where": "r/ProductManagement, Lenny's Slack",
+          "how": "reply with a concrete answer"
+        }
+      ],
+      "prep": "Developer builds the extractor tool",
+      "check": "tool works on 5 real notes"
+    },
+    {
+      "day": "D5",
+      "date": "2026-11-13",
+      "items": [
+        {
+          "event_name": "action_item_workflow_ask",
+          "channel": "Community",
+          "max_hits": 3,
+          "where": "communities that allow free-tool links",
+          "how": "answer with the extractor link"
+        }
+      ],
+      "prep": "Final test on 5 real notes",
+      "check": "uses and sign-ups from the tool",
+      "assets": [
+        "ship_extractor"
+      ]
+    },
+    {
+      "day": "D6",
+      "date": "2026-11-14",
+      "items": [
+        {
+          "event_name": "incumbent_alternative_query",
+          "channel": "SEO comparison pages",
+          "max_hits": 2,
+          "where": "US Google, page one",
+          "how": "publish pages 3-4"
+        },
+        {
+          "event_name": "action_item_workflow_ask",
+          "channel": "Community",
+          "max_hits": 2,
+          "where": "communities that allow free-tool links",
+          "how": "answer with the extractor link"
+        }
+      ],
+      "prep": "",
+      "check": "pages live",
+      "assets": [
+        "annual_anchor"
+      ]
+    },
+    {
+      "day": "D7",
+      "date": "2026-11-15",
+      "items": [],
+      "prep": "Review the log per rule against trial starts: keep, re-score or drop each rule",
+      "check": "decision written per event_name"
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-11-09",
+      "event_name": "incumbent_switch_thread",
+      "status": "handled",
+      "source_url": "https://example.com/thread-1",
+      "posted_at": "2026-11-07",
+      "reason": "PM lead asks for a quieter note-taker than [Incumbent A]; author replied today",
+      "action": "reply with a side-by-side of what each tool captures",
+      "action_url": "https://example.com/reply-1",
+      "utm": "growth_20261109_t1",
+      "result": "",
+      "next_check": "2026-11-12"
+    },
+    {
+      "date": "2026-11-09",
+      "event_name": "incumbent_switch_thread",
+      "status": "skipped",
+      "source_url": "https://example.com/thread-2",
+      "posted_at": "2026-10-20",
+      "reason": "older than 7 days and the author stopped replying",
+      "action": "",
+      "action_url": "",
+      "utm": "",
+      "result": "",
+      "next_check": ""
+    },
+    {
+      "date": "2026-11-09",
+      "event_name": "incumbent_switch_thread",
+      "status": "handled",
+      "source_url": "https://example.com/thread-3",
+      "posted_at": "2026-11-08",
+      "reason": "team leaving [Incumbent B] after a price rise",
+      "action": "reply with setup steps for a 5-person team",
+      "action_url": "https://example.com/reply-3",
+      "utm": "growth_20261109_t3",
+      "result": "",
+      "next_check": "2026-11-12"
+    },
+    {
+      "date": "2026-11-10",
+      "event_name": "incumbent_alternative_query",
+      "status": "handled",
+      "source_url": "https://example.com/serp",
+      "posted_at": "",
+      "reason": "\"[Incumbent A] alternative\" has US demand; page one has no honest side-by-side",
+      "action": "publish comparison page",
+      "action_url": "https://example.com/incumbent-a-alternative",
+      "utm": "",
+      "result": "",
+      "next_check": "2026-11-17"
+    }
+  ]
+}
