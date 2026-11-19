@@ -12,9 +12,13 @@ the agent drafts the posts, prepares the materials and reads the results.
 ## Stage A — 自有账号现状 (in `brief.md`)
 
 For every platform where the product or founder has, or could reasonably have, an
-account, write one row. Open the profile yourself (`fetch_url`, `creator_lookup
-x_profile` / `xiaohongshu_search` / `tiktok_creator`, `browser_guidance` when the
-page needs a login); never guess numbers.
+account, write one row. Actually review the account: open the profile when you
+can, and use a readable bio, pinned post or recent visible posts. Prefer OpenNomos
+tools when they are available (`fetch_url`, `creator_lookup x_profile` /
+`xiaohongshu_search` / `tiktok_creator`); otherwise use public pages, platform
+search, or your own browser. Call `browser_guidance` only if you already tried
+OpenNomos `fetch_url` and it failed. Never guess numbers. Listing a URL without
+opening it or trying an equivalent public path is not a review.
 
 | Field | What to write |
 |-------|---------------|
@@ -22,7 +26,7 @@ page needs a login); never guess numbers.
 | 规模 | followers / subscribers / members, with the date checked |
 | 最近 30 天 | posts in the last 30 days and the dates of the last 3 |
 | 互动 | typical replies, reposts, likes or views on recent posts (a range, not an average you computed from 2 posts) |
-| 表现最好的内容 | the 1–3 recent posts that did best, with links, and what they have in common (format, topic, hook) |
+| 表现最好的内容 | the recent posts that did best, with links when they could be read, and what they have in common (format, topic, hook) |
 | 账号底子 | bio, pinned post, avatar/banner, link in bio, UTM on that link: what is missing or wrong |
 | 判断 | one sentence: keep as main account, light cadence, fix first, or open (and why) |
 
@@ -30,6 +34,9 @@ page needs a login); never guess numbers.
   whether opening one is worth it. Opening an account is the user's call, recorded as
   a 待确认 item.
 - If an account cannot be read, say so in the row; mark numbers `null`, not 0.
+  A missing follower count or incomplete 30-day history does not block Stage A;
+  write the unknown and whether it changes the 判断. Do not claim every
+  platform can be read, and do not invent activity or inactivity from unread data.
 - Note which accounts the user can post from and who writes or films (from the
   resources question). This decides formats, not whether a channel appears.
 
@@ -40,13 +47,15 @@ own-subreddit or profile posts, Indie Hackers posts, blog, newsletter, YouTube,
 short video, 小红书, 公众号, 即刻, and so on), add a `### 自有发布` block next to the
 growth plays:
 
-- **适合发什么**: 2–5 content types that fit this channel and this ICP (build log
-  with numbers, before/after demo clip, teardown thread, tutorial, customer story,
-  changelog note, opinion on a category moment). One line each, with why.
-- **参照**: 2–5 real posts from lookalike or competitor accounts that did well
-  here, each with link, date and the visible engagement. Say what made them work.
-  Find them with `search_signals x` / `reddit` / `xiaohongshu`, `creator_lookup`, and
-  `search_signals web` + `site:` queries.
+- **适合发什么**: content types that fit this channel and this ICP (for example a
+  build log with numbers, before/after demo clip, teardown thread, tutorial,
+  customer story, changelog note, opinion on a category moment). One line each,
+  with why. Real examples when you have them; no fixed count.
+- **参照**: real posts from lookalike or competitor accounts that did well here,
+  when you have them, each with link, date and the visible engagement. Say what
+  made them work. If you do not have them yet, say so — complete these for 做
+  channels in Stage B. Prefer OpenNomos `search_signals` / `creator_lookup` when
+  MCP is available; otherwise use public platform search and `site:` queries.
 - **节奏与时间**: a suggested cadence and posting window. Base the window on the
   account's own best posts if it has data, otherwise on when the ICP's region is
   awake and the reference posts went out; label it `待验证` until the account's own
@@ -56,7 +65,9 @@ growth plays:
   platform's or community's own pages.
 
 Content ideas that keep recurring become themes in Stage B; one-off pieces (a launch
-thread, a pinned post rewrite) are `assets`.
+thread, a pinned post rewrite) are `assets`. For channels marked 做, Stage B is
+where you add any missing real reference posts, a copy-paste template when there
+is one, and the executable content calendar.
 
 ## Stage B — 内容日历 (weekly playbook + plan JSON)
 

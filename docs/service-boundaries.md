@@ -13,7 +13,7 @@ Official Skills, examples and docs for OpenNomos growth work.
 
 ## Browser access
 
-When `fetch_url` cannot read a page, call hosted `browser_guidance`. That tool returns guidance only. The caller Agent must use **its own** browser / computer-use tools. OpenNomos does not open a browser for the Agent.
+Call hosted `browser_guidance` only when you are already using OpenNomos `fetch_url` and that call cannot read a page. That tool returns guidance only. The caller Agent must use **its own** browser / computer-use tools. OpenNomos does not open a browser for the Agent. If you are not using OpenNomos `fetch_url`, use your own fetch or browser and do not call `browser_guidance` first.
 
 ## Version policy
 

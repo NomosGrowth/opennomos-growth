@@ -142,10 +142,11 @@ look like concretely here? If no, what is the one-line reason?
    comes from real relationships built in the one to four weeks before launch day: a
    Coming Soon or waitlist page, people who already use or tested the product, small
    communities where the founder is a known member, direct messages to people who
-   asked for exactly this, early reviewers lined up with access. This applies to the
-   *first* launch and equally to every *later* launch (a major feature, a new market, a
-   new pricing plan, an integration). A product that already launched still has a
-   next launch to warm up.
+   asked for exactly this, early reviewers lined up with access. This applies to the *first* launch and to a later launch (a major feature, a
+   new market, a new pricing plan, an integration) when there is a node worth
+   warming. If the product already launched and there isn't one now, say so in one
+   line; do not invent a warmup or treat "already launched" as a required 14-day
+   table.
 
 3. **Pricing anchor as a growth lever.**
    When a comparable price or cost would change someone's choice, it can be the

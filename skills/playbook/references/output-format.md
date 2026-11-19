@@ -10,7 +10,7 @@ what the user confirmed.
 | File | Stage | Purpose |
 |------|-------|---------|
 | `projects/<product>/brief.md` | A | The project background, as complete as you can make it. Kept and updated across runs |
-| `projects/<product>/channel-map.md` | A | Every channel's growth plays, leads, executable items and the user's decision on it. Kept and updated across runs |
+| `projects/<product>/channel-map.md` | A | Each fitting channel's growth plays, leads, executable items and the user's decision on it. Kept and updated across runs |
 | `projects/<product>/runs/YYYY-MM-DD/<product>-growth-playbook-YYYY-MM-DD.md` | B | This week: status, the confirmed channels in play, opportunities, rule set, D1–D7 plan, content calendar, one-off assets |
 | `projects/<product>/runs/YYYY-MM-DD/<product>-growth-plan-YYYY-MM-DD.json` | B | The executable record: `snapshot`, `rules`, `content_calendar`, `assets`, the D1–D7 `plan`, and the execution `log` |
 
@@ -87,9 +87,13 @@ channel in Part 3; every one that fits this ICP gets a section, plus any channel
 the evidence shows that Part 3 does not list. Channels you can act on without waiting
 for a buyer post (directories, awesome lists, launch platforms, integration or
 marketplace listings, the founder's own accounts, email, partners, and the surface
-where this product is actually found or started) are always
-included. Never leave a fitting channel out for being slow, small or a longer path; that is
-for the user to decide. Channels that don't fit are skipped with no note. No length cap.
+where this product is actually found or started) are included when they fit.
+Never leave a fitting channel out for being slow, small or a longer path; that is
+for the user to decide. Channels that don't fit are skipped with no note and no
+不适用 list. Stage A needs a consistent floor for each fitting channel: why it may work, the
+main play, and enough fact to support that judgment. Do not force the same
+section shape, a fixed number of leads, or templates. Copy-paste templates, denser
+leads and the content calendar belong in Stage B for 做 channels. No length cap.
 
 ~~~markdown
 # <Product> 渠道地图
@@ -111,13 +115,14 @@ for the user to decide. Channels that don't fit are skipped with no note. No len
 ### 增长方案
 1. **<play name>** — what to do, where exactly, the mechanism (Lens H name or
    "direct channel work"), cadence, the leading metric, and a copy-paste template
-   (post, reply, page outline, submission text) when there is one.
+   (post, reply, page outline, submission text) when there already is one.
+   Templates can wait until Stage B for 做 channels.
 2. …
 
 ### 自有发布
 (Only where the product can post itself; see [owned-publishing.md](owned-publishing.md).)
-- 适合发什么：2–5 content types, one line each, with why.
-- 参照：YYYY-MM-DD [lookalike post](https://…) — engagement shown, what made it work.
+- 适合发什么：content types that fit, one line each, with why. Real examples when you have them; no fixed count.
+- 参照：any real lookalike or competitor posts you already have: YYYY-MM-DD [post](https://…) — engagement shown, what made it work. If you don't have them yet, say so; complete these for 做 channels in Stage B.
 - 节奏与时间：cadence and posting window, labelled 待验证 until own data confirms it.
 - 平台规矩：self-promotion and link rules, favoured formats, with the source page.
 
@@ -147,11 +152,16 @@ for the user to decide. Channels that don't fit are skipped with no note. No len
   channels, add newly found channels as 待确认, refresh plays where evidence changed,
   and update the 总览 table.
 
-**After writing or updating the map, stop and ask.** List every 待确认 channel in one
-short message (channel, the main play, one lead), and ask the user which ones they
-and the agent can do, which not, and which later. Record the answers in the map.
-Then go to Stage B. In a non-interactive session, stop after the map and say that the
-weekly playbook waits for confirmation.
+**After writing or updating the map, stop and ask.** In one short message, gather
+what the user still needs to decide: any growth goal or resource item that is
+still unknown or needs correction (point to `brief.md`, do not repeat its tables),
+and every 待确认 channel (channel, the main play, one lead). In a few sentences,
+say how the important remaining choices would change Stage B (order or emphasis),
+not a matrix of every combination. Ask which channels they and the agent can do,
+which not, and which later. Do not choose 做 / 不做 / 以后再说 for them. Record
+the answers in the existing brief and map — no third file. Then go to Stage B.
+In a non-interactive session, stop after the map and say that the weekly playbook
+waits for confirmation.
 
 ## File 3 — weekly playbook (`runs/<date>/<product>-growth-playbook-<date>.md`)
 

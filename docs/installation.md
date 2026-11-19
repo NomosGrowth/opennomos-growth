@@ -70,8 +70,8 @@ If the growth goal, hours, budget, team or margin are unknown, the agent asks on
 first. The Skill then works in two stages:
 
 1. **Map.** It writes `projects/<product>/brief.md` (complete project background) and
-   `projects/<product>/channel-map.md` (every channel with plays, leads and executable
-   items, each with a status), then stops and asks you which channels to do (做),
+   `projects/<product>/channel-map.md` (look at every channel; write only those that
+   fit, each with enough to confirm and a status), then stops and asks you which channels to do (做),
    skip (不做) or leave for later (以后再说).
 2. **Week.** From the 做 channels it writes `projects/<product>/runs/YYYY-MM-DD/`
    (a second run that day goes in `YYYY-MM-DD-b/`):

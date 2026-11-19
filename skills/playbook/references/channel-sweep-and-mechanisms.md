@@ -7,22 +7,28 @@ The sweep's output is the channel map. Its format is in
 
 ## Part 2.4 — Full channel sweep (do this before the mechanism pass)
 
-Go through **every** channel in Part 3 and write each into `channel-map.md`: why it
-may work (evidence with links and dates), the growth plays (where, what, cadence,
-mechanism, metric, a template), concrete leads, executable items (one-off and
-recurring), and 搜过什么 where evidence was thin. Include channels that are not one
-of the eight mechanisms — the founder's own social accounts, build in public,
+Look at **every** channel in Part 3. Write a section into `channel-map.md` only
+for channels that fit now. Each section needs a consistent floor: why it may
+work, the main play, and enough fact for the user to decide — not the same
+outline, a fixed number of leads, or a template in every section. Add other
+plays, leads, executable items or 搜过什么 when you already have them, especially
+where evidence is thin. Skip channels that don't fit — no section, no
+one-line note, no 不适用 list. Still look at channels that are not one of the
+eight mechanisms — the founder's own social accounts, build in public,
 communities, comparison/alternative pages, creators, partnerships, marketplaces, PR,
-email.
+email — and write them when they fit.
+
+The mechanism pass is a thinking step after this look-through, before you finish
+writing the map sections. Decide fit first, then write what fits.
 
 - **Go wide, write what fits.** Look at every channel. A channel gets a section when
   it fits: some sign the ICP is there (a lead, a community, a comparable product
   that used it) or a concrete action this product can take there. Fitting channels
-  get a section, including slow, small and long-path ones, and every
-  channel you can act on without waiting for a buyer post: directories, awesome
+  get a section, including slow, small and long-path ones. Also look at
+  channels you can act on without waiting for a buyer post — directories, awesome
   lists, launch platforms, integration or marketplace listings, the founder's own
-  accounts, email, and the surface where this product is actually found or started.
-  There is no cap on the number of channels.
+  accounts, email, and the surface where this product is actually found or started —
+  and write them when they fit. There is no cap on the number of channels.
 - A fitting channel with thin evidence gets a section with fewer leads and an honest
   搜过什么, status 待确认.
 - Channels that don't fit are skipped. Don't write a section, a one-line note or a
@@ -50,9 +56,10 @@ activity), searched but not found (what you tried), or doesn't fit (why):
 - The founder's or product's own community (user group, Discord, GitHub
   Discussions) — as a feedback and proof channel even when it is tiny.
 
-Every community goes into the map's community section: named groups with size and
-activity, rules on self-promotion, how to be useful there first, and threads as
-leads. Communities searched without result go in that section's 搜过什么.
+Every community that fits goes into the map's community section: named groups,
+with size and activity when those are readable (if not, say so), rules on
+self-promotion, how to be useful there first, and threads as leads when you have
+them. Communities searched without result go in that section's 搜过什么.
 
 **One-off assets.** Some distribution is done once and keeps working. Check the kinds
 that fit this product and list each in the map under its channel's 执行项 as a
@@ -69,7 +76,7 @@ demote a channel in the map, and a channel does not need to map to a
 mechanism to be included. If a channel is "none — direct channel work", that is fine.
 Marking a mechanism Weak means "write it as a small test", not "leave it out".
 
-## Part 2.5 — Mechanism pass (after the channel sweep, before writing channels)
+## Part 2.5 — Mechanism pass (after the channel look-through, before you finish the map)
 
 Once you have the brief, buyer signals, SEO data, the product's own site and pricing,
 and whatever competitor and case research you did, take a short, explicit pass over
@@ -107,8 +114,9 @@ For each mechanism, decide one of the following and carry it into the map:
 Then carry the result into the map:
 
 - Supported mechanisms appear as plays inside the relevant channel sections (or as
-  their own section when they cut across channels, such as a pricing anchor), with
-  how-to, cadence, metric and template like any play.
+  their own section when they cut across channels, such as a pricing anchor). In
+  Stage A, write why it fits and the main play; cadence, metric and templates wait
+  for Stage B on 做 channels unless you already have them.
 - Weak ones appear as plays marked 小测试, with the confirm/kill signal.
 - Mechanisms that don't apply are left out of the map (a mechanism is not a channel).
 
@@ -116,11 +124,14 @@ Useful quick checks during the pass:
 
 - Is the product a utility, editor, generator, converter or data product? Then matrix
   SEO almost always deserves a serious look, whatever the volume of the head term.
-- Did the product already launch — even at the top of the board? Launch heat still
-  applies by default to the *next* launch. Name the next launch node (a feature,
-  integration, language/market, plan, API or platform worth announcing, with a target
-  date) and write a 14-day warmup table (see launch-platforms). "Already launched" or
-  "already ranked #1" is never a reason to mark launch heat Weak or N/A.
+- Is there a next launch node worth warming (a first launch, or a later feature,
+  integration, language/market, plan, API or platform)? If yes, name it and say
+  what warmup would look like. The 14-day table in launch-platforms is an optional
+  example for when a launch is actually in play, not a Stage A required output.
+  If the product already launched and there is no such node now, launch heat can
+  be Not applicable — write a one-line reason. "Already launched" is not, by
+  itself, a reason to skip a real next node, and it is not a reason to force a
+  warmup when there isn't one.
 - Is there a well-known, more expensive or more restrictive incumbent? Then draft the
   anchor sentence a founder could post tomorrow.
 - Do lookalikes or competitors run persistent paid ads (`competitor_intel`)? Then

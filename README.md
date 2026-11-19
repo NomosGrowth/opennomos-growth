@@ -66,7 +66,7 @@ It works in two stages, saved in `projects/<product>/`:
 **Stage A — map everything (wide).** If your growth goal, hours per week, budget, team or how money works aren't known, the agent asks once in a short list first (say "use defaults" to skip). It then writes:
 
 - `brief.md` — the project background, as complete as it can make it: product, ICP, alternatives, price, stage with numbers, resources, what was tried, assumptions. Updated in place on later runs.
-- `channel-map.md` — every channel that could reach your buyers, not a shortlist: for each, why it may work, the growth plays (where, what, cadence, a template), dated leads, one-off and recurring executable items, and what was searched. Each channel has a status: 待确认 / 做 / 不做 / 以后再说.
+- `channel-map.md` — look at every channel that could reach your buyers; write only those that fit now (not a shortest-path shortlist, and not a list of 不适用). For each fitting channel: why it may work, the main play, enough evidence or leads for you to decide, and what was searched. Each has a status: 待确认 / 做 / 不做 / 以后再说. After you mark 做, Stage B adds templates, denser leads and the content calendar where useful.
 
 Then it **stops and asks** which channels you and the agent can do. Your answers are recorded in the map, so rejected channels aren't asked about again.
 
@@ -89,7 +89,7 @@ While you work through the week, tell the agent what you handled ("log this one:
 | Connection / usage Skill | Project memory |
 | Examples, docs | Data tools, MCP / REST runtime, console |
 
-OpenNomos never posts, replies or messages anyone for you. `browser_guidance` returns guidance only; your agent does any browsing with its own tools.
+OpenNomos never posts, replies or messages anyone for you. `browser_guidance` returns guidance only, and only when you are already using OpenNomos `fetch_url` and it cannot read a page; your agent does any browsing with its own tools. If you are not using that `fetch_url`, use your own fetch or browser and do not call `browser_guidance` first.
 
 ## Contributing
 

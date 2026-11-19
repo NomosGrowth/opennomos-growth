@@ -556,17 +556,18 @@ there is no sign of the ICP and nothing to act on. The library's
     the founder story, screenshots, an offer for launch-day users.
   - Launch-day plan: who is told when, how comments are answered, how signups from
     the spike are captured and onboarded.
-- **14-day warmup table (useful whenever launch platforms are in play, including
-  for products that already launched).** One row per day from D-14 to D0, with what,
-  where, how many and who. Typical rows: D-14 pick the node and date, publish Coming
-  Soon page, start a warm-list sheet; D-13…D-8 daily 15–20 minutes of genuine comments
-  on the platform and in the ICP's communities, add 5–10 names a day to the warm list,
-  individual messages to past users/testers; D-7 assets ready (tagline in buyer words,
-  60–90 s demo, first comment, screenshots, launch-day offer); D-6…D-2 personal
-  reminders to the warm list, schedule partner/community posts, line up a Show HN or
-  directory submissions for the same week; D-1 final check of onboarding for the
-  spike; D0 hour-by-hour plan for comments and follow-ups. Adapt it to the product;
-  don't copy it blindly.
+- **14-day warmup table (optional example, when a launch or re-launch is actually
+  in play — not a Stage A required output).** One row per day from D-14 to D0, with
+  what, where, how many and who. Typical rows: D-14 pick the node and date, publish
+  Coming Soon page, start a warm-list sheet; D-13…D-8 daily 15–20 minutes of genuine
+  comments on the platform and in the ICP's communities, add 5–10 names a day to
+  the warm list, individual messages to past users/testers; D-7 assets ready
+  (tagline in buyer words, 60–90 s demo, first comment, screenshots, launch-day
+  offer); D-6…D-2 personal reminders to the warm list, schedule partner/community
+  posts, line up a Show HN or directory submissions for the same week; D-1 final
+  check of onboarding for the spike; D0 hour-by-hour plan for comments and
+  follow-ups. Adapt it to the product; don't copy it blindly. If there is no next
+  node worth warming, skip the table and write a one-line reason.
 - **Write the launch-day base, not only the countdown.** A launch spike is mostly
   people who committed before D0. Name the base and its target size:
   - **Pre-orders or reservations** where the store or product supports them (app
@@ -633,7 +634,9 @@ there is no sign of the ICP and nothing to act on. The library's
   integration, a new market or language, a new plan or price, an API. Treat each as a
   new heat cycle. If the first launch flopped, diagnose why (no warm list, unclear
   tagline, weak demo) and fix that before the next one. Never treat "already on
-  Product Hunt" as "launch channel done".
+  Product Hunt" as "launch channel done". If there is no next node worth warming
+  now, mark launch heat not applicable in one line; do not force a 14-day table
+  into Stage A.
 
 ### pricing-anchor (cross-channel lever)
 - Works for: categories with a known, more expensive or more restrictive incumbent;

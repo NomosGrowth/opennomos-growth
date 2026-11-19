@@ -4,9 +4,11 @@
 
 ## With and without OpenNomos MCP
 
-The process is the same either way: answer the research questions, open original
-sources, and write what you actually found. This playbook does not require
-OpenNomos MCP.
+Write the work as research questions to answer, not as a chain of OpenNomos
+tool names. The process is the same either way: answer those questions, open
+original sources, and write what you actually found. This playbook does not
+require OpenNomos MCP. Prefer it when it is available; otherwise use public
+sources that answer the same questions.
 
 - **If it is connected**, prefer it for search demand, AI-answer visibility, the
   case library, buyer conversations, creators, reviews and competitor spend.
@@ -36,7 +38,7 @@ source behind any promising result before relying on it.
 | `competitor_intel` | `tech_stack`, `facebook_ads` (**fuzzy name match** — often returns unrelated advertisers with similar names; check the page name/domain of every result before using it), `google_ads_advertisers`, `google_ads` | See where competitors spend, what creative and offers they run, what tools they use. |
 | `news_search` | `news`, `hackernews_trending`, `github_trending` | Timely hooks, category moments, launch timing, press angles. |
 | `fetch_url` | any URL | Read the product's public pages and sources: site, docs, listings, posts, case sources. |
-| `browser_guidance` | optional `url`, `reason` (`fetch_failed` / `dynamic_page` / `needs_interaction` / `login_required` / `challenge` / `paywall` / `other`) | **Guidance only** — tells you how to use *your own* browser / computer-use tools when `fetch_url` fails or a page needs interaction. OpenNomos does **not** open a browser for you. |
+| `browser_guidance` | optional `url`, `reason` (`fetch_failed` / `dynamic_page` / `needs_interaction` / `login_required` / `challenge` / `paywall` / `other`) | **Guidance only**, and only when you are already using OpenNomos `fetch_url` and that call cannot read the page. Tells you how to use *your own* browser / computer-use tools. OpenNomos does **not** open a browser for you. If you are not using OpenNomos `fetch_url`, use your own fetch or browser and do not call this first. |
 | `list_case_tags`, `search_growth_cases`, `get_growth_case` | Growth case library tagged by industry, product_type, geo, channels | Find what lookalike products actually did. `search_growth_cases` filters **by tags only** (industry, product_type, geo, channels) — free-text queries are not supported. Get tag values from `list_case_tags` first; search returns ids and titles, then read full bodies with `get_growth_case` (up to 5 per call). |
 | `memory_add`, `memory_search` | Persistent notes per project | Keep research findings, assumptions and decisions across sessions. |
 | `track`, `log_action`, `get_briefing` | Experiment tracking | Record started experiments and outcomes if the user wants follow-up over time. |
@@ -65,10 +67,13 @@ source behind any promising result before relying on it.
 - `seo_research` and `ai_visibility` have no monthly cap on our side, but the
   upstream data providers can rate-limit, time out or return nothing. Such an error
   is not a finding; use the autocomplete + SERP fallback below and keep the channels.
-- Pages `fetch_url` cannot read (JS-heavy, login, challenge, paywall, empty body):
-  call `browser_guidance` with the URL and reason, then follow that guidance using
-  browser tools **you already have**. If you have no browser tool, mark the source
-  inaccessible — never invent page content, and never ask OpenNomos to browse.
+- Pages OpenNomos `fetch_url` cannot read (JS-heavy, login, challenge, paywall,
+  empty body): if you are already using that tool, call `browser_guidance` with
+  the URL and reason, then follow that guidance using browser tools **you already
+  have**. If you are not using OpenNomos `fetch_url`, use your ordinary fetch or
+  your own browser and do not call `browser_guidance` first. If you have no way to
+  open the page, mark the source inaccessible — never invent page content, and
+  never ask OpenNomos to browse.
 
 **Null is not zero.** When a keyword tool returns null/empty/missing for volume or
 difficulty, record it as "no data" — never as "no demand" and never as a reason to drop
@@ -154,6 +159,13 @@ because nothing came back, try at least one more route to the same question:
 Record what you tried in the channel's 搜过什么 in `channel-map.md`. If two routes
 both come back empty, keep the channel in the map with its plays as a small, cheap
 test instead of silently deleting it; don't narrate the search in the playbook body.
+
+**Enough for this stage.** Stop when you can judge fit and state the main play.
+Write the unknown, what you relied on, and whether the gap changes the
+recommendation. If it would change fit, the business model, or a material risk,
+bound that recommendation and ask or flag verification. An unreadable source is
+not evidence that the channel is a poor fit; do not drop a fitting channel, and
+do not invent the missing fact.
 
 **Competitor alternative check.** Whenever a competitor or incumbent is named — in the
 user's input, on the product's site, in buyer threads, in AI answers or in ads —

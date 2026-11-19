@@ -5,11 +5,16 @@
 ## Part 1 — The project brief (write this first, as completely as the evidence allows)
 
 Before recommending anything, pin down the project. Gather from the user's input,
-from the product's own public surfaces (`fetch_url` on a site, docs, store listing,
-repo, changelog, or whatever is actually public), from
-`competitor_intel tech_stack`, and from search. When
+from the product's own public surfaces (site, docs, store listing, repo,
+changelog, or whatever is actually public — prefer OpenNomos `fetch_url` when MCP
+is available, otherwise ordinary web fetch or your own browser), from search, and
+from competitor signals when you can get them (OpenNomos `competitor_intel
+tech_stack` if MCP is available). When
 a product fact is unknown and cannot be found, write down an explicit assumption and
-keep going; do not stall on research gaps. The brief is written to
+keep going; do not stall on research gaps. If the gap does not change the business
+model, whether a channel fits, or a material risk, say what is unknown and how it
+affects a recommendation, then continue. If it would, bound the related
+recommendation and list it in 假设与待确认. The brief is written to
 `projects/<product>/brief.md` (format in [output-format.md](output-format.md),
 File 1) and updated in place on later runs: add what is new, mark what changed, keep
 what is still true. **The growth goal and
@@ -50,7 +55,11 @@ The brief should cover:
     from (and platforms where the ICP is but no account exists yet): handle, size,
     posts in the last 30 days, typical engagement, best recent posts and what they
     share, what is missing in bio / pinned post / link, and a one-line judgment.
-    Read each profile yourself; format in [owned-publishing.md](owned-publishing.md).
+    Review each known account yourself in a reasonable scope and use what is
+    readable. If a profile cannot be read, say so and mark numbers `null`, not 0.
+    Follower counts and a complete last-30-days history are useful when you have
+    them, not a condition for finishing the brief. Format in
+    [owned-publishing.md](owned-publishing.md).
 12. **Resources** — budget per month (cash for ads, tools, creators), team hours per
     week, skills on the team (can someone write, film, code, sell, speak the local
     language?), founder's personal reach.
@@ -69,8 +78,9 @@ the conflict changes the strategy (a different price tier, a different platform)
 list it in the open questions so the founder can correct you. Never silently overwrite
 the brief, and never ignore a verified fact because the brief said otherwise.
 
-**Ask once for the growth goal and resources, before research.** The goal decides
-*which* channels and actions to use; hours, cash and team decide
+**Ask once for the growth goal and resources, before research.** Once confirmed,
+the goal decides *order and emphasis in the weekly plan* (Stage B), not which
+fitting channels appear in the Stage A map. Hours, cash and team decide
 *pacing*. Both must come from the user, not from you. After reading the user's
 input and the product's public surfaces, check whether these are known:
 
@@ -92,21 +102,29 @@ or a public page already answered. Do not ask about anything you can look up you
 - If the user answers, use their goal and numbers everywhere.
 - If the user says they don't know, says "just go", or the session is non-interactive
   (no way to get an answer), use a default and **label it**. For resources: "默认假设：1 位创始人，每周
-  10 小时，每月现金 ≤ $300". For the goal, infer from what you already know about the
-  product and stage, and label it. A safe default is: first get people to come back
-  and reach the first real value. Never present a default as a fact, never invent a
-  margin or price, and never silently pick a canned goal.
-- Never ask twice and never block on the answer beyond this one question.
+  10 小时，每月现金 ≤ $300". For the goal, infer from the evidence you already have
+  about this product and stage, label it as a 待确认 placeholder, and write in one
+  or two sentences how the weekly plan would change if the goal is different. Do
+  not narrow the Stage A map to that placeholder. Never present a default as a
+  fact, never invent a margin or price, and never silently pick a canned goal.
+- Never ask twice and never block on the answer beyond this one question. At the
+  end of Stage A, the confirmation message only restates goal or resource items
+  that are still unknown or need correction, together with the channel choices
+  (see [output-format.md](output-format.md)); it is not a second full questionnaire
+  and not a new document.
 
-**The goal shapes the plan.** The main bet, the opportunities, the rules and the
-Week 1 actions must serve the same goal. Evidence still decides what is possible;
-the goal decides which of those possibilities to run first.
+**The goal shapes the weekly plan, not the Stage A map.** After the user confirms
+channels — and once a goal is confirmed or a labelled placeholder is in use — the
+main bet, the opportunities, the rules and the Week 1 actions must serve that
+same goal. Evidence still decides what is possible; the goal decides which of
+those possibilities to run first. An unconfirmed goal does not drop or shrink
+fitting channels in the map.
 
 Show how the plan scales with resources in one or two sentences (what you'd add with
 2× hours or $1–2k/month; what to keep at 5 hours/week). **Resource inputs decide
-pacing and order, never whether an evidenced channel appears.** Every channel stays in the
-map; in the weekly plan a 做 channel gets a slower cadence, a lighter format, or a
-bridge (contractor, creator, template, screen recording instead of on-camera).
+pacing and order, never whether an evidenced channel appears.** A fitting channel stays in the map; in the weekly plan a 做 channel gets a
+slower cadence, a lighter format, or a bridge (contractor, creator, template,
+screen recording instead of on-camera).
 Whether a channel is done at all is the user's call. Never
 drop video because you assumed the founder "isn't comfortable on camera" —
 screen-recorded tutorials and voice-over demos need no face.
