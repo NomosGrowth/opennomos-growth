@@ -33,7 +33,21 @@ Say:
 > Set up OpenNomos for me.
 > （帮我设置 OpenNomos）
 
-The agent follows [`skills/opennomos/SKILL.md`](../skills/opennomos/SKILL.md):
+The agent follows [`skills/opennomos/SKILL.md`](../skills/opennomos/SKILL.md). Both **API key (`OPENNOMOS_API_KEY`, no browser login)** and **OAuth (browser login)** work on the same MCP endpoint:
+
+**Option A — Direct API key (`OPENNOMOS_API_KEY`, no `login` needed)**
+
+Create a key at `https://tools.opennomos.com/console/keys` and export `OPENNOMOS_API_KEY` in your shell:
+
+- **Codex**:
+  `codex mcp add opennomos --url https://mcp.opennomos.com/mcp --bearer-token-env-var OPENNOMOS_API_KEY`
+- **Claude Code**:
+  `claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp --header "Authorization: Bearer $OPENNOMOS_API_KEY"`
+  (or `.mcp.json` with `"Authorization": "Bearer ${OPENNOMOS_API_KEY}"`)
+- **Other MCP hosts**: add `https://mcp.opennomos.com/mcp` with header `Authorization: Bearer <OPENNOMOS_API_KEY>` (or your host's env-var syntax).
+- **REST scripts**: `curl https://service.opennomos.com/v1/tools -H "Authorization: Bearer $OPENNOMOS_API_KEY"`.
+
+**Option B — OAuth (browser login, no key needed)**
 
 - **Codex**: `codex mcp add opennomos --url https://mcp.opennomos.com/mcp`, then
   `codex mcp login opennomos`.
@@ -42,18 +56,11 @@ The agent follows [`skills/opennomos/SKILL.md`](../skills/opennomos/SKILL.md):
 - **Other MCP hosts**: add `https://mcp.opennomos.com/mcp` to the host's MCP config and
   use its authentication action.
 
-You sign in to OpenNomos in the browser and authorize your workspace (OAuth). No key to
-create or paste.
-
 Endpoints:
 
-- MCP: `https://mcp.opennomos.com/mcp` (Streamable HTTP, OAuth)
+- MCP: `https://mcp.opennomos.com/mcp` (Streamable HTTP, `OPENNOMOS_API_KEY` Bearer or OAuth)
 - REST: `https://service.opennomos.com`
-- Console: `https://tools.opennomos.com/console`
-
-Hosts without OAuth support can use an API key from
-`https://tools.opennomos.com/console/keys` with the REST API; see the "Existing API key /
-scripts" section of `skills/opennomos/SKILL.md`.
+- Console & API keys: `https://tools.opennomos.com/console` (`/console/keys`)
 
 ## 4. Verify once
 

@@ -14,21 +14,37 @@ If the user asks to set up this skill, carry out the configuration and verificat
 Use the current host's MCP support or an existing OpenNomos connection. Check its
 configuration first; preserve other servers and reuse a working connection.
 
-- MCP server: `https://mcp.opennomos.com/mcp` (Streamable HTTP, OAuth).
+- MCP server: `https://mcp.opennomos.com/mcp` (Streamable HTTP; OAuth or `OPENNOMOS_API_KEY` Bearer token).
 - REST API: `https://service.opennomos.com`.
-- Console: `https://tools.opennomos.com/console`.
+- Console & API keys: `https://tools.opennomos.com/console` (`/console/keys`).
+
+Two authentication options work on the same MCP endpoint:
+
+1. **API key (`OPENNOMOS_API_KEY`, no browser login):** Create a key at `https://tools.opennomos.com/console/keys` and pass it as a Bearer token. If `OPENNOMOS_API_KEY` is already set in the environment or supplied by the user, wire it directly and skip browser `login`.
+2. **OAuth (browser login):** Add the URL without a key and sign in once in the browser.
 
 ### Codex
 
-Check `codex mcp get opennomos`. If it is absent, run:
+Check `codex mcp get opennomos`. If it is absent, choose either method:
+
+**With `OPENNOMOS_API_KEY` (no `login` needed):**
+
+Export `OPENNOMOS_API_KEY` in the shell that starts Codex, then run:
+
+```sh
+codex mcp add opennomos --url https://mcp.opennomos.com/mcp --bearer-token-env-var OPENNOMOS_API_KEY
+```
+
+Codex stores only the variable name in its config and sends `Authorization: Bearer $OPENNOMOS_API_KEY` on every request.
+
+**With OAuth (browser login):**
 
 ```sh
 codex mcp add opennomos --url https://mcp.opennomos.com/mcp
 ```
 
 If authentication is still needed, run `codex mcp login opennomos`. Let the user
-finish browser sign-in and authorize the workspace. The client stores credentials;
-the user does not need to create or paste a key. Headless clients can use
+finish browser sign-in and authorize the workspace. Headless clients can use
 `codex mcp login opennomos --no-browser` if supported by their installed version.
 Use `codex mcp --help` to check available commands.
 
@@ -38,7 +54,29 @@ when that flag is available. OpenNomos also supports dynamic client registration
 
 ### Claude Code
 
-Check `claude mcp get opennomos`. If it is absent, run:
+Check `claude mcp get opennomos`. If it is absent, choose either method:
+
+**With `OPENNOMOS_API_KEY` (no `/mcp` login needed):**
+
+```sh
+claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp   --header "Authorization: Bearer $OPENNOMOS_API_KEY"
+```
+
+Or in a project `.mcp.json` (expands `${OPENNOMOS_API_KEY}` from the environment without committing the secret):
+
+```json
+{
+  "mcpServers": {
+    "opennomos": {
+      "type": "http",
+      "url": "https://mcp.opennomos.com/mcp",
+      "headers": { "Authorization": "Bearer ${OPENNOMOS_API_KEY}" }
+    }
+  }
+}
+```
+
+**With OAuth (browser login):**
 
 ```sh
 claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp
@@ -49,7 +87,24 @@ browser sign-in and authorization; configuration and verification remain the age
 
 ### Cursor and other MCP hosts
 
-Merge this entry into the host's MCP configuration, preserving existing entries:
+Merge this entry into the host's MCP configuration, preserving existing entries.
+
+**With `OPENNOMOS_API_KEY` (no browser login):**
+
+```json
+{
+  "mcpServers": {
+    "opennomos": {
+      "url": "https://mcp.opennomos.com/mcp",
+      "headers": { "Authorization": "Bearer ${OPENNOMOS_API_KEY}" }
+    }
+  }
+}
+```
+
+Use the host's env-var interpolation syntax if it differs (for example `${env:OPENNOMOS_API_KEY}`), or keep the key in the host's credential store rather than committing it to git.
+
+**With OAuth (browser login):**
 
 ```json
 {
@@ -79,9 +134,9 @@ When setting up, save this skill in the current host's supported skill directory
 it is available in future sessions. Use the host's existing conventions. Server configuration
 and skill installation are separate: saving this document alone does not connect MCP.
 
-### Existing API key / scripts
+### Existing API key / REST scripts
 
-If a key is already available in the user's environment, REST can be used directly:
+The same `OPENNOMOS_API_KEY` works for both MCP (above) and the REST API directly:
 
 ```sh
 curl --fail-with-body https://service.opennomos.com/v1/tools \
@@ -89,8 +144,8 @@ curl --fail-with-body https://service.opennomos.com/v1/tools \
 ```
 
 Call a tool with `POST /v1/tools/<name>` and a JSON body. Keep keys in the host's
-credential store or environment, not in this skill or chat output. If the host has
-no OAuth support, the user can create a key at `https://tools.opennomos.com/console/keys`.
+credential store or environment, not in this skill, git history or chat output.
+Create or rotate keys at `https://tools.opennomos.com/console/keys`.
 No separate provider accounts or upstream keys are needed by the agent.
 
 ## Discover and use

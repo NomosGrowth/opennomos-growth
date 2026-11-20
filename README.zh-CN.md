@@ -11,7 +11,7 @@ OpenNomos 官方**增长 Skills**：一套有证据支撑的增长 Playbook 方�
 | 路径 | 作用 |
 | --- | --- |
 | `skills/playbook/` | Playbook 方法 Skill（`opennomos-playbook`）。`SKILL.md` 是主流程和质量标准，`references/` 是按需读取的详细方法：工具与证据规则、项目简报、判断视角、渠道扫描、各渠道知识、输出文件的模板（brief、渠道地图、每周 Playbook、计划 JSON）、规则 JSON，以及主动发布（账号盘点、内容日历、发布效果） |
-| `skills/opennomos/` | 接入 Skill（`opennomos`）：配置 MCP、OAuth 登录、验证连接、工具和项目记忆怎么用 |
+| `skills/opennomos/` | 接入 Skill（`opennomos`）：配置 MCP（支持 `OPENNOMOS_API_KEY` 直连或 OAuth 登录）、验证连接、工具和项目记忆怎么用 |
 | `projects/` | 每个产品一个目录：根目录放 `brief.md`（项目背景）和 `channel-map.md`（渠道地图），`runs/<日期>/` 放每周的 Playbook 和计划 JSON，`daily/<日期>.md` 记当天执行了什么。`projects/opennomos/` 是我们自己的真实记录 |
 | `examples/` | 按 `projects/<产品>/` 结构的示例项目：brief、渠道地图、一周的运行和每日记录（示意数据） |
 | `docs/` | [安装](docs/installation.md)、[规则结构](docs/rule-schema.md)、[服务边界](docs/service-boundaries.md) |
@@ -44,12 +44,15 @@ Agent 会把 `skills/playbook`（连同 `references/`）和 `skills/opennomos` �
 
 > 帮我设置 OpenNomos
 
-Agent 按 `skills/opennomos` 执行：
+Agent 按 `skills/opennomos` 执行，支持**直接提供 `OPENNOMOS_API_KEY`（免浏览器 `login`）**或 **OAuth 登录**两种方式：
 
-- Codex：`codex mcp add opennomos --url https://mcp.opennomos.com/mcp`，再 `codex mcp login opennomos`
-- Claude Code：`claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp`，然后在 Claude Code 里输入 `/mcp`，选 OpenNomos 认证
-
-浏览器会弹出 OpenNomos 登录页。你登录账号、授权工作区就行，不用创建或粘贴任何 key。
+- **直接用 `OPENNOMOS_API_KEY`（免 `login`）**（在 `https://tools.opennomos.com/console/keys` 创建后导出 `OPENNOMOS_API_KEY`）：
+  - Codex：`codex mcp add opennomos --url https://mcp.opennomos.com/mcp --bearer-token-env-var OPENNOMOS_API_KEY`
+  - Claude Code：`claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp --header "Authorization: Bearer $OPENNOMOS_API_KEY"`
+  - 同一个 key 也可以直接调用 REST 接口（`https://service.opennomos.com/v1/tools`）。
+- **用 OAuth（浏览器登录，免配 key）**：
+  - Codex：`codex mcp add opennomos --url https://mcp.opennomos.com/mcp`，再 `codex mcp login opennomos`
+  - Claude Code：`claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp`，然后在 Claude Code 里输入 `/mcp`，选 OpenNomos 认证
 
 **5. 如果已经接入，Agent 做一次真实调用验证**
 

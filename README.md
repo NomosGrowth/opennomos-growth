@@ -11,7 +11,7 @@ This repository is **not** a self-hosted copy of the OpenNomos platform. Case re
 | Path | Purpose |
 | --- | --- |
 | `skills/playbook/` | Playbook method Skill (`opennomos-playbook`). `SKILL.md` holds the main flow and quality bar; `references/` holds the detailed method, loaded when needed: tool and evidence rules, project brief, judgment lenses, channel sweep, per-channel knowledge, the output templates (brief, channel map, weekly playbook, plan JSON), rule JSON, and owned publishing (account audit, content calendar, post results) |
-| `skills/opennomos/` | Connection Skill (`opennomos`): configure MCP, sign in with OAuth, verify, use tools and project memory |
+| `skills/opennomos/` | Connection Skill (`opennomos`): configure MCP (with `OPENNOMOS_API_KEY` or OAuth), verify, use tools and project memory |
 | `projects/` | One folder per product: `brief.md` and `channel-map.md` at the root, `runs/<date>/` for each week's playbook and plan JSON, `daily/<date>.md` for what was executed that day. Our own `projects/opennomos/` is real |
 | `examples/` | An example project in the `projects/<product>/` layout: brief, channel map, one week's run and daily records (illustrative data) |
 | `docs/` | [Installation](docs/installation.md), [rule schema](docs/rule-schema.md), [service boundaries](docs/service-boundaries.md) |
@@ -44,12 +44,15 @@ This step is optional. The Playbook can run on public sources without MCP. Conne
 
 > Set up OpenNomos for me.
 
-The agent follows `skills/opennomos`:
+The agent follows `skills/opennomos`. You can connect either with **`OPENNOMOS_API_KEY` (no browser login)** or with **OAuth**:
 
-- Codex: `codex mcp add opennomos --url https://mcp.opennomos.com/mcp`, then `codex mcp login opennomos`
-- Claude Code: `claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp`, then `/mcp` inside Claude Code, select OpenNomos and authenticate
-
-A browser window opens the OpenNomos sign-in page. Sign in and authorize your workspace. You don't need to create or paste a key.
+- **With `OPENNOMOS_API_KEY`** (create one at `https://tools.opennomos.com/console/keys`, export `OPENNOMOS_API_KEY`):
+  - Codex: `codex mcp add opennomos --url https://mcp.opennomos.com/mcp --bearer-token-env-var OPENNOMOS_API_KEY`
+  - Claude Code: `claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp --header "Authorization: Bearer $OPENNOMOS_API_KEY"`
+  - The same key also works directly with REST (`https://service.opennomos.com/v1/tools`).
+- **With OAuth (browser login, no key needed)**:
+  - Codex: `codex mcp add opennomos --url https://mcp.opennomos.com/mcp`, then `codex mcp login opennomos`
+  - Claude Code: `claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp`, then `/mcp` inside Claude Code, select OpenNomos and authenticate
 
 **5. If you connected it, the agent verifies with one real call**
 
