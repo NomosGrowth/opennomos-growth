@@ -192,8 +192,8 @@ Then one sentence on the main bet for this week and why.
 2. … (as many as the 做 channels give; one most important source each)
 
 ## 目标与计量
-- 本月目标：1–3 numbers with a date and how they were derived (or set after the D1
-  baseline, saying so).
+- 本周关注：the observable signals or direction this week watches. If the user
+  already gave a goal, use that; do not invent or derive monthly numbers.
 - 成功定义：the exact event that counts, in this product's terms.
 - 计量：the outcome numbers reported weekly, the ones that show the goal moving.
   These are outcomes, not rules.
@@ -240,8 +240,6 @@ Grouped links (product, buyers, competitors/cases, keyword data with date).
   an asset. Every 做 channel the product can post to has posts in 内容日历.
 - The D1–D7 `plan` in the plan JSON is the only daily plan; the table above shows the
   same thing. No channel gets its own calendar.
-- Hours are a rough guide, not a budget to account for minute by minute; spread
-  channels rather than dropping them.
 - Every day, D1 included, has opportunity items, usually from several channels.
   Assets and posts are added on top; they never replace a day's opportunities.
 - Suggested numbers lean generous. Doing several times more than suggested is fine
@@ -265,7 +263,7 @@ metrics. Usually one or more per recurring channel, with exactly these fields:
 - `mode` — `"daily"` | `"weekly"` | `"total"`: the period the limit applies to
 - `limit` — `{ "limit_num": <a suggested number of hits for that period> }`. It is a
   loose, generous suggestion, not a cap or a quota: the user may go several times
-  over it. Don't shrink it to fit hours; no per-hit minute arithmetic.
+  over it. Don't shrink the suggested number; no per-hit minute arithmetic.
 - Do **not** include `contribution_enabled`.
 
 A one-off action (submit to one directory, fix one listing) is an asset, not a rule:
@@ -303,7 +301,6 @@ actually handled and what came of it.
   "product": "northstar-notes",
   "growth_goal": "trial starts from search and community",
   "week_start": "2026-11-09",
-  "hours_per_week": 12,
   "snapshot": { "date": "2026-11-09", "bottleneck": "indexing",
     "cta_ok": false, "sitemap_urls": 24,
     "queries": [ { "q": "notion alternative for pm", "google_rank": null } ],

@@ -513,7 +513,7 @@ there is no sign of the ICP and nothing to act on. The library's
   baskets, package managers and vertical directories. For each candidate shelf:
   1. **Entry conditions** — signing/notarisation, sandbox, SKU rules, screenshots and
      privacy policy, review guidelines, fees.
-  2. **This week's smallest action** — with an asset checklist and rough hours.
+  2. **This week's smallest action** — with an asset checklist.
   3. **An attributable metric** — referrer, UTM, a "where did you hear" option, or
      partnership maths; "listed" alone is not a metric.
   Keep deferred shelves on their own line with the missing condition and a review

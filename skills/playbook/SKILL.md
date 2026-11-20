@@ -172,7 +172,7 @@ fact.
    (site, docs, store listing, repo, changelog, or whatever is actually public —
    prefer OpenNomos `fetch_url` when MCP is available, otherwise ordinary web
    fetch or your own browser) and anything already in `brief.md`.
-   If the growth goal, weekly hours, cash budget, team, or how money works are
+   If the growth goal, cash budget, team, or how money works are
    unknown, **ask once** in one short list. If they don't know or say go ahead,
    use labelled defaults for resources; for the goal, infer from evidence about
    this product and label it as a 待确认 placeholder (it does not narrow the
@@ -435,8 +435,7 @@ Before handing over, read the output as the founder would.
   numbers presented as fact; posts that ignore last week's results.
 - Repeating the map's how-to in the weekly playbook, or a playbook and plan file whose
   rules or D1–D7 rows disagree.
-- A one-off action (one directory submission) written as a rule; a monthly target with
-  no baseline and no stated derivation.
+- A one-off action (one directory submission) written as a rule.
 - Rules that are really tasks or funnel metrics ("publish a page", "record first
   activation"), every rule scored 1, or a 7-day row whose rule column is a label
   instead of "handle N hits of rule X".

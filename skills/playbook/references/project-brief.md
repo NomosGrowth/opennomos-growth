@@ -60,9 +60,9 @@ The brief should cover:
     Follower counts and a complete last-30-days history are useful when you have
     them, not a condition for finishing the brief. Format in
     [owned-publishing.md](owned-publishing.md).
-12. **Resources** — budget per month (cash for ads, tools, creators), team hours per
-    week, skills on the team (can someone write, film, code, sell, speak the local
-    language?), founder's personal reach.
+12. **Resources** — budget per month (cash for ads, tools, creators), skills on
+    the team (can someone write, film, code, sell, speak the local language?),
+    founder's personal reach.
 13. **What has been tried** — channels and campaigns already attempted, what happened,
     and why the user thinks it did or didn't work.
 14. **Open questions and assumptions** — what you assumed and how it would change the
@@ -80,29 +80,26 @@ the brief, and never ignore a verified fact because the brief said otherwise.
 
 **Ask once for the growth goal and resources, before research.** Once confirmed,
 the goal decides *order and emphasis in the weekly plan* (Stage B), not which
-fitting channels appear in the Stage A map. Hours, cash and team decide
+fitting channels appear in the Stage A map. Cash and team decide
 *pacing*. Both must come from the user, not from you. After reading the user's
 input and the product's public surfaces, check whether these are known:
 
 1. This stage's growth goal: what should move first, in their words, and how they
    will know. Skip this item if they already said it.
-2. Hours per week available for growth (and who: founder only, or a team).
-3. Monthly cash budget for ads, tools and creators.
-4. Team size and skills (write, design, film, code, sell, local language).
-5. How money works, if that isn't already clear (a price, who pays, or that the
+2. Monthly cash budget for ads, tools and creators.
+3. Team size and skills (write, design, film, code, sell, local language).
+4. How money works, if that isn't already clear (a price, who pays, or that the
    product is free).
-6. Any hard constraint (deadline, launch date, channels they refuse to use).
+5. Any hard constraint (deadline, launch date, channels they refuse to use).
 
 If any are missing, ask **once**, as one short numbered list in a single message, e.g.:
 "开始前确认几件事（不知道可以直接说「先按默认做」）：1. 这个阶段最想先做成哪件事？用你自己的话，和能观察的数字说。
-2. 每周能投入增长的时间？
-3. 每月现金预算？4. 团队几个人、谁能写/拍/做开发？5. 如果有收费或成本，大概怎么计？" Skip items the user
+2. 每月现金预算？3. 团队几个人、谁能写/拍/做开发？4. 如果有收费或成本，大概怎么计？" Skip items the user
 or a public page already answered. Do not ask about anything you can look up yourself.
 
 - If the user answers, use their goal and numbers everywhere.
 - If the user says they don't know, says "just go", or the session is non-interactive
-  (no way to get an answer), use a default and **label it**. For resources: "默认假设：1 位创始人，每周
-  10 小时，每月现金 ≤ $300". For the goal, infer from the evidence you already have
+  (no way to get an answer), use a default and **label it**. For resources: "默认假设：1 位创始人，每月现金 ≤ $300". For the goal, infer from the evidence you already have
   about this product and stage, label it as a 待确认 placeholder, and write in one
   or two sentences how the weekly plan would change if the goal is different. Do
   not narrow the Stage A map to that placeholder. Never present a default as a
@@ -121,7 +118,7 @@ those possibilities to run first. An unconfirmed goal does not drop or shrink
 fitting channels in the map.
 
 Show how the plan scales with resources in one or two sentences (what you'd add with
-2× hours or $1–2k/month; what to keep at 5 hours/week). **Resource inputs decide
+$1–2k/month). **Resource inputs decide
 pacing and order, never whether an evidenced channel appears.** A fitting channel stays in the map; in the weekly plan a 做 channel gets a
 slower cadence, a lighter format, or a bridge (contractor, creator, template,
 screen recording instead of on-camera).

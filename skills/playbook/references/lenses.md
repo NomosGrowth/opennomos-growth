@@ -109,8 +109,8 @@ Tools: `search_signals` in local language, `creator_lookup` on local platforms,
 
 ### Lens G — What can this team actually execute?
 
-- Match every recommendation to the brief's budget, hours and skills. A team with no
-  video skills and 5 hours a week should not get a "post 3 TikToks a day" plan unless
+- Match every recommendation to the brief's budget and skills. A team with no
+  video skills should not get a "post 3 TikToks a day" plan unless
   you also show how (creators, templates, repurposing).
 - Distinguish cheap, fast tests from slow compounding assets, and label them.
 - Limited resources change the *order and size* of work, not the list of channels. If

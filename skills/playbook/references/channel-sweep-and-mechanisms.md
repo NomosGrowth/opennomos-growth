@@ -99,7 +99,7 @@ For each mechanism, decide one of the following and carry it into the map:
 - **Small test**: there is *some* sign of fit (buyers or competitors seen there, search
   or questions exist, lookalikes used it) but not enough to know it will work, or the
   data came back empty/null and couldn't be confirmed. Write it as a small, cheap,
-  time-boxed test: what to do, budget/hours, how long, and the confirm/kill signal.
+  time-boxed test: what to do, budget if any, how long, and the confirm/kill signal.
 - **Not recommended**: there is *positive evidence against* it — the audience is
   verifiably not there, the format can't show the product, economics can't pay back at
   this price point (with the arithmetic), the platform forbids it, or the market

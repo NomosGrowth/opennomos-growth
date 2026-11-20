@@ -66,7 +66,7 @@ say which step is missing.
 > Use OpenNomos to write a growth Playbook for <product name or URL>.
 > （用 OpenNomos 给 <产品> 做一份增长 Playbook）
 
-If the growth goal, hours, budget, team or margin are unknown, the agent asks once
+If the growth goal, budget, team or margin are unknown, the agent asks once
 first. The Skill then works in two stages:
 
 1. **Map.** It writes `projects/<product>/brief.md` (complete project background) and

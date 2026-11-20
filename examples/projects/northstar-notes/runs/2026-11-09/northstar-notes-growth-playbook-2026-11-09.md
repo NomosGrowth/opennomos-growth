@@ -38,9 +38,9 @@ incumbents they want to leave and the founder can write both.
 
 ## Goal and metrics
 
-- **Goal by 2026-12-09:** 40 trial starts, 15 activated teams, 6 new paying teams
-  (last month brought 11 trial starts with no pages or replies; this week's pace is
-  expected to roughly triple that).
+- **This week's focus:** more trial starts from search and community, then new
+  paying teams (from the brief). Watch whether the trial CTA is fixed, whether the
+  first comparison pages get impressions, and whether founder replies produce trial starts.
 - **Activation:** a team shares one meeting's action items with a teammate within 72
   hours of sign-up.
 - **Reported weekly (not rules):** trial starts by source, activated teams, new
@@ -115,7 +115,7 @@ Pages come on D2 before most replies so replies have something to link to.
 
 ## Please confirm
 
-- [ ] Default: 12 hours a week for growth and up to $200 a month, no paid ads.
+- [ ] Default: up to $200 a month, no paid ads.
 - [ ] Is a 70% gross margin right? It decides whether creator rev-share can pay back.
 - [ ] May we name incumbents on comparison pages?
 - [ ] Newsletters and creators is still "to confirm" in the map: do, don't, or later?
