@@ -29,6 +29,7 @@ projects/<product>/
   channel-map.md        all channels: plays, leads, executable items, decision
   runs/YYYY-MM-DD/      this week's playbook.md and plan.json
   daily/YYYY-MM-DD.md   what was run and what was executed that day
+  preview/index.html    generated, read-only HTML preview (not a source file)
 ```
 
 - `brief.md` and `channel-map.md` are updated in place. Add what is new, mark what is
@@ -43,6 +44,10 @@ projects/<product>/
   link, numbers so far), and anything changed. Handled items also go into the plan
   file's `log`; the daily file does not replace it.
 - Nothing else goes in the project folder: no weekly reviews, reports or scratch files.
+  The one exception is generated `preview/index.html` (from
+  `scripts/render_preview.py`), a read-only view of the files above, including the
+  brief and channel map after Stage A, or the weekly views after Stage B. Regenerate it
+  after those files change; never treat it as source or write status into it.
 
 **Avoid duplication.**
 - Channel how-to, templates and leads live in `channel-map.md`. The weekly playbook

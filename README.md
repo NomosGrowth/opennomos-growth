@@ -78,6 +78,8 @@ Then it **stops and asks** which channels you and the agent can do. Your answers
 - `<product>-growth-playbook-YYYY-MM-DD.md` — the week's one page: current stage and bottleneck, the channels in play (linked to the map), opportunities, goal and metrics, the **rule set JSON** ([rule schema](docs/rule-schema.md)), the **D1–D7 plan**, the **content calendar** (what the product's own accounts post, when, and which materials to make), one-off assets, this week's specifics per channel, and what you need to confirm.
 - `<product>-growth-plan-YYYY-MM-DD.json` — the same rules and D1–D7 plan as structured data, the status `snapshot`, the `content_calendar` of own posts, one-off `assets`, and an execution `log` that starts empty ([format](docs/rule-schema.md)).
 
+The agent then generates a read-only preview at `projects/<product>/preview/index.html`. Open that file in a browser to see Today, this week, opportunities and drafts; after Stage A only, it shows the brief, channel map, and items to confirm. Markdown and the plan JSON remain the source of truth. To regenerate: `python3 scripts/render_preview.py projects/<product>`.
+
 See [examples/](examples/) for a full example project.
 
 While you work through the week, tell the agent what you handled ("log this one: I replied to <link> for `incumbent_switch_thread`", or "posted `x_build_log_d2`: <link>"). It appends an entry to the plan file's `log` and a line to `projects/<product>/daily/<date>.md`. Next week, ask again: the agent refreshes the brief and map (new leads, new channels as 待确认), reads last week's log, and writes the new week.

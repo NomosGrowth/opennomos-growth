@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Northstar Notes · Playbook</title>
+<style>
+
+:root {
+  --paper: #fbf8f2;
+  --ink: #2a2926;
+  --muted: #5e5a53;
+  --line: #e4dfd4;
+  --sage: #5f7356;
+  --sage-dark: #3e4d38;
+  --sage-soft: #e6eee3;
+  --cream: #f3eee3;
+  --card: #fffdf8;
+  --warn: #8a6a2f;
+  --warn-bg: #f6efd9;
+  --skip: #7a5550;
+  --skip-bg: #f3e6e4;
+  --later: #6d6558;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+h1, h2, h3, h4, .serif {
+  font-family: Palatino, "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sage-dark);
+}
+h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.25rem; margin: 1.6rem 0 .7rem; }
+h3 { font-size: 1.05rem; margin: 1.1rem 0 .4rem; }
+p { margin: .55rem 0; }
+a { color: var(--sage-dark); text-underline-offset: 3px; }
+a:hover { color: var(--sage); }
+code, .mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .86em;
+  background: var(--cream);
+  padding: .05rem .28rem;
+  border-radius: 4px;
+  word-break: break-all;
+}
+pre {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .85rem 1rem;
+  overflow-x: auto;
+  font-size: .86rem;
+}
+pre code { background: none; padding: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 1.1rem 1.15rem 3.5rem; }
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 1.2rem;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: .4rem;
+}
+.controls { display: flex; flex-wrap: wrap; gap: .55rem; align-items: end; }
+label.ctrl { display: flex; flex-direction: column; gap: .15rem; font-size: .75rem; color: var(--muted); }
+select, button, .day-btn { font: inherit; color: inherit; }
+select {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .35rem .55rem;
+  min-width: 11rem;
+}
+.lede, .meta, .foot { color: var(--muted); font-size: .9rem; }
+.note, .banner {
+  background: var(--cream);
+  border-left: 4px solid var(--sage);
+  padding: .7rem .95rem;
+  margin: .8rem 0 1rem;
+  border-radius: 0 10px 10px 0;
+}
+.banner.warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.tabbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: .35rem;
+  background: var(--paper);
+  padding: .65rem 0 .5rem;
+  margin: .7rem 0 .4rem;
+  border-bottom: 1px solid var(--line);
+}
+.tabbar button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: .32rem .95rem;
+  cursor: pointer;
+}
+.tabbar button.on { background: var(--sage-dark); color: #fff; border-color: transparent; }
+.panel { display: none; }
+.panel.on { display: block; }
+.grid { display: grid; gap: .85rem; margin: .8rem 0; }
+@media (min-width: 800px) {
+  .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: .9rem 1rem 1rem;
+}
+.card h3 { margin: 0 0 .35rem; }
+.card .kicker { font-size: .75rem; color: var(--sage); font-weight: 600; margin-bottom: .2rem; }
+.muted { color: var(--muted); }
+.badge {
+  display: inline-block;
+  font-size: .74rem;
+  font-weight: 600;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  margin: 0 .25rem .25rem 0;
+  vertical-align: middle;
+}
+.badge.do { background: var(--sage); color: #fff; border-color: var(--sage); }
+.badge.pending { background: var(--warn-bg); color: var(--warn); border-color: #e2d2a4; }
+.badge.later { background: #ece8e0; color: var(--later); border-color: #cfc8bb; }
+.badge.skip { background: var(--skip-bg); color: var(--skip); border-color: #e0c7c4; }
+.badge.handled, .badge.published { background: var(--sage-soft); color: var(--sage-dark); border-color: var(--sage); }
+.badge.none, .badge.skipped, .badge.dropped, .badge.moved { background: #ece8e0; color: var(--later); }
+.badge.planned { background: var(--cream); color: var(--muted); }
+.badge.unrecorded, .badge.other { background: var(--cream); color: var(--muted); }
+.days { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 1rem; }
+.day-btn {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: .4rem .55rem;
+  min-width: 4.6rem;
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.3;
+}
+.day-btn small { display: block; color: var(--muted); font-size: .72rem; }
+.day-btn.on { background: var(--sage-dark); color: #fff; border-color: transparent; }
+.day-btn.on small { color: #e6eee3; }
+.day-btn.is-today { outline: 2px solid var(--sage); }
+.day-btn.has-log::after { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); margin-top: .2rem; }
+.day-btn.on.has-log::after { background: #fff; }
+.list { margin: 0; padding-left: 1.15rem; }
+.list li { margin: .25rem 0; }
+.table-wrap { overflow-x: auto; margin: .6rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: .4rem .55rem; text-align: left; vertical-align: top; }
+th { background: var(--sage-soft); color: var(--sage-dark); }
+.draft {
+  white-space: pre-wrap;
+  background: var(--cream);
+  border-radius: 10px;
+  padding: .75rem .85rem;
+  margin: .6rem 0;
+  font-size: .95rem;
+}
+.copy-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.copy-btn {
+  background: var(--sage-soft);
+  border: 1px solid var(--sage);
+  color: var(--sage-dark);
+  border-radius: 8px;
+  padding: .25rem .7rem;
+  cursor: pointer;
+}
+.copy-fallback { display: none; width: 100%; min-height: 6rem; margin-top: .4rem; font: inherit; }
+.copy-fallback.on { display: block; }
+.playbook-body h1 { font-size: 1.55rem; }
+.playbook-body h2 { border-bottom: 2px solid var(--sage-soft); padding-bottom: .3rem; }
+details.raw-json { margin: .5rem 0 1rem; color: var(--muted); }
+.foot { margin-top: 2.2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.foot ul { padding-left: 1.15rem; }
+@media (max-width: 700px) {
+  .wrap { padding: .85rem .8rem 2.5rem; }
+  h1 { font-size: 1.5rem; }
+  select { min-width: 8rem; }
+}
+
+.hidden { display: none !important; }
+.channel-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .4rem 0 1.1rem;
+}
+a.toc-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .2rem .65rem;
+  font-size: .86rem;
+  color: var(--ink);
+}
+a.toc-chip:hover { border-color: var(--sage); color: var(--sage-dark); }
+.channel-card { margin: 1rem 0; scroll-margin-top: 4rem; }
+.channel-card h3, .confirm-card h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: 0;
+}
+.confirm-card {
+  border-color: #e2d2a4;
+  background: #fbf7ee;
+}
+.brief-section { margin: 1rem 0; }
+.brief-section h2 { margin-top: 0; }
+.brief-body > *:first-child { margin-top: 0; }
+.subhead {
+  font-size: .95rem;
+  color: var(--sage-dark);
+  margin: .85rem 0 .3rem;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Northstar Notes</h1>
+      <p class="lede">Read-only preview. Change status in the source files, or tell your agent.</p>
+      <p class="meta">Generated 2026-11-25 10:33 (Asia/Shanghai)</p>
+      <p class="meta" id="goal-line"></p>
+    </div>
+    <div class="controls" id="week-controls">
+      <label class="ctrl">Weekly plan
+        <select id="week-select"></select>
+      </label>
+    </div>
+  </header>
+  <div id="view-flags"></div>
+  <div class="days" id="day-strip"></div>
+  <nav class="tabbar" aria-label="views">
+    <button type="button" id="tab-today">Today</button>
+    <button type="button" id="tab-week">This week</button>
+    <button type="button" id="tab-opps">Opportunities</button>
+    <button type="button" id="tab-drafts">Drafts</button>
+    <button type="button" id="tab-playbook">Playbook</button>
+    <button type="button" id="tab-brief">Brief</button>
+    <button type="button" id="tab-channels">Channels</button>
+    <button type="button" id="tab-confirm">To confirm</button>
+  </nav>
+  <div id="panel-today" class="panel on"></div>
+  <div id="panel-week" class="panel"></div>
+  <div id="panel-opps" class="panel"></div>
+  <div id="panel-drafts" class="panel"></div>
+  <div id="panel-playbook" class="panel"></div>
+  <div id="panel-brief" class="panel"></div>
+  <div id="panel-channels" class="panel"></div>
+  <div id="panel-confirm" class="panel"></div>
+  <footer class="foot">
+    <p>Source files · These links work when the file is opened from the repo&#x27;s preview/ folder.</p>
+    <ul id="source-list"></ul>
+  </footer>
+</div>
+<script type="application/json" id="preview-data">{"product":"northstar-notes","title":"Northstar Notes","lang":"en","generated_at":"2026-11-25 10:33 (Asia/Shanghai)","today":"2026-11-25","default_run":"2026-11-09","default_date":"2026-11-10","default_tab":"today","has_stage_b":true,"tabs":["today","week","opps","drafts","playbook","brief","channels"],"brief_rel":"../brief.md","map_rel":"../channel-map.md","brief":{"title":"Northstar Notes · project brief","lede_html":"\u003cp>Updated: 2026-11-09\u003c/p>\n\u003cblockquote>Illustrative data only. Northstar Notes is not a real customer project, and the links are placeholders.\u003c/blockquote>","sections":[{"title":"Growth goal","html":"\u003cp>More trial starts from search and community this month, then new paying teams. Not a one-by-one hunt for a handful of users. Success: trial starts by source, read weekly.\u003c/p>","kind":"normal"},{"title":"Product","html":"\u003cp>Lightweight meeting notes for remote product teams. The first real use is a clean action-item list shared with a teammate after the first meeting. \u003ca href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">site\u003c/a>\u003c/p>","kind":"normal"},{"title":"Who pays and who uses","html":"\u003cp>The product manager uses it and usually pays on a team card; an engineering manager or head of product approves above 10 seats.\u003c/p>","kind":"normal"},{"title":"ICP","html":"\u003cp>Product managers at 10–80 person remote software companies who run 10+ meetings a week and already use Notion or Linear.\u003c/p>","kind":"normal"},{"title":"Job to be done","html":"\u003cp>&quot;When a meeting ends, I want the decisions and owners written down so nobody re-asks in Slack.&quot;\u003c/p>","kind":"normal"},{"title":"Alternatives","html":"\u003cul>\u003cli>Incumbent A (AI note-taker, a bot joins every call): people switch for privacy and\u003c/li>\u003c/ul>\n\u003cp>  noise; they stay for transcripts.\u003c/p>\n\u003cul>\u003cli>Incumbent B (AI note-taker): switches follow its 2026-10 price rise. \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>\u003c/li>\u003cli>Notion meeting templates: free, but nobody fills them in.\u003c/li>\u003cli>Doing nothing: decisions are re-asked in Slack.\u003c/li>\u003c/ul>","kind":"normal"},{"title":"Why switch","html":"\u003cp>No bot in the call, and a one-screen summary with owners and due dates.\u003c/p>","kind":"normal"},{"title":"Market and language","html":"\u003cp>English, US first; remote teams in the UK and EU second.\u003c/p>","kind":"normal"},{"title":"Business model and price","html":"\u003cp>$12 per seat per month; annual plan $120 per seat. 14-day trial, no card.\u003c/p>","kind":"normal"},{"title":"Stage and starting point","html":"\u003cp>Early post-launch, 14 paying teams, 11 trial starts last month with no pages or replies (founder, 2026-11-09). Almost no brand search. The comparison-page CTA leads to a waitlist instead of the trial (opened 2026-11-09).\u003c/p>","kind":"normal"},{"title":"Resources","html":"\u003cp>One founder plus a part-time developer, 12 hours a week for growth, up to $200 a month (default assumptions, see below).\u003c/p>","kind":"normal"},{"title":"What has been tried","html":"\u003cp>A Product Hunt launch in 2026-06 (#9 of the day, about 40 sign-ups, few kept), and founder posts on LinkedIn that got little reach.\u003c/p>","kind":"normal"},{"title":"Assumptions to confirm","html":"\u003cul>\u003cli>The team has 12 hours a week for growth; with 6, pages drop to 2 a week.\u003c/li>\u003cli>Cash is up to $200 a month; paid ads stay off this month either way.\u003c/li>\u003cli>Gross margin is about 70%; if lower, creator rev-share is dropped.\u003c/li>\u003cli>Naming incumbents on pages is acceptable to the founder.\u003c/li>\u003c/ul>","kind":"confirm"},{"title":"Update log","html":"\u003cul>\u003cli>2026-11-09: first brief.\u003c/li>\u003c/ul>","kind":"normal"}],"confirm":{"title":"Assumptions to confirm","html":"\u003cul>\u003cli>The team has 12 hours a week for growth; with 6, pages drop to 2 a week.\u003c/li>\u003cli>Cash is up to $200 a month; paid ads stay off this month either way.\u003c/li>\u003cli>Gross margin is about 70%; if lower, creator rev-share is dropped.\u003c/li>\u003cli>Naming incumbents on pages is acceptable to the founder.\u003c/li>\u003c/ul>","items":[{"checked":false,"text":"The team has 12 hours a week for growth; with 6, pages drop to 2 a week.","html":"The team has 12 hours a week for growth; with 6, pages drop to 2 a week."},{"checked":false,"text":"Cash is up to $200 a month; paid ads stay off this month either way.","html":"Cash is up to $200 a month; paid ads stay off this month either way."},{"checked":false,"text":"Gross margin is about 70%; if lower, creator rev-share is dropped.","html":"Gross margin is about 70%; if lower, creator rev-share is dropped."},{"checked":false,"text":"Naming incumbents on pages is acceptable to the founder.","html":"Naming incumbents on pages is acceptable to the founder."}]}},"channels_overview":[{"name":"Product and conversion","status":"do","play":"Point CTAs to the trial","leads":"1"},{"name":"SEO comparison pages","status":"do","play":"One page per incumbent","leads":"4"},{"name":"Community","status":"do","play":"Founder replies to switch threads","leads":"3"},{"name":"Free tools","status":"do","play":"Action-item extractor","leads":"1"},{"name":"Directories and listings","status":"do","play":"AlternativeTo, G2, Notion gallery","leads":"3"},{"name":"Pricing","status":"do","play":"Annual plan anchor","leads":"1"},{"name":"Newsletters and creators","status":"to confirm","play":"Sponsor or guest-post in PM newsletters","leads":"2"},{"name":"Integrations","status":"later (after the Linear sync ships)","play":"Linear and Notion integration listings","leads":"1"},{"name":"Launch platforms","status":"later (next launch: Linear sync)","play":"Product Hunt relaunch","leads":"—"},{"name":"Founder's LinkedIn","status":"don't (founder: no time to post daily)","play":"Build in public","leads":"—"},{"name":"Paid search","status":"later (when trial-to-paid passes 15%)","play":"Competitor-name ads","leads":"1"}],"channels":[{"id":"product-and-conversion","name":"Product and conversion","status":"do","why":"comparison-page CTAs lead to a waitlist, so any traffic sent now\nis lost (opened 2026-11-09).","why_html":"comparison-page CTAs lead to a waitlist, so any traffic sent now\nis lost (opened 2026-11-09).","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Fix the trial path\u003c/strong> — point every comparison-page CTA to the trial sign-up and\u003c/li>\u003c/ol>\n\u003cp>   test it end to end. Metric: trial starts from /compare.\u003c/p>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/compare\" target=\"_blank\" rel=\"noopener noreferrer\">/compare CTA\u003c/a> — goes to the waitlist.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>fix_trial_cta\u003c/code> — CTAs on /compare to the trial sign-up.\u003c/li>\u003c/ul>"}]},{"id":"seo-comparison-pages","name":"SEO comparison pages","status":"do","why":"\"[Incumbent A] alternative\" ranks thin listicles on page one, KD\n12–22 (2026-11-09). A lookalike grew from 0 to 300 teams with 30 comparison pages.\n[SERP](https://example.com/serp) · [case](https://example.com/case)","why_html":"&quot;[Incumbent A] alternative&quot; ranks thin listicles on page one, KD\n12–22 (2026-11-09). A lookalike grew from 0 to 300 teams with 30 comparison pages.\n\u003ca href=\"https://example.com/serp\" target=\"_blank\" rel=\"noopener noreferrer\">SERP\u003c/a> · \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>One page per incumbent\u003c/strong> (page factory) — side-by-side table, a &quot;no bot in your\u003c/li>\u003c/ol>\n\u003cp>   call&quot; demo GIF, price per seat, trial CTA. Up to 4 pages a week. Metric:    impressions by day 10, trial starts from search.    Template: H1 &quot;[Incumbent] alternative without a bot in your meetings&quot; → H2 &quot;Side    by side&quot; → H2 &quot;When [Incumbent] is the better choice&quot; → H2 &quot;Switch in 5 minutes&quot;.\u003c/p>\n\u003col>\u003cli>\u003cstrong>Turn the best page into a community post\u003c/strong> after it ranks.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 &quot;[Incumbent A] alternative&quot;, KD 18, page one is listicles.\u003c/li>\u003cli>2026-11-09 &quot;[Incumbent B] alternative&quot;, KD 22.\u003c/li>\u003cli>2026-11-09 &quot;[Incumbent B] pricing&quot;, KD 12, rising after the price change.\u003c/li>\u003cli>2026-11-09 &quot;meeting notes without bot&quot;, no volume data; autocomplete shows it.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>Recurring: \u003ccode>incumbent_alternative_query\u003c/code>, about 4 a week.\u003c/li>\u003c/ul>"}]},{"id":"community","name":"Community","status":"do","why":"PMs ask for \"meeting notes without a bot joining\" in\nr/ProductManagement every week, and in Lenny's Slack #tools. [thread, 2026-11-02](https://example.com/thread)","why_html":"PMs ask for &quot;meeting notes without a bot joining&quot; in\nr/ProductManagement every week, and in Lenny&#x27;s Slack #tools. \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">thread, 2026-11-02\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Answer switch threads first\u003c/strong> — mention Northstar only when asked or when it is\u003c/li>\u003c/ol>\n\u003cp>   the direct answer; no link in the first reply on Reddit. About 10 a week.    Template: &quot;We stopped using bots in calls because [reason]. What worked: [method].    (I build Northstar Notes, happy to share if useful.)&quot;\u003c/p>\n\u003col>\u003cli>\u003cstrong>Answer action-item workflow questions\u003c/strong> with the free tool once it ships.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-02 \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">r/ProductManagement: quieter note-taker?\u003c/a> — open.\u003c/li>\u003cli>2026-11-07 \u003ca href=\"https://example.com/thread-1\" target=\"_blank\" rel=\"noopener noreferrer\">Lenny&#x27;s Slack #tools\u003c/a> — open.\u003c/li>\u003cli>2026-10-20 \u003ca href=\"https://example.com/thread-2\" target=\"_blank\" rel=\"noopener noreferrer\">r/remotework thread\u003c/a> — stale.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>Recurring: \u003ccode>incumbent_switch_thread\u003c/code> (about 10 a week), \u003ccode>action_item_workflow_ask\u003c/code>\u003c/li>\u003c/ul>\n\u003cp>  (about 5 a week after the tool ships).\u003c/p>"}]},{"id":"free-tools","name":"Free tools","status":"do","why":"the lookalike's free tool brought 20% of its sign-ups. [case](https://example.com/case)","why_html":"the lookalike&#x27;s free tool brought 20% of its sign-ups. \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Action-item extractor\u003c/strong> — paste notes, get owners and due dates; sign-up wall\u003c/li>\u003c/ol>\n\u003cp>   only on export. Metric: 100 uses and 10 sign-ups in week 1.\u003c/p>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 the lookalike&#x27;s tool page ranks for &quot;meeting action items template&quot;.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>ship_extractor\u003c/code> — one page on northstar.example/tools.\u003c/li>\u003c/ul>"}]},{"id":"directories-and-listings","name":"Directories and listings","status":"do","why":"AlternativeTo lists both incumbents with 200+ likes each, and the\nNotion template gallery is where the ICP looks for meeting templates (2026-11-09).","why_html":"AlternativeTo lists both incumbents with 200+ likes each, and the\nNotion template gallery is where the ICP looks for meeting templates (2026-11-09).","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>List once, keep current\u003c/strong> — AlternativeTo as an alternative to both incumbents,\u003c/li>\u003c/ol>\n\u003cp>   a G2 profile, a Notion gallery template that exports to Northstar.\u003c/p>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/alt-a\" target=\"_blank\" rel=\"noopener noreferrer\">AlternativeTo: Incumbent A\u003c/a>\u003c/li>\u003cli>2026-11-09 \u003ca href=\"https://example.com/g2\" target=\"_blank\" rel=\"noopener noreferrer\">G2 category\u003c/a>\u003c/li>\u003cli>2026-11-09 \u003ca href=\"https://example.com/notion\" target=\"_blank\" rel=\"noopener noreferrer\">Notion template gallery\u003c/a>\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>list_alternativeto\u003c/code>, \u003ccode>list_g2\u003c/code>, \u003ccode>notion_template\u003c/code>.\u003c/li>\u003c/ul>"}]},{"id":"pricing","name":"Pricing","status":"do","why":"Incumbent B now costs $20 per seat (2026-10). [pricing](https://example.com/pricing)","why_html":"Incumbent B now costs $20 per seat (2026-10). \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Annual anchor\u003c/strong> — show the annual price next to Incumbent B&#x27;s per-seat price.\u003c/li>\u003c/ol>\n\u003cp>   Metric: 2 of the next 10 paid teams choose annual.\u003c/p>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>annual_anchor\u003c/code> — one line on the pricing page.\u003c/li>\u003c/ul>"}]},{"id":"newsletters-and-creators","name":"Newsletters and creators","status":"to confirm","why":"two PM newsletters review tools monthly and accept sponsors from\n$150 (2026-11-09).","why_html":"two PM newsletters review tools monthly and accept sponsors from\n$150 (2026-11-09).","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Small sponsor test\u003c/strong> — one $150 slot, a trial link with UTM; kill if fewer than\u003c/li>\u003c/ol>\n\u003cp>   5 trial starts.\u003c/p>\n\u003col>\u003cli>\u003cstrong>Guest post\u003c/strong> — &quot;How we run meetings without a bot&quot;, free.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/news-a\" target=\"_blank\" rel=\"noopener noreferrer\">PM newsletter A, sponsor page\u003c/a>\u003c/li>\u003cli>2026-11-09 \u003ca href=\"https://example.com/news-b\" target=\"_blank\" rel=\"noopener noreferrer\">PM newsletter B, tool reviews\u003c/a>\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: one sponsor slot or one guest post.\u003c/li>\u003c/ul>"},{"title":"Searched","kind":"other","html":"\u003cul>\u003cli>2026-11-09 \u003ccode>creator_lookup\u003c/code> YouTube &quot;product manager meeting notes&quot; → only\u003c/li>\u003c/ul>\n\u003cp>  general productivity channels.\u003c/p>"}]},{"id":"integrations","name":"Integrations","status":"later (after the Linear sync ships)","why":"Linear's integration directory lists two note-takers.","why_html":"Linear&#x27;s integration directory lists two note-takers.","intro_html":"","sections":[{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/linear\" target=\"_blank\" rel=\"noopener noreferrer\">Linear integrations\u003c/a>\u003c/li>\u003c/ul>"}]},{"id":"launch-platforms","name":"Launch platforms","status":"later (next launch node: the Linear sync)","why":"the 2026-06 launch brought about 40 sign-ups.","why_html":"the 2026-06 launch brought about 40 sign-ups.","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Relaunch with the Linear sync\u003c/strong> — 14-day warm-up, Product Hunt plus Show HN.\u003c/li>\u003c/ol>"}]},{"id":"founder-s-linkedin","name":"Founder's LinkedIn","status":"don't (founder: no time to post daily)","why":"","why_html":"","intro_html":"","sections":[]},{"id":"paid-search","name":"Paid search","status":"later (when trial-to-paid passes 15%)","why":"Incumbent B has run the same ad for 9 months. [ad library, 2026-11-09](https://example.com/ads)","why_html":"Incumbent B has run the same ad for 9 months. \u003ca href=\"https://example.com/ads\" target=\"_blank\" rel=\"noopener noreferrer\">ad library, 2026-11-09\u003c/a>","intro_html":"","sections":[]}],"channel_notes":[],"runs":[{"id":"2026-11-09","label":"2026-11-09","week_start":"2026-11-09","week_end":"2026-11-15","growth_goal":"more trial starts from search and community, then new paying teams","bottleneck":"product path","title":"Northstar Notes · weekly growth playbook · 2026-11-09","lede_html":"\u003cblockquote>Illustrative data only. Northstar Notes is not a real customer project.\u003c/blockquote>\n\u003cp>Week of 11-09 to 11-15. Growth goal: more trial starts from search and community, then new paying teams (see \u003ca href=\"../brief.md\">brief.md\u003c/a>).\u003c/p>","stage":{"conclusion":"","since_last":"","bottleneck":"","raw":"- **In one sentence:** a working product and 14 paying teams, but new visitors cannot\n  start a trial and almost nobody finds it in search.\n- **Since last time:** first run, no earlier snapshot to compare.\n- **Bottleneck:** the product path. The comparison-page CTA leads to a waitlist\n  (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.","html":"\u003cul>\u003cli>\u003cstrong>In one sentence:\u003c/strong> a working product and 14 paying teams, but new visitors cannot\u003c/li>\u003c/ul>\n\u003cp>  start a trial and almost nobody finds it in search.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Since last time:\u003c/strong> first run, no earlier snapshot to compare.\u003c/li>\u003cli>\u003cstrong>Bottleneck:\u003c/strong> the product path. The comparison-page CTA leads to a waitlist\u003c/li>\u003c/ul>\n\u003cp>  (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.\u003c/p>"},"channels_html":"\u003cul>\u003cli>\u003ca href=\"../channel-map.md#product-and-conversion\">Product and conversion\u003c/a>: fix the trial CTA on D1.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#seo-comparison-pages\">SEO comparison pages\u003c/a>: 4 incumbent pages.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#community\">Community\u003c/a>: about 8 founder replies.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#free-tools\">Free tools\u003c/a>: ship the extractor on D5.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#directories-and-listings\">Directories and listings\u003c/a>: AlternativeTo and G2 on D3.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#pricing\">Pricing\u003c/a>: annual anchor on D6.\u003c/li>\u003c/ul>\n\u003cp>Main bet: comparison pages plus founder replies, because buyers already name the incumbents they want to leave and the founder can write both.\u003c/p>","themes":[{"name":"Comparison pages for named incumbents","text":"4 pages; success is 2 showing","html":"\u003cstrong>Comparison pages for named incumbents\u003c/strong> — 4 pages; success is 2 showing","links":[]},{"name":"Founder replies to switch threads","text":"success is 5 trial starts from replies by","html":"\u003cstrong>Founder replies to switch threads\u003c/strong> — success is 5 trial starts from replies by","links":[]},{"name":"Free action-item extractor","text":"100 uses and 10 sign-ups in its first week. [case](https://example.com/case)","html":"\u003cstrong>Free action-item extractor\u003c/strong> — 100 uses and 10 sign-ups in its first week. \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>","links":[{"label":"case","href":"https://example.com/case"}]},{"name":"Listings next to the incumbents","text":"AlternativeTo and G2 send their first","html":"\u003cstrong>Listings next to the incumbents\u003c/strong> — AlternativeTo and G2 send their first","links":[]},{"name":"Annual plan anchor","text":"2 of the next 10 paid teams choose annual. [pricing](https://example.com/pricing)","html":"\u003cstrong>Annual plan anchor\u003c/strong> — 2 of the next 10 paid teams choose annual. \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>","links":[{"label":"pricing","href":"https://example.com/pricing"}]}],"metrics_html":"\u003cul>\u003cli>\u003cstrong>This week&#x27;s focus:\u003c/strong> more trial starts from search and community, then new\u003c/li>\u003c/ul>\n\u003cp>  paying teams (from the brief). Watch whether the trial CTA is fixed, whether the   first comparison pages get impressions, and whether founder replies produce trial starts.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Activation:\u003c/strong> a team shares one meeting&#x27;s action items with a teammate within 72\u003c/li>\u003c/ul>\n\u003cp>  hours of sign-up.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Reported weekly (not rules):\u003c/strong> trial starts by source, activated teams, new\u003c/li>\u003c/ul>\n\u003cp>  paying teams.\u003c/p>","confirm":[{"checked":false,"text":"Default: up to $200 a month, no paid ads.","html":"Default: up to $200 a month, no paid ads."},{"checked":false,"text":"Is a 70% gross margin right? It decides whether creator rev-share can pay back.","html":"Is a 70% gross margin right? It decides whether creator rev-share can pay back."},{"checked":false,"text":"May we name incumbents on comparison pages?","html":"May we name incumbents on comparison pages?"},{"checked":false,"text":"Newsletters and creators is still \"to confirm\" in the map: do, don't, or later?","html":"Newsletters and creators is still &quot;to confirm&quot; in the map: do, don&#x27;t, or later?"}],"playbook_html":"\u003ch1>Northstar Notes · weekly growth playbook · 2026-11-09\u003c/h1>\n\u003cblockquote>Illustrative data only. Northstar Notes is not a real customer project.\u003c/blockquote>\n\u003cp>Week of 11-09 to 11-15. Growth goal: more trial starts from search and community, then new paying teams (see \u003ca href=\"../brief.md\">brief.md\u003c/a>).\u003c/p>\n\u003ch2>Current stage\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>In one sentence:\u003c/strong> a working product and 14 paying teams, but new visitors cannot\u003c/li>\u003c/ul>\n\u003cp>  start a trial and almost nobody finds it in search.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Since last time:\u003c/strong> first run, no earlier snapshot to compare.\u003c/li>\u003cli>\u003cstrong>Bottleneck:\u003c/strong> the product path. The comparison-page CTA leads to a waitlist\u003c/li>\u003c/ul>\n\u003cp>  (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.\u003c/p>\n\u003ch2>Channels this week\u003c/h2>\n\u003cul>\u003cli>\u003ca href=\"../channel-map.md#product-and-conversion\">Product and conversion\u003c/a>: fix the trial CTA on D1.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#seo-comparison-pages\">SEO comparison pages\u003c/a>: 4 incumbent pages.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#community\">Community\u003c/a>: about 8 founder replies.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#free-tools\">Free tools\u003c/a>: ship the extractor on D5.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#directories-and-listings\">Directories and listings\u003c/a>: AlternativeTo and G2 on D3.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#pricing\">Pricing\u003c/a>: annual anchor on D6.\u003c/li>\u003c/ul>\n\u003cp>Main bet: comparison pages plus founder replies, because buyers already name the incumbents they want to leave and the founder can write both.\u003c/p>\n\u003ch2>Opportunities this week\u003c/h2>\n\u003col>\u003cli>\u003cstrong>Comparison pages for named incumbents\u003c/strong> — 4 pages; success is 2 showing\u003c/li>\u003c/ol>\n\u003cp>   impressions by day 10. \u003ca href=\"https://example.com/serp\" target=\"_blank\" rel=\"noopener noreferrer\">SERP, 2026-11-09\u003c/a>\u003c/p>\n\u003col>\u003cli>\u003cstrong>Founder replies to switch threads\u003c/strong> — success is 5 trial starts from replies by\u003c/li>\u003c/ol>\n\u003cp>   day 14. \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">r/ProductManagement thread, 2026-11-02\u003c/a>\u003c/p>\n\u003col>\u003cli>\u003cstrong>Free action-item extractor\u003c/strong> — 100 uses and 10 sign-ups in its first week. \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>\u003c/li>\u003cli>\u003cstrong>Listings next to the incumbents\u003c/strong> — AlternativeTo and G2 send their first\u003c/li>\u003c/ol>\n\u003cp>   referral visits. \u003ca href=\"https://example.com/alt-a\" target=\"_blank\" rel=\"noopener noreferrer\">AlternativeTo\u003c/a>\u003c/p>\n\u003col>\u003cli>\u003cstrong>Annual plan anchor\u003c/strong> — 2 of the next 10 paid teams choose annual. \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>\u003c/li>\u003c/ol>\n\u003ch2>Goal and metrics\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>This week&#x27;s focus:\u003c/strong> more trial starts from search and community, then new\u003c/li>\u003c/ul>\n\u003cp>  paying teams (from the brief). Watch whether the trial CTA is fixed, whether the   first comparison pages get impressions, and whether founder replies produce trial starts.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Activation:\u003c/strong> a team shares one meeting&#x27;s action items with a teammate within 72\u003c/li>\u003c/ul>\n\u003cp>  hours of sign-up.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Reported weekly (not rules):\u003c/strong> trial starts by source, activated teams, new\u003c/li>\u003c/ul>\n\u003cp>  paying teams.\u003c/p>\n\u003ch2>Rule set\u003c/h2>\n\u003cp class=\"note\">The rule set is shown as types on the Opportunities tab. Source data is in the plan JSON.\u003c/p>\u003cdetails class=\"raw-json\">\u003csummary>JSON\u003c/summary>\u003cpre>\u003ccode>[\n  {\n    &quot;event_name&quot;: &quot;incumbent_switch_thread&quot;,\n    &quot;channel&quot;: &quot;Community&quot;,\n    &quot;action_category&quot;: &quot;opportunity&quot;,\n    &quot;description&quot;: &quot;A post from the last 7 days in r/ProductManagement or Lenny&#x27;s Slack where a remote product team says it wants to leave a named AI note-taker or asks for quieter meeting notes; the author is still replying; skip vendor self-promotion&quot;,\n    &quot;score&quot;: 4,\n    &quot;mode&quot;: &quot;weekly&quot;,\n    &quot;limit&quot;: { &quot;limit_num&quot;: 10 }\n  },\n  {\n    &quot;event_name&quot;: &quot;incumbent_alternative_query&quot;,\n    &quot;channel&quot;: &quot;SEO comparison pages&quot;,\n    &quot;action_category&quot;: &quot;opportunity&quot;,\n    &quot;description&quot;: &quot;An \\&quot;[incumbent] alternative\\&quot; or \\&quot;[incumbent] vs\\&quot; query with measured US search demand where page one has no honest side-by-side; one hit per query&quot;,\n    &quot;score&quot;: 3,\n    &quot;mode&quot;: &quot;weekly&quot;,\n    &quot;limit&quot;: { &quot;limit_num&quot;: 4 }\n  },\n  {\n    &quot;event_name&quot;: &quot;action_item_workflow_ask&quot;,\n    &quot;channel&quot;: &quot;Community&quot;,\n    &quot;action_category&quot;: &quot;opportunity&quot;,\n    &quot;description&quot;: &quot;A public question about turning meeting notes into a task list, in a community where linking a free tool is allowed&quot;,\n    &quot;score&quot;: 2,\n    &quot;mode&quot;: &quot;weekly&quot;,\n    &quot;limit&quot;: { &quot;limit_num&quot;: 5 }\n  }\n]\u003c/code>\u003c/pre>\u003c/details>\n\u003cul>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code> scores highest because these posters can start a trial this week; about 10 a week is a comfortable pace.\u003c/li>\u003cli>\u003ccode>incumbent_alternative_query\u003c/code> turns into a page; 4 a week is the writing capacity once the template exists.\u003c/li>\u003cli>\u003ccode>action_item_workflow_ask\u003c/code> brings tool users first and sign-ups second; 5 a week once the tool ships.\u003c/li>\u003c/ul>\n\u003ch2>7-day plan\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\u003ctr>\u003cth>Day\u003c/th>\u003cth>Opportunities to handle (rule · how many · where · how)\u003c/th>\u003cth>One-off assets / prep\u003c/th>\u003cth>Check today\u003c/th>\u003c/tr>\u003ctr>\u003ctd>D1\u003c/td>\u003ctd>Reply to 2 \u003ccode>incumbent_switch_thread\u003c/code> hits in r/ProductManagement and Lenny&#x27;s Slack; log each\u003c/td>\u003ctd>\u003ccode>fix_trial_cta\u003c/code>; comparison page template\u003c/td>\u003ctd>2 replies posted, each logged\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D2\u003c/td>\u003ctd>Handle 2 \u003ccode>incumbent_alternative_query\u003c/code> hits: publish &quot;[Incumbent A] alternative&quot; and &quot;[Incumbent B] alternative&quot;\u003c/td>\u003ctd>—\u003c/td>\u003ctd>2 pages live, submitted to Search Console\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D3\u003c/td>\u003ctd>Reply to 3 \u003ccode>incumbent_switch_thread\u003c/code> hits; log each\u003c/td>\u003ctd>\u003ccode>list_alternativeto\u003c/code>, \u003ccode>list_g2\u003c/code>\u003c/td>\u003ctd>3 replies logged, listings submitted\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D4\u003c/td>\u003ctd>Reply to 3 \u003ccode>incumbent_switch_thread\u003c/code> hits\u003c/td>\u003ctd>Developer builds the extractor\u003c/td>\u003ctd>tool works on 5 real notes\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D5\u003c/td>\u003ctd>Answer 3 \u003ccode>action_item_workflow_ask\u003c/code> hits with the extractor link\u003c/td>\u003ctd>\u003ccode>ship_extractor\u003c/code>\u003c/td>\u003ctd>uses, sign-ups\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D6\u003c/td>\u003ctd>Handle 2 more \u003ccode>incumbent_alternative_query\u003c/code> hits (pages 3–4); answer 2 \u003ccode>action_item_workflow_ask\u003c/code> hits\u003c/td>\u003ctd>\u003ccode>annual_anchor\u003c/code>\u003c/td>\u003ctd>pages live\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D7\u003c/td>\u003ctd>No new hits\u003c/td>\u003ctd>Review the log per rule against trial starts: keep, re-score or drop each rule\u003c/td>\u003ctd>decision written per rule\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cp>Pages come on D2 before most replies so replies have something to link to.\u003c/p>\n\u003ch2>One-off assets\u003c/h2>\n\u003cul>\u003cli>\u003ccode>fix_trial_cta\u003c/code> (Product and conversion): CTAs on northstar.example/compare to the trial sign-up, D1.\u003c/li>\u003cli>\u003ccode>list_alternativeto\u003c/code>, \u003ccode>list_g2\u003c/code> (Directories and listings): list as an alternative to both incumbents, D3.\u003c/li>\u003cli>\u003ccode>ship_extractor\u003c/code> (Free tools): one page on northstar.example/tools, D5.\u003c/li>\u003cli>\u003ccode>annual_anchor\u003c/code> (Pricing): annual price next to Incumbent B&#x27;s per-seat price, D6.\u003c/li>\u003c/ul>\n\u003ch2>This week per channel\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>SEO comparison pages:\u003c/strong> Incumbent A and B pages first (KD 18 and 22), then\u003c/li>\u003c/ul>\n\u003cp>  &quot;[Incumbent B] pricing&quot; and &quot;meeting notes without bot&quot;. Template in the map.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Community:\u003c/strong> start with the open threads listed in the map; no link in the first\u003c/li>\u003c/ul>\n\u003cp>  Reddit reply; Lenny&#x27;s Slack allows a link when asked.\u003c/p>\n\u003cul>\u003cli>\u003cstrong>Directories:\u003c/strong> reuse the comparison table as the AlternativeTo description.\u003c/li>\u003c/ul>\n\u003ch2>Please confirm\u003c/h2>\n\u003cul>\u003cli>☐ Default: up to $200 a month, no paid ads.\u003c/li>\u003cli>☐ Is a 70% gross margin right? It decides whether creator rev-share can pay back.\u003c/li>\u003cli>☐ May we name incumbents on comparison pages?\u003c/li>\u003cli>☐ Newsletters and creators is still &quot;to confirm&quot; in the map: do, don&#x27;t, or later?\u003c/li>\u003c/ul>\n\u003ch2>Sources\u003c/h2>\n\u003cul>\u003cli>Product: \u003ca href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">site\u003c/a> · \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>\u003c/li>\u003cli>Buyers: \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">r/ProductManagement thread, 2026-11-02\u003c/a>\u003c/li>\u003cli>Competitors and cases: \u003ca href=\"https://example.com/serp\" target=\"_blank\" rel=\"noopener noreferrer\">SERP, 2026-11-09\u003c/a> · \u003ca href=\"https://example.com/ads\" target=\"_blank\" rel=\"noopener noreferrer\">ad library\u003c/a> · \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">lookalike case\u003c/a>\u003c/li>\u003c/ul>\n\u003cp>Plan file: \u003ca href=\"../runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json\">northstar-notes-growth-plan-2026-11-09.json\u003c/a>\u003c/p>","playbook_rel":"../runs/2026-11-09/northstar-notes-growth-playbook-2026-11-09.md","plan_rel":"../runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json","has_plan":true,"snapshot":{"date":"2026-11-09","bottleneck":"product path","cta_ok":false,"queries":[{"q":"notion alternative for product managers","google_rank":null}],"ai_questions":[{"q":"best note-taking tool for product managers","cited":false}]},"rules":[{"event_name":"incumbent_switch_thread","channel":"Community","description":"A post from the last 7 days in r/ProductManagement or Lenny's Slack where a remote product team says it wants to leave a named AI note-taker or asks for quieter meeting notes; the author is still replying; skip vendor self-promotion","score":4,"mode":"weekly","limit_num":10},{"event_name":"incumbent_alternative_query","channel":"SEO comparison pages","description":"An \"[incumbent] alternative\" or \"[incumbent] vs\" query with measured US search demand where page one has no honest side-by-side; one hit per query","score":3,"mode":"weekly","limit_num":4},{"event_name":"action_item_workflow_ask","channel":"Community","description":"A public question about turning meeting notes into a task list, in a community where linking a free tool is allowed","score":2,"mode":"weekly","limit_num":5}],"assets":[{"asset_id":"fix_trial_cta","channel":"Product and conversion","what":"Point comparison-page CTAs to the trial sign-up instead of the waitlist","where":"northstar.example/compare","day":"D1"},{"asset_id":"list_alternativeto","channel":"Directories and listings","what":"List as an alternative to both incumbents","where":"AlternativeTo","day":"D3"},{"asset_id":"list_g2","channel":"Directories and listings","what":"Create the G2 profile","where":"G2","day":"D3"},{"asset_id":"ship_extractor","channel":"Free tools","what":"Ship the action-item extractor","where":"northstar.example/tools","day":"D5"},{"asset_id":"annual_anchor","channel":"Pricing","what":"Show the annual price next to Incumbent B's per-seat price","where":"northstar.example/pricing","day":"D6"}],"posts":[],"days":[{"day":"D1","date":"2026-11-09","items":[{"event_name":"incumbent_switch_thread","channel":"Community","max_hits":2,"where":"r/ProductManagement, Lenny's Slack","how":"reply with a concrete answer; link the comparison page only where allowed"}],"assets":["fix_trial_cta"],"posts":[],"prep":"Comparison page template","check":"2 replies posted, each logged"},{"day":"D2","date":"2026-11-10","items":[{"event_name":"incumbent_alternative_query","channel":"SEO comparison pages","max_hits":2,"where":"US Google, page one","how":"publish an \"[Incumbent] alternative\" page per query"}],"assets":[],"posts":[],"prep":"","check":"2 pages live, submitted to Search Console"},{"day":"D3","date":"2026-11-11","items":[{"event_name":"incumbent_switch_thread","channel":"Community","max_hits":3,"where":"r/ProductManagement, Lenny's Slack","how":"reply with a concrete answer"}],"assets":["list_alternativeto","list_g2"],"posts":[],"prep":"","check":"3 replies logged, trial starts from replies"},{"day":"D4","date":"2026-11-12","items":[{"event_name":"incumbent_switch_thread","channel":"Community","max_hits":3,"where":"r/ProductManagement, Lenny's Slack","how":"reply with a concrete answer"}],"assets":[],"posts":[],"prep":"Developer builds the extractor tool","check":"tool works on 5 real notes"},{"day":"D5","date":"2026-11-13","items":[{"event_name":"action_item_workflow_ask","channel":"Community","max_hits":3,"where":"communities that allow free-tool links","how":"answer with the extractor link"}],"assets":["ship_extractor"],"posts":[],"prep":"Final test on 5 real notes","check":"uses and sign-ups from the tool"},{"day":"D6","date":"2026-11-14","items":[{"event_name":"incumbent_alternative_query","channel":"SEO comparison pages","max_hits":2,"where":"US Google, page one","how":"publish pages 3-4"},{"event_name":"action_item_workflow_ask","channel":"Community","max_hits":2,"where":"communities that allow free-tool links","how":"answer with the extractor link"}],"assets":["annual_anchor"],"posts":[],"prep":"","check":"pages live"},{"day":"D7","date":"2026-11-15","items":[],"assets":[],"posts":[],"prep":"Review the log per rule against trial starts: keep, re-score or drop each rule","check":"decision written per event_name"}],"log":[{"date":"2026-11-09","event_name":"incumbent_switch_thread","post_id":"","asset_id":"","status":"handled","source_url":"https://example.com/thread-1","action_url":"https://example.com/reply-1","reason":"PM lead asks for a quieter note-taker than [Incumbent A]; author replied today","action":"reply with a side-by-side of what each tool captures","result":"","next_check":"2026-11-12"},{"date":"2026-11-09","event_name":"incumbent_switch_thread","post_id":"","asset_id":"","status":"skipped","source_url":"https://example.com/thread-2","action_url":"","reason":"older than 7 days and the author stopped replying","action":"","result":"","next_check":""},{"date":"2026-11-09","event_name":"incumbent_switch_thread","post_id":"","asset_id":"","status":"handled","source_url":"https://example.com/thread-3","action_url":"https://example.com/reply-3","reason":"team leaving [Incumbent B] after a price rise","action":"reply with setup steps for a 5-person team","result":"","next_check":"2026-11-12"},{"date":"2026-11-10","event_name":"incumbent_alternative_query","post_id":"","asset_id":"","status":"handled","source_url":"https://example.com/serp","action_url":"https://example.com/incumbent-a-alternative","reason":"\"[Incumbent A] alternative\" has US demand; page one has no honest side-by-side","action":"publish comparison page","result":"","next_check":"2026-11-17"}],"daily_dates":["2026-11-09","2026-11-10"]}],"dailies":{"2026-11-09":{"date":"2026-11-09","title":"2026-11-09","html":"\u003ch1>2026-11-09\u003c/h1>\n\u003ch2>Playbook\u003c/h2>\n\u003cul>\u003cli>\u003ca href=\"../runs/2026-11-09\">runs/2026-11-09/\u003c/a>\u003c/li>\u003c/ul>\n\u003cp>当前生效：\u003ccode>runs/2026-11-09/\u003c/code>\u003c/p>\n\u003ch2>执行\u003c/h2>\n\u003cul>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code>：\u003ca href=\"https://example.com/thread-1\" target=\"_blank\" rel=\"noopener noreferrer\">thread-1\u003c/a>，回复了两款工具各记下什么的对比，\u003ca href=\"https://example.com/reply-1\" target=\"_blank\" rel=\"noopener noreferrer\">回复\u003c/a>，11-12 看结果\u003c/li>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code>：\u003ca href=\"https://example.com/thread-2\" target=\"_blank\" rel=\"noopener noreferrer\">thread-2\u003c/a>，跳过（超过 7 天，作者已不回复）\u003c/li>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code>：\u003ca href=\"https://example.com/thread-3\" target=\"_blank\" rel=\"noopener noreferrer\">thread-3\u003c/a>，回复了 5 人团队的设置步骤，\u003ca href=\"https://example.com/reply-3\" target=\"_blank\" rel=\"noopener noreferrer\">回复\u003c/a>，11-12 看结果\u003c/li>\u003c/ul>\n\u003ch2>变更\u003c/h2>\n\u003cul>\u003cli>渠道地图确认：6 个渠道标为 do，Newsletters and creators 待确认，LinkedIn 不做（示意）\u003c/li>\u003c/ul>","has_text":true,"rel":"../daily/2026-11-09.md"},"2026-11-10":{"date":"2026-11-10","title":"2026-11-10","html":"\u003ch1>2026-11-10\u003c/h1>\n\u003ch2>Playbook\u003c/h2>\n\u003cp>当前生效：\u003ccode>runs/2026-11-09/\u003c/code>\u003c/p>\n\u003ch2>执行\u003c/h2>\n\u003cul>\u003cli>\u003ccode>incumbent_alternative_query\u003c/code>：发布对比页 \u003ca href=\"https://example.com/incumbent-a-alternative\" target=\"_blank\" rel=\"noopener noreferrer\">incumbent-a-alternative\u003c/a>，11-17 看收录和访问\u003c/li>\u003c/ul>\n\u003ch2>变更\u003c/h2>\n\u003cul>\u003cli>无\u003c/li>\u003c/ul>","has_text":true,"rel":"../daily/2026-11-10.md"}},"i18n":{"today_tab":"Today","week_tab":"This week","opps_tab":"Opportunities","drafts_tab":"Drafts","playbook_tab":"Playbook","readonly":"Read-only preview. Change status in the source files, or tell your agent.","generated":"Generated","sources":"Source files","sources_note":"These links work when the file is opened from the repo's preview/ folder.","week_select":"Weekly plan","latest":"current","viewing":"Viewing","today_is":"Today is","not_today":"The date you are viewing is not today.","historical_week":"This is a historical weekly plan.","goal":"Growth goal","bottleneck":"Bottleneck","confirm":"Please confirm","actions":"Today's actions","opp_items":"Opportunity types to handle","assets":"Assets due","posts":"Posts due","check":"Check today","prep":"Prep","daily_record":"Daily record","no_daily":"No daily file for this date.","no_plan_day":"No plan row for this date.","no_runs":"No weekly plan yet. If Stage A is done, the channel overview is below.","no_plan_json":"This run has no plan JSON, so Today and This week cannot be expanded; the Playbook text is still available.","unrecorded":"Not recorded","themes":"Opportunity types (search themes)","themes_help":"These are the kinds of opportunities to look for this week, not specific posts already found.","real":"Recorded opportunities","real_help":"Only log entries already written in the plan file. No log means no progress is shown.","real_none":"The plan log has no opportunity entries for this day.","daily_not_log":"Text from that day's daily file is below. It is not treated as progress.","copy":"Copy","copied":"Copied","copy_manual":"Copy did not succeed. Select and copy the text below.","draft_empty":"No draft was recorded.","no_posts":"No content-calendar entries this week.","no_assets":"No one-off assets this week.","related":"Related","theme":"Theme","day":"Day","channel":"Channel","status":"Status","channels_week":"Channels this week","channels_map":"Channel map overview","metrics":"Goal and metrics","week_strip":"7-day plan","rules_note":"The rule JSON lives in the plan file; types are shown here as cards.","playbook_json_note":"The rule set is shown as types on the Opportunities tab. Source data is in the plan JSON.","source_playbook":"Weekly playbook","source_plan":"Plan JSON","source_daily":"Daily record","source_brief":"Brief","source_map":"Channel map","handled":"Handled","skipped":"Skipped","none":"None found","published":"Published","moved":"Moved","dropped":"Dropped","planned":"Planned","score":"score","limit":"suggested count","max_hits":"suggested","where":"Where","how":"How","open_source":"Open source","empty_section":"Nothing to show in this section.","brief_tab":"Brief","channels_tab":"Channels","confirm_tab":"To confirm","stage_a_title":"Stage A","stage_a_note":"This is a Stage A preview: the project brief and channel map. Statuses come from the source files; “to confirm” is not a decision to do the channel.","channels_note":"Channels below are from the channel map. Reasons, leads, and suggested actions come from the source text. Statuses are not reinterpreted.","confirm_note":"These items are still marked to confirm in the brief or channel map. Change status in the source files, or tell your agent. “To confirm” is not “do”.","pending_channels":"Channels to confirm","brief_confirm":"Assumptions and items to confirm in the brief","why":"Why it may work","no_brief":"No brief file.","no_channels":"No channel map.","jump":"View details","channel_toc":"Channel list"}}</script>
+<script>
+
+(function () {
+  var dataEl = document.getElementById("preview-data");
+  var DATA = JSON.parse(dataEl.textContent);
+  var I = DATA.i18n;
+  var ALL_TABS = ["today", "week", "opps", "drafts", "playbook", "brief", "channels", "confirm"];
+  var state = {
+    run: DATA.default_run || (DATA.runs[0] && DATA.runs[0].id) || "",
+    date: DATA.default_date || DATA.today,
+    tab: DATA.default_tab || (DATA.has_stage_b ? "today" : "brief")
+  };
+
+  function visibleTabs() {
+    if (DATA.tabs && DATA.tabs.length) return DATA.tabs.slice();
+    if (DATA.has_stage_b) {
+      var tabs = ["today", "week", "opps", "drafts", "playbook"];
+      if (DATA.brief) tabs.push("brief");
+      if ((DATA.channels && DATA.channels.length) || (DATA.channels_overview && DATA.channels_overview.length)) tabs.push("channels");
+      return tabs;
+    }
+    var t = [];
+    if (DATA.brief) t.push("brief");
+    if ((DATA.channels && DATA.channels.length) || (DATA.channels_overview && DATA.channels_overview.length)) t.push("channels");
+    if ((DATA.brief && DATA.brief.confirm) || (DATA.channels || []).some(function (c) { return channelKind(c.status) === "pending"; })) t.push("confirm");
+    return t.length ? t : ["brief"];
+  }
+
+  function channelBadge(status) {
+    if (!status) return badge({ label: I.unrecorded, kind: "unrecorded" });
+    return el("span", { class: "badge " + channelKind(status), text: status });
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (k) {
+      if (k === "class") n.className = attrs[k];
+      else if (k === "html") n.innerHTML = attrs[k];
+      else if (k === "text") n.textContent = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function currentRun() {
+    for (var i = 0; i < DATA.runs.length; i++) if (DATA.runs[i].id === state.run) return DATA.runs[i];
+    return DATA.runs[0] || null;
+  }
+  function runDates(run) {
+    var out = [];
+    if (!run) return out;
+    (run.days || []).forEach(function (d) { if (d.date) out.push(d.date); });
+    if (!out.length && run.week_start && run.week_end) {
+      var cur = run.week_start;
+      while (cur <= run.week_end) {
+        out.push(cur);
+        var dt = new Date(cur + "T00:00:00");
+        dt.setDate(dt.getDate() + 1);
+        var m = String(dt.getMonth() + 1).padStart(2, "0");
+        var day = String(dt.getDate()).padStart(2, "0");
+        cur = dt.getFullYear() + "-" + m + "-" + day;
+      }
+    }
+    return out;
+  }
+  function dayRow(run, dateStr) {
+    if (!run) return null;
+    var rows = run.days || [];
+    for (var i = 0; i < rows.length; i++) if (rows[i].date === dateStr) return rows[i];
+    return null;
+  }
+  function ruleByName(run, name) {
+    if (!run || !name) return null;
+    for (var i = 0; i < (run.rules || []).length; i++) if (run.rules[i].event_name === name) return run.rules[i];
+    return null;
+  }
+  function assetById(run, id) {
+    for (var i = 0; i < (run.assets || []).length; i++) if (run.assets[i].asset_id === id) return run.assets[i];
+    return null;
+  }
+  function postById(run, id) {
+    for (var i = 0; i < (run.posts || []).length; i++) if (run.posts[i].post_id === id) return run.posts[i];
+    return null;
+  }
+  function logsOn(run, dateStr) {
+    return (run && run.log || []).filter(function (e) { return e.date === dateStr; });
+  }
+  function statusInfo(value) {
+    if (value === null || value === undefined || value === "") return { label: I.unrecorded, kind: "unrecorded" };
+    var key = String(value).toLowerCase();
+    var map = { handled: I.handled, skipped: I.skipped, none: I.none, published: I.published, moved: I.moved, dropped: I.dropped, planned: I.planned };
+    if (map[key]) return { label: map[key], kind: key };
+    return { label: String(value), kind: "other" };
+  }
+  function badge(info) {
+    return el("span", { class: "badge " + info.kind, text: info.label });
+  }
+  function channelKind(status) {
+    var raw = status || "";
+    var s = raw.toLowerCase();
+    if (raw.indexOf("做") === 0 || s === "do" || /^do\b/.test(s)) return "do";
+    if (raw.indexOf("不做") === 0 || s.indexOf("don't") === 0 || s.indexOf("dont") === 0) return "skip";
+    if (raw.indexOf("待确认") >= 0 || s.indexOf("to confirm") >= 0) return "pending";
+    if (raw.indexOf("以后再说") === 0 || s.indexOf("later") === 0) return "later";
+    return "other";
+  }
+  function safeHref(url) {
+    if (!url) return null;
+    if (/^(https?:|mailto:)/i.test(url) || url.charAt(0) === "#" || url.charAt(0) === ".") return url;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.indexOf("//") === 0) return null;
+    return url;
+  }
+  function extLink(href, label) {
+    var u = safeHref(href);
+    if (!u) return el("span", { text: label || "" });
+    var a = el("a", { text: label || I.open_source, href: u });
+    if (/^(https?:|mailto:)/i.test(u)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    return a;
+  }
+  function setHtml(node, html) { node.innerHTML = html || ""; return node; }
+  function escText(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function inlineMd(text) {
+    if (!text) return "";
+    var s = String(text);
+    var out = "";
+    var i = 0;
+    while (i < s.length) {
+      if (s.charAt(i) === "`") {
+        var j = s.indexOf("`", i + 1);
+        if (j !== -1) {
+          out += "<code>" + escText(s.slice(i + 1, j)) + "</code>";
+          i = j + 1;
+          continue;
+        }
+      }
+      if (s.charAt(i) === "*" && s.charAt(i + 1) === "*") {
+        var k = s.indexOf("**", i + 2);
+        if (k !== -1) {
+          out += "<strong>" + inlineMd(s.slice(i + 2, k)) + "</strong>";
+          i = k + 2;
+          continue;
+        }
+      }
+      if (s.charAt(i) === "[") {
+        var m = s.slice(i).match(/^\[([^\]]+)\]\(([^)]+)\)/);
+        if (m) {
+          var href = safeHref(m[2].trim());
+          var label = inlineMd(m[1]);
+          if (href) {
+            var extra = /^(https?:|mailto:)/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
+            out += '<a href="' + escText(href) + '"' + extra + ">" + label + "</a>";
+          } else {
+            out += label;
+          }
+          i += m[0].length;
+          continue;
+        }
+      }
+      out += escText(s.charAt(i));
+      i += 1;
+    }
+    return out;
+  }
+  function sep() { return DATA.lang === "zh" ? "： " : ": "; }
+  function labeled(tag, cls, label, text) {
+    var node = el(tag, { class: cls || "" });
+    if (label) node.appendChild(el("strong", { text: label + sep() }));
+    var span = document.createElement("span");
+    span.innerHTML = inlineMd(text);
+    node.appendChild(span);
+    return node;
+  }
+  function prose(tag, cls, text) {
+    return el(tag, { class: cls || "", html: inlineMd(text) });
+  }
+
+  function parseHash() {
+    var h = (location.hash || "").replace(/^#/, "");
+    if (!h) return;
+    var parts = {};
+    h.split("&").forEach(function (p) {
+      var kv = p.split("=");
+      if (kv[0]) parts[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+    });
+    if (parts.r) state.run = parts.r;
+    if (parts.d) state.date = parts.d;
+    if (parts.t) state.tab = parts.t;
+  }
+  function writeHash() {
+    var parts = [];
+    if (DATA.has_stage_b) {
+      parts.push("r=" + encodeURIComponent(state.run || ""));
+      parts.push("d=" + encodeURIComponent(state.date || ""));
+    }
+    parts.push("t=" + encodeURIComponent(state.tab));
+    var next = "#" + parts.join("&");
+    if (location.hash !== next) history.replaceState(null, "", next);
+  }
+
+  function copyText(text, btn, area) {
+    function ok() {
+      var old = btn.textContent;
+      btn.textContent = I.copied;
+      setTimeout(function () { btn.textContent = old; }, 1500);
+      area.className = "copy-fallback";
+    }
+    function fallback() {
+      area.className = "copy-fallback on";
+      area.value = text;
+      area.focus();
+      area.select();
+    }
+    function tryExec() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var succeeded = false;
+      try { succeeded = document.execCommand("copy"); } catch (err) { succeeded = false; }
+      document.body.removeChild(ta);
+      if (succeeded) ok(); else fallback();
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, tryExec);
+    } else {
+      tryExec();
+    }
+  }
+
+  function renderChrome() {
+    var run = currentRun();
+    var weekSel = $("week-select");
+    var weekControls = $("week-controls");
+    var daybox = $("day-strip");
+    var flags = $("view-flags");
+    if (!DATA.has_stage_b) {
+      if (weekControls) weekControls.classList.add("hidden");
+      if (daybox) { daybox.classList.add("hidden"); daybox.innerHTML = ""; }
+      flags.innerHTML = "";
+      flags.appendChild(el("p", { class: "note", text: I.stage_a_note }));
+      $("goal-line").textContent = "";
+      return;
+    }
+    if (weekControls) weekControls.classList.remove("hidden");
+    if (daybox) daybox.classList.remove("hidden");
+    weekSel.innerHTML = "";
+    DATA.runs.forEach(function (r, idx) {
+      var opt = el("option", { value: r.id, text: r.label + (idx === DATA.runs.length - 1 ? " · " + I.latest : "") });
+      weekSel.appendChild(opt);
+    });
+    weekSel.value = state.run;
+    var dates = runDates(run);
+    if (dates.length && dates.indexOf(state.date) < 0) state.date = dates[0];
+    daybox.innerHTML = "";
+    (run && run.days || []).forEach(function (d) {
+      var logs = logsOn(run, d.date);
+      var cls = "day-btn" + (d.date === state.date ? " on" : "") + (d.date === DATA.today ? " is-today" : "") + (logs.length ? " has-log" : "");
+      var btn = el("button", { class: cls, type: "button" }, [
+        el("strong", { text: d.day || "" }),
+        el("small", { text: d.date || "" })
+      ]);
+      btn.addEventListener("click", function () { state.date = d.date; render(); });
+      daybox.appendChild(btn);
+    });
+    flags.innerHTML = "";
+    var bits = [];
+    bits.push(I.viewing + " " + (state.date || "") + " · " + I.today_is + " " + DATA.today);
+    if (state.date !== DATA.today) bits.push(I.not_today);
+    if (run && run.week_end && run.week_end < DATA.today) bits.push(I.historical_week);
+    flags.appendChild(el("p", { class: "meta", text: bits.join("  ·  ") }));
+    if (run && run.bottleneck) {
+      flags.appendChild(labeled("p", "", I.bottleneck, run.bottleneck));
+    }
+    if (run && run.growth_goal) {
+      var g = labeled("p", "meta", I.goal, run.growth_goal);
+      $("goal-line").replaceWith(g);
+      g.id = "goal-line";
+    } else {
+      $("goal-line").textContent = "";
+    }
+  }
+
+  function itemStatus(run, dateStr, kind, id) {
+    var logs = logsOn(run, dateStr).filter(function (e) {
+      if (kind === "event") return e.event_name === id;
+      if (kind === "post") return e.post_id === id;
+      if (kind === "asset") return e.asset_id === id;
+      return false;
+    });
+    if (!logs.length) return statusInfo(null);
+    return statusInfo(logs[logs.length - 1].status);
+  }
+
+  function renderToday() {
+    var root = $("panel-today");
+    root.innerHTML = "";
+    var run = currentRun();
+    if (!DATA.runs.length) {
+      root.appendChild(el("p", { class: "note", text: I.no_runs }));
+      return;
+    }
+    if (run && !run.has_plan) {
+      root.appendChild(el("p", { class: "note", text: I.no_plan_json }));
+    }
+    var row = dayRow(run, state.date);
+    root.appendChild(el("h2", { text: I.actions + " · " + (row && row.day ? row.day + " " : "") + state.date }));
+    if (!row) {
+      root.appendChild(el("p", { class: "note", text: I.no_plan_day }));
+    } else {
+      if (row.check) {
+        root.appendChild(labeled("p", "muted", I.check, row.check));
+      }
+      if (row.prep) {
+        root.appendChild(labeled("p", "muted", I.prep, row.prep));
+      }
+      var g1 = el("div", { class: "grid cols-2" });
+      var c1 = el("section", { class: "card" }, [el("h3", { text: I.opp_items })]);
+      if (!(row.items || []).length) c1.appendChild(el("p", { class: "muted", text: I.empty_section }));
+      (row.items || []).forEach(function (item) {
+        var st = itemStatus(run, state.date, "event", item.event_name);
+        var block = el("div", {});
+        var title = el("p", {});
+        title.appendChild(el("strong", { class: "mono", text: item.event_name }));
+        title.appendChild(document.createTextNode("  "));
+        title.appendChild(badge(st));
+        block.appendChild(title);
+        if (item.channel) block.appendChild(labeled("p", "muted", I.channel, item.channel));
+        if (item.max_hits != null) block.appendChild(labeled("p", "muted", I.max_hits, String(item.max_hits)));
+        if (item.where) block.appendChild(labeled("p", "", I.where, item.where));
+        if (item.how) block.appendChild(labeled("p", "", I.how, item.how));
+        c1.appendChild(block);
+      });
+      g1.appendChild(c1);
+      var c2 = el("section", { class: "card" }, [el("h3", { text: I.assets })]);
+      if (!(row.assets || []).length) c2.appendChild(el("p", { class: "muted", text: I.empty_section }));
+      (row.assets || []).forEach(function (id) {
+        var a = assetById(run, id) || { asset_id: id };
+        var st = itemStatus(run, state.date, "asset", id);
+        var block = el("div", {});
+        var title = el("p", {});
+        title.appendChild(el("strong", { class: "mono", text: a.asset_id || id }));
+        title.appendChild(document.createTextNode("  "));
+        title.appendChild(badge(st));
+        block.appendChild(title);
+        if (a.what) block.appendChild(prose("p", "", a.what));
+        if (a.channel || a.where) block.appendChild(el("p", { class: "muted", text: [a.channel, a.where].filter(Boolean).join(" · ") }));
+        c2.appendChild(block);
+      });
+      g1.appendChild(c2);
+      root.appendChild(g1);
+      var c3 = el("section", { class: "card" }, [el("h3", { text: I.posts })]);
+      if (!(row.posts || []).length) c3.appendChild(el("p", { class: "muted", text: I.empty_section }));
+      (row.posts || []).forEach(function (id) {
+        var p = postById(run, id) || { post_id: id };
+        var stLog = itemStatus(run, state.date, "post", id);
+        var st = stLog.kind === "unrecorded" ? statusInfo(p.status) : stLog;
+        var block = el("div", {});
+        var title = el("p", {});
+        title.appendChild(el("strong", { class: "mono", text: p.post_id || id }));
+        title.appendChild(document.createTextNode("  "));
+        title.appendChild(badge(st));
+        block.appendChild(title);
+        var rel = [p.channel, p.theme ? I.theme + " " + p.theme : "", p.hook].filter(Boolean).join(" · ");
+        if (rel) block.appendChild(el("p", { class: "muted", text: rel }));
+        c3.appendChild(block);
+      });
+      root.appendChild(c3);
+    }
+
+    var real = el("section", {});
+    real.appendChild(el("h2", { text: I.real }));
+    real.appendChild(el("p", { class: "muted", text: I.real_help }));
+    var realLogs = logsOn(run, state.date).filter(function (e) { return e.event_name; });
+    if (!realLogs.length) {
+      real.appendChild(el("p", { class: "note", text: I.real_none }));
+    } else {
+      realLogs.forEach(function (e) {
+        var card = el("article", { class: "card" });
+        var title = el("p", {});
+        title.appendChild(el("strong", { class: "mono", text: e.event_name }));
+        title.appendChild(document.createTextNode("  "));
+        title.appendChild(badge(statusInfo(e.status)));
+        card.appendChild(title);
+        if (e.reason) card.appendChild(prose("p", "", e.reason));
+        if (e.action) card.appendChild(prose("p", "", e.action));
+        if (e.result) card.appendChild(prose("p", "muted", e.result));
+        var links = el("p", {});
+        if (e.source_url) links.appendChild(extLink(e.source_url, I.open_source));
+        if (e.action_url) { links.appendChild(document.createTextNode("  ")); links.appendChild(extLink(e.action_url, I.open_source)); }
+        if (e.source_url || e.action_url) card.appendChild(links);
+        real.appendChild(card);
+      });
+    }
+    root.appendChild(real);
+
+    root.appendChild(el("h2", { text: I.daily_record }));
+    var daily = DATA.dailies[state.date];
+    if (!daily) root.appendChild(el("p", { class: "note", text: I.no_daily }));
+    else {
+      if (!realLogs.length) root.appendChild(el("p", { class: "muted", text: I.daily_not_log }));
+      var box = el("div", { class: "card" });
+      setHtml(box, daily.html || "");
+      root.appendChild(box);
+    }
+
+    if (run && (run.confirm || []).length) {
+      var conf = el("section", { class: "card" }, [el("h3", { text: I.confirm })]);
+      var ul = el("ul", { class: "list" });
+      run.confirm.forEach(function (item) {
+        var li = el("li", {});
+        setHtml(li, (item.checked ? "☑ " : "☐ ") + (item.html || ""));
+        ul.appendChild(li);
+      });
+      conf.appendChild(ul);
+      root.appendChild(conf);
+    }
+  }
+
+  function renderWeek() {
+    var root = $("panel-week");
+    root.innerHTML = "";
+    var run = currentRun();
+    if (!run) { root.appendChild(el("p", { class: "note", text: I.no_runs })); return; }
+    if (!run.has_plan) root.appendChild(el("p", { class: "note", text: I.no_plan_json }));
+    if (run.lede_html) { var le = el("div", { class: "note" }); setHtml(le, run.lede_html); root.appendChild(le); }
+    if (run.stage && run.stage.html) {
+      var st = el("section", { class: "card" }, [el("h3", { text: I.bottleneck })]);
+      setHtml(st.appendChild(el("div", {})), run.stage.html);
+      root.appendChild(st);
+    }
+    if (run.channels_html) {
+      var ch = el("section", { class: "card" }, [el("h3", { text: I.channels_week })]);
+      setHtml(ch.appendChild(el("div", {})), run.channels_html);
+      root.appendChild(ch);
+    }
+    if (run.metrics_html) {
+      var mt = el("section", { class: "card" }, [el("h3", { text: I.metrics })]);
+      setHtml(mt.appendChild(el("div", {})), run.metrics_html);
+      root.appendChild(mt);
+    }
+    root.appendChild(el("h2", { text: I.week_strip }));
+    var wrap = el("div", { class: "table-wrap" });
+    var table = el("table", {});
+    table.appendChild(el("thead", {}, [el("tr", {}, [
+      el("th", { text: I.day }),
+      el("th", { text: I.opp_items }),
+      el("th", { text: I.assets + " / " + I.posts }),
+      el("th", { text: I.check })
+    ])]));
+    var tb = el("tbody", {});
+    (run.days || []).forEach(function (d) {
+      var items = (d.items || []).map(function (it) {
+        return (it.event_name || "") + (it.max_hits != null ? " ×" + it.max_hits : "");
+      }).join("； ") || "—";
+      var extras = [].concat(d.assets || [], d.posts || []).join(", ") || "—";
+      var tr = el("tr", {});
+      if (d.date === state.date) tr.style.background = "var(--sage-soft)";
+      tr.appendChild(el("td", { text: (d.day || "") + " " + (d.date || "") }));
+      tr.appendChild(el("td", { text: items }));
+      tr.appendChild(el("td", { class: "mono", text: extras }));
+      tr.appendChild(el("td", { html: inlineMd(d.check || "") }));
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    wrap.appendChild(table);
+    root.appendChild(wrap);
+    if ((DATA.channels_overview || []).length) {
+      root.appendChild(el("h2", { text: I.channels_map }));
+      var t2 = el("table", {});
+      t2.appendChild(el("thead", {}, [el("tr", {}, [
+        el("th", { text: I.channel }),
+        el("th", { text: I.status }),
+        el("th", { text: I.theme })
+      ])]));
+      var tb2 = el("tbody", {});
+      DATA.channels_overview.forEach(function (c) {
+        tb2.appendChild(el("tr", {}, [
+          el("td", { text: c.name }),
+          el("td", {}, [badge({ label: c.status, kind: channelKind(c.status) })]),
+          el("td", { text: c.play || "" })
+        ]));
+      });
+      t2.appendChild(tb2);
+      root.appendChild(el("div", { class: "table-wrap" }, [t2]));
+    }
+  }
+
+  function renderOpps() {
+    var root = $("panel-opps");
+    root.innerHTML = "";
+    var run = currentRun();
+    root.appendChild(el("h2", { text: I.themes }));
+    root.appendChild(el("p", { class: "muted", text: I.themes_help }));
+    var themes = (run && run.themes) || [];
+    var rules = (run && run.rules) || [];
+    if (!themes.length && !rules.length) root.appendChild(el("p", { class: "note", text: I.empty_section }));
+    var grid = el("div", { class: "grid cols-2" });
+    themes.forEach(function (t) {
+      var card = el("article", { class: "card" });
+      card.appendChild(el("div", { class: "kicker", text: I.themes }));
+      if (t.html) setHtml(card.appendChild(el("div", {})), t.html);
+      else card.appendChild(el("h3", { text: t.name || "" }));
+      grid.appendChild(card);
+    });
+    rules.forEach(function (r) {
+      var card = el("article", { class: "card" });
+      card.appendChild(el("div", { class: "kicker", text: I.channel + " · " + (r.channel || "") }));
+      card.appendChild(el("h3", { class: "mono", text: r.event_name }));
+      if (r.description) card.appendChild(prose("p", "", r.description));
+      var meta = [];
+      if (r.score != null) meta.push(I.score + " " + r.score);
+      if (r.mode) meta.push(r.mode);
+      if (r.limit_num != null) meta.push(I.limit + " " + r.limit_num);
+      if (meta.length) card.appendChild(el("p", { class: "muted", text: meta.join(" · ") }));
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+    if (run) {
+      root.appendChild(el("h2", { text: I.real + " · " + state.date }));
+      root.appendChild(el("p", { class: "muted", text: I.real_help + " " + I.rules_note }));
+      var realLogs = logsOn(run, state.date).filter(function (e) { return e.event_name || e.post_id || e.asset_id; });
+      if (!realLogs.length) root.appendChild(el("p", { class: "note", text: I.real_none }));
+      realLogs.forEach(function (e) {
+        var card = el("article", { class: "card" });
+        var name = e.event_name || e.post_id || e.asset_id;
+        var title = el("p", {});
+        title.appendChild(el("strong", { class: "mono", text: name }));
+        title.appendChild(document.createTextNode("  "));
+        title.appendChild(badge(statusInfo(e.status)));
+        card.appendChild(title);
+        if (e.reason) card.appendChild(prose("p", "", e.reason));
+        if (e.action) card.appendChild(prose("p", "", e.action));
+        if (e.source_url) card.appendChild(el("p", {}, [extLink(e.source_url, I.open_source)]));
+        root.appendChild(card);
+      });
+    }
+  }
+
+  function relatedForPost(run, post) {
+    var bits = [];
+    if (post.day) bits.push(I.day + " " + post.day);
+    if (post.date) bits.push(post.date);
+    if (post.theme) bits.push(I.theme + " " + post.theme);
+    (post.material_assets || []).forEach(function (id) { bits.push(id); });
+    var match = ruleByName(run, post.theme);
+    if (match) bits.push(I.related + " " + match.event_name);
+    return bits.join(" · ");
+  }
+
+  function renderDrafts() {
+    var root = $("panel-drafts");
+    root.innerHTML = "";
+    var run = currentRun();
+    if (!run) { root.appendChild(el("p", { class: "note", text: I.no_runs })); return; }
+    root.appendChild(el("h2", { text: I.posts }));
+    if (!(run.posts || []).length) root.appendChild(el("p", { class: "note", text: I.no_posts }));
+    (run.posts || []).forEach(function (p) {
+      var card = el("article", { class: "card" });
+      var stLog = itemStatus(run, p.date || state.date, "post", p.post_id);
+      var st = stLog.kind === "unrecorded" ? statusInfo(p.status) : stLog;
+      var title = el("p", {});
+      title.appendChild(el("strong", { class: "mono", text: p.post_id }));
+      title.appendChild(document.createTextNode("  "));
+      title.appendChild(badge(st));
+      card.appendChild(title);
+      var rel = relatedForPost(run, p);
+      if (rel) card.appendChild(el("p", { class: "muted", text: rel }));
+      if (p.channel || p.format) card.appendChild(el("p", { class: "muted", text: [p.channel, p.format, p.window].filter(Boolean).join(" · ") }));
+      if (p.hook) card.appendChild(prose("p", "", p.hook));
+      if (p.cta) card.appendChild(prose("p", "muted", p.cta));
+      if (p.materials) card.appendChild(prose("p", "muted", p.materials));
+      if (p.draft) {
+        card.appendChild(el("div", { class: "draft", text: p.draft }));
+        var area = el("textarea", { class: "copy-fallback", readonly: "readonly" });
+        var btn = el("button", { class: "copy-btn", type: "button", text: I.copy });
+        btn.addEventListener("click", function () { copyText(p.draft, btn, area); });
+        card.appendChild(el("div", { class: "copy-row" }, [btn]));
+        card.appendChild(area);
+      } else {
+        card.appendChild(el("p", { class: "muted", text: I.draft_empty }));
+      }
+      root.appendChild(card);
+    });
+    root.appendChild(el("h2", { text: I.assets }));
+    if (!(run.assets || []).length) root.appendChild(el("p", { class: "note", text: I.no_assets }));
+    (run.assets || []).forEach(function (a) {
+      var card = el("article", { class: "card" });
+      card.appendChild(el("p", {}, [el("strong", { class: "mono", text: a.asset_id })]));
+      if (a.day) card.appendChild(el("p", { class: "muted", text: a.day }));
+      if (a.what) card.appendChild(prose("p", "", a.what));
+      if (a.channel || a.where) card.appendChild(el("p", { class: "muted", text: [a.channel, a.where].filter(Boolean).join(" · ") }));
+      root.appendChild(card);
+    });
+  }
+
+  function renderPlaybook() {
+    var root = $("panel-playbook");
+    root.innerHTML = "";
+    var run = currentRun();
+    if (!run || !run.playbook_html) {
+      root.appendChild(el("p", { class: "note", text: I.empty_section }));
+      return;
+    }
+    var art = el("article", { class: "playbook-body card" });
+    setHtml(art, run.playbook_html);
+    root.appendChild(art);
+  }
+
+  function renderBrief() {
+    var root = $("panel-brief");
+    if (!root) return;
+    root.innerHTML = "";
+    var brief = DATA.brief || {};
+    if (!(brief.sections || []).length && !brief.lede_html) {
+      root.appendChild(el("p", { class: "note", text: I.no_brief }));
+      return;
+    }
+    if (brief.lede_html) {
+      var lede = el("div", { class: "card brief-section" });
+      setHtml(lede, brief.lede_html);
+      root.appendChild(lede);
+    }
+    (brief.sections || []).forEach(function (sec) {
+      var card = el("section", { class: "card brief-section" + (sec.kind === "confirm" ? " confirm-card" : "") });
+      card.appendChild(el("h2", { text: sec.title || "" }));
+      if (sec.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), sec.html);
+      root.appendChild(card);
+    });
+  }
+
+  function renderOverviewTable() {
+    var rows = DATA.channels_overview || [];
+    if (!rows.length) return null;
+    var t = el("table", {});
+    t.appendChild(el("thead", {}, [el("tr", {}, [
+      el("th", { text: I.channel }),
+      el("th", { text: I.status }),
+      el("th", { text: I.theme })
+    ])]));
+    var tb = el("tbody", {});
+    rows.forEach(function (c) {
+      tb.appendChild(el("tr", {}, [
+        el("td", { text: c.name }),
+        el("td", {}, [channelBadge(c.status)]),
+        el("td", { text: c.play || "" })
+      ]));
+    });
+    t.appendChild(tb);
+    return el("div", { class: "table-wrap" }, [t]);
+  }
+
+  function renderChannels() {
+    var root = $("panel-channels");
+    if (!root) return;
+    root.innerHTML = "";
+    var channels = DATA.channels || [];
+    if (!channels.length && !(DATA.channels_overview || []).length) {
+      root.appendChild(el("p", { class: "note", text: I.no_channels }));
+      return;
+    }
+    root.appendChild(el("p", { class: "note", text: I.channels_note }));
+    (DATA.channel_notes || []).forEach(function (note) {
+      var card = el("section", { class: "card brief-section" });
+      if (note.title) card.appendChild(el("h3", { text: note.title }));
+      if (note.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), note.html);
+      root.appendChild(card);
+    });
+    var overview = renderOverviewTable();
+    if (overview) {
+      root.appendChild(el("h2", { text: I.channels_map }));
+      root.appendChild(overview);
+    }
+    if (!channels.length) return;
+    root.appendChild(el("h2", { text: I.channel_toc }));
+    var toc = el("div", { class: "channel-toc" });
+    channels.forEach(function (c) {
+      var a = el("a", { class: "toc-chip", href: "#channel-" + c.id });
+      a.appendChild(document.createTextNode(c.name + " "));
+      a.appendChild(channelBadge(c.status));
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var target = $("channel-" + c.id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      toc.appendChild(a);
+    });
+    root.appendChild(toc);
+    channels.forEach(function (c) {
+      var card = el("article", { class: "card channel-card", id: "channel-" + c.id });
+      var head = el("h3", {});
+      head.appendChild(el("span", { text: c.name }));
+      head.appendChild(document.createTextNode(" "));
+      head.appendChild(channelBadge(c.status));
+      card.appendChild(head);
+      if (c.why_html || c.why) {
+        var why = el("p", {});
+        why.appendChild(el("strong", { text: I.why + sep() }));
+        if (c.why_html) setHtml(why.appendChild(el("span", {})), c.why_html);
+        else why.appendChild(el("span", { html: inlineMd(c.why) }));
+        card.appendChild(why);
+      }
+      if (c.intro_html) setHtml(card.appendChild(el("div", { class: "brief-body" })), c.intro_html);
+      (c.sections || []).forEach(function (sec) {
+        if (sec.title) card.appendChild(el("h4", { class: "subhead", text: sec.title }));
+        if (sec.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), sec.html);
+      });
+      root.appendChild(card);
+    });
+  }
+
+  function renderConfirm() {
+    var root = $("panel-confirm");
+    if (!root) return;
+    root.innerHTML = "";
+    root.appendChild(el("p", { class: "note", text: I.confirm_note }));
+    var pending = (DATA.channels || []).filter(function (c) { return channelKind(c.status) === "pending"; });
+    if (pending.length) {
+      root.appendChild(el("h2", { text: I.pending_channels }));
+      var list = el("div", {});
+      pending.forEach(function (c) {
+        var card = el("article", { class: "card confirm-card" });
+        var head = el("h3", {});
+        head.appendChild(el("span", { text: c.name }));
+        head.appendChild(document.createTextNode(" "));
+        head.appendChild(channelBadge(c.status));
+        card.appendChild(head);
+        if (c.why_html || c.why) {
+          var why = el("p", {});
+          why.appendChild(el("strong", { text: I.why + sep() }));
+          if (c.why_html) setHtml(why.appendChild(el("span", {})), c.why_html);
+          else why.appendChild(el("span", { html: inlineMd(c.why) }));
+          card.appendChild(why);
+        }
+        var jump = el("p", {});
+        var a = el("a", { href: "#channel-" + c.id, text: I.jump });
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          state.tab = "channels";
+          render();
+          var target = $("channel-" + c.id);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        jump.appendChild(a);
+        card.appendChild(jump);
+        list.appendChild(card);
+      });
+      root.appendChild(list);
+    }
+    var confirm = DATA.brief && DATA.brief.confirm;
+    if (confirm) {
+      var card = el("section", { class: "card confirm-card" });
+      card.appendChild(el("h2", { text: confirm.title || I.brief_confirm }));
+      if (confirm.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), confirm.html);
+      root.appendChild(card);
+    }
+    if (!pending.length && !confirm) {
+      root.appendChild(el("p", { class: "muted", text: I.empty_section }));
+    }
+  }
+
+  function renderFooter() {
+    var run = currentRun();
+    var ul = $("source-list");
+    ul.innerHTML = "";
+    function add(label, href) {
+      if (!href) return;
+      var li = el("li", {});
+      li.appendChild(el("span", { text: label + sep() }));
+      li.appendChild(extLink(href, href));
+      ul.appendChild(li);
+    }
+    add(I.source_brief, DATA.brief_rel);
+    add(I.source_map, DATA.map_rel);
+    if (run) {
+      add(I.source_playbook, run.playbook_rel);
+      add(I.source_plan, run.plan_rel);
+    }
+    var daily = DATA.dailies[state.date];
+    if (daily && daily.rel) add(I.source_daily, daily.rel);
+  }
+
+  function applyTabVisibility() {
+    var vis = visibleTabs();
+    ALL_TABS.forEach(function (id) {
+      var btn = $("tab-" + id);
+      if (btn) btn.style.display = vis.indexOf(id) >= 0 ? "" : "none";
+    });
+    if (vis.indexOf(state.tab) < 0) state.tab = DATA.default_tab || vis[0] || "brief";
+  }
+
+  function showTab() {
+    applyTabVisibility();
+    ALL_TABS.forEach(function (id) {
+      var btn = $("tab-" + id);
+      var panel = $("panel-" + id);
+      if (btn) btn.className = (state.tab === id) ? "on" : "";
+      if (panel) panel.className = "panel" + (state.tab === id ? " on" : "");
+    });
+  }
+
+  function render() {
+    if (!currentRun() && DATA.runs.length) state.run = DATA.runs[DATA.runs.length - 1].id;
+    renderChrome();
+    renderToday();
+    renderWeek();
+    renderOpps();
+    renderDrafts();
+    renderPlaybook();
+    renderBrief();
+    renderChannels();
+    renderConfirm();
+    renderFooter();
+    showTab();
+    writeHash();
+  }
+
+  parseHash();
+  $("week-select").addEventListener("change", function () {
+    state.run = this.value;
+    var run = currentRun();
+    var dates = runDates(run);
+    if (dates.indexOf(DATA.today) >= 0) state.date = DATA.today;
+    else if (dates.length) {
+      var inWeek = (run.daily_dates || []).filter(function (d) { return dates.indexOf(d) >= 0; });
+      state.date = inWeek.length ? inWeek[inWeek.length - 1] : dates[0];
+    }
+    render();
+  });
+  ALL_TABS.forEach(function (id) {
+    var btn = $("tab-" + id);
+    if (btn) btn.addEventListener("click", function () { state.tab = id; render(); });
+  });
+  window.addEventListener("hashchange", function () { parseHash(); render(); });
+  render();
+})();
+
+</script>
+</body>
+</html>

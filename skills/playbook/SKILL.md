@@ -276,6 +276,7 @@ projects/<product>/
   channel-map.md        Stage A: each fitting channel's plays, leads, executable items, and the user's decision
   runs/YYYY-MM-DD/      Stage B: <product>-growth-playbook-YYYY-MM-DD.md and <product>-growth-plan-YYYY-MM-DD.json
   daily/YYYY-MM-DD.md   what was run and executed that day
+  preview/index.html    generated, read-only HTML preview (open in a browser)
 ```
 
 1. **`brief.md`** — the 14 brief items (including 自有账号现状) written out in full, with dates and sources,
@@ -296,6 +297,11 @@ projects/<product>/
    or a launch), `plan` (D1–D7, each day's items name an `event_name`, a suggested
    `max_hits`, where and how, plus the `assets` and `posts` due that day), and `log`
    (empty).
+5. **`preview/index.html`** — a generated, read-only view of those files (Today, this
+   week, opportunities, drafts, Playbook; or, after Stage A only, the brief, channel map, and items to confirm). After writing or updating the files above,
+   run `python3 scripts/render_preview.py projects/<product>` and tell the user they
+   can open `preview/index.html` in a browser. Markdown and the plan JSON remain the
+   source of truth; never write status into the HTML.
 
 The rule set appears in the weekly playbook and the plan file only, identical in
 both. Channel how-to lives in the map; the weekly playbook links to it.
@@ -306,7 +312,7 @@ file's `log` with its `event_name` (or `post_id` / `asset_id`), source link, wha
 including bad ones (removed, no clicks); for posts, fill 24-hour and 7-day numbers.
 Draft the next day's posts the day before. Add a line to that day's
 `projects/<product>/daily/YYYY-MM-DD.md`. Append only; never rewrite `rules`, `assets`
-or `plan` mid-week. The next run starts from that log (step 5). When the user changes
+or `plan` mid-week. Regenerate `preview/index.html` after those updates. The next run starts from that log (step 5). When the user changes
 their mind about a channel, update its 状态 in the map.
 
 **Rule set JSON.** Rules define **opportunity types**: a kind of outside signal

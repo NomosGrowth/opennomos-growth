@@ -10,6 +10,7 @@ projects/northstar-notes/
   channel-map.md     fitting channels with plays, leads, items and the founder's decision (Stage A)
   runs/2026-11-09/   one week's playbook and plan JSON, from the "do" channels (Stage B)
   daily/             what was executed each day
+  preview/           generated read-only HTML preview of the files above
 ```
 
 | File | What it is |
@@ -19,3 +20,4 @@ projects/northstar-notes/
 | [runs/2026-11-09/northstar-notes-growth-playbook-2026-11-09.md](projects/northstar-notes/runs/2026-11-09/northstar-notes-growth-playbook-2026-11-09.md) | The week: stage and bottleneck, channels in play, opportunities, goal, rule set JSON, D1–D7 plan, assets, per-channel specifics, items to confirm |
 | [runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json](projects/northstar-notes/runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json) | Plan file: `snapshot`, `rules` and `assets` with `channel`, the D1–D7 `plan`, and `log` entries from the first days |
 | [daily/2026-11-09.md](projects/northstar-notes/daily/2026-11-09.md), [daily/2026-11-10.md](projects/northstar-notes/daily/2026-11-10.md) | Daily records: which run is in force and what was handled that day; the same items are in the plan file's `log` |
+| [preview/index.html](projects/northstar-notes/preview/index.html) | Read-only HTML preview of the files above, including Brief and Channels (`python3 scripts/render_preview.py examples/projects/northstar-notes`) |

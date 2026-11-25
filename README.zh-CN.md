@@ -78,6 +78,8 @@ Agent 会调用一次 `discover_tools`（或 `list_case_tags`）。调用成功�
 - `<产品>-growth-playbook-YYYY-MM-DD.md`：本周的一页纸。当前阶段和卡点、本周渠道（链接到地图）、本周机会、目标与计量、**规则 JSON**（[规则结构](docs/rule-schema.md)）、**D1–D7 计划表**、**内容日历**（自己的账号发什么、什么时候发、要准备哪些素材）、一次性资产、各渠道本周要点、需要你确认的事项。
 - `<产品>-growth-plan-YYYY-MM-DD.json`：同一套规则和 D1–D7 计划的结构化版本，加上状态快照 `snapshot`、自有发布的 `content_calendar`、一次性资产 `assets`，和起初为空的执行记录 `log`（[格式](docs/rule-schema.md)）。
 
+写完后会再生成一份只读预览 `projects/<产品>/preview/index.html`。用浏览器打开即可看今日、本周、机会和稿件；若还只有第一阶段，则看简报、渠道地图和待确认项。Markdown 和计划 JSON 仍是真源。重新生成：`python3 scripts/render_preview.py projects/<产品>`。
+
 完整示例项目见 [examples/](examples/)。
 
 执行过程中，每处理一条机会或发出一条帖子就告诉 Agent（「记一条：我按 `incumbent_switch_thread` 回了 <链接>」或「`x_build_log_d2` 发了：<链接>」），它会往计划文件的 `log` 里追加一条，并在 `projects/<产品>/daily/<日期>.md` 记一行。下周再让它跑，它会先更新 brief 和地图（新线索追加，新渠道标「待确认」），再读上周的记录，写新一周。
