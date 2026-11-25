@@ -9,7 +9,10 @@
   contribution_enabled; each `channel` in rules, plan items and assets is a heading
   in the project's channel-map.md; the weekly playbook's rule JSON equals the plan's;
   content_calendar posts (optional) have the required fields, unique post_ids, a
-  valid day, known material_assets, and appear in the matching plan day's posts
+  valid day, known material_assets, and appear in the matching plan day's posts;
+  each plan item's event_name is in rules; each day's date matches week_start
+  plus D(n-1); every examples/projects day has opportunity items (projects/
+  days without items are a warning, so historical runs are not rewritten)
   (runs that still have a legacy *-summary-*.md are only parsed)
 """
 from __future__ import annotations
@@ -17,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,7 +91,7 @@ def check_projects(errors: list[str], warnings: list[str]) -> None:
             for asset in plan.get("assets", []):
                 used.append(("assets", asset.get("channel")))
             asset_ids = {a.get("asset_id") for a in plan.get("assets", [])}
-            day_posts = {d.get("day"): set(d.get("posts", [])) for d in plan.get("plan", [])}
+            day_posts = {d.get("day"): set(d.get("posts") or []) for d in plan.get("plan", [])}
             post_ids: set[str] = set()
             for i, post in enumerate(plan.get("content_calendar", [])):
                 for key in POST_KEYS:
@@ -108,8 +112,35 @@ def check_projects(errors: list[str], warnings: list[str]) -> None:
             for day, pids in day_posts.items():
                 for pid in pids - post_ids:
                     errors.append(f"{rel}: plan {day} lists unknown post {pid}")
+            week_start = plan.get("week_start")
+            rule_names = {r.get("event_name") for r in rules if r.get("event_name")}
+            example_plan = "examples" in rel.parts
             for day in plan.get("plan", []):
-                for item in day.get("items", []):
+                day_id = day.get("day")
+                items = day.get("items") or []
+                if week_start and day_id in DAYS:
+                    try:
+                        expected = (
+                            date.fromisoformat(str(week_start))
+                            + timedelta(days=int(str(day_id)[1:]) - 1)
+                        ).isoformat()
+                    except ValueError:
+                        errors.append(f"{rel}: {day_id} date {day.get('date')} or week_start {week_start} is not a valid date")
+                    else:
+                        if day.get("date") != expected:
+                            errors.append(
+                                f"{rel}: {day_id} date {day.get('date')} does not match week_start {week_start} (expected {expected})"
+                            )
+                if not items:
+                    msg = f"{rel}: {day_id} has no opportunity items"
+                    if example_plan:
+                        errors.append(msg)
+                    else:
+                        warnings.append(msg)
+                for item in items:
+                    ev = item.get("event_name")
+                    if ev not in rule_names:
+                        errors.append(f"{rel}: {day_id} item event_name '{ev}' is not in rules")
                     used.append(("plan", item.get("channel")))
             for where, ch in used:
                 if ch is None:

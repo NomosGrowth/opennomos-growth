@@ -5,7 +5,8 @@ Markdown and the plan JSON remain the source of truth. The HTML is a
 derived view: regenerate it after those files change. Never write status
 into the preview.
 
-  python3 scripts/render_preview.py projects/opennomos
+  python3 scripts/render_preview.py projects/<product>
+  python3 scripts/render_preview.py --check
   python3 scripts/render_preview.py --check examples/projects/northstar-notes
 """
 from __future__ import annotations
@@ -21,14 +22,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Asia/Shanghai")
-DAY_IDS = {f"D{i}" for i in range(1, 8)}
 RUN_DIR_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:-([a-z]))?$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 HEADING_RE = re.compile(r"^(#{1,4})\s+(.+?)\s*$")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
-MD_CODE_RE = re.compile(r"`([^`]+)`")
-MD_BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
-MD_ITALIC_RE = re.compile(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)")
 CHECK_RE = re.compile(r"^(\s*)[-*]\s+\[([ xX])\]\s+(.*)$")
 UL_RE = re.compile(r"^(\s*)[-*]\s+(.*)$")
 OL_RE = re.compile(r"^(\s*)\d+\.\s+(.*)$")
@@ -107,6 +104,7 @@ I18N = {
         "how": "怎么处理",
         "open_source": "打开来源",
         "empty_section": "这一节没有可展示的内容。",
+        "noscript": "请开启 JavaScript 查看这份只读预览。",
         "brief_tab": "简报",
         "channels_tab": "渠道",
         "confirm_tab": "待确认",
@@ -195,6 +193,7 @@ I18N = {
         "how": "How",
         "open_source": "Open source",
         "empty_section": "Nothing to show in this section.",
+        "noscript": "Turn on JavaScript to view this read-only preview.",
         "brief_tab": "Brief",
         "channels_tab": "Channels",
         "confirm_tab": "To confirm",
@@ -366,6 +365,26 @@ def md_to_html(text: str, source_file: Path | None = None, preview_dir: Path | N
     return "\n".join(b for b in blocks if b)
 
 
+def _is_new_md_block(line: str) -> bool:
+    if not line.strip():
+        return True
+    if HEADING_RE.match(line) or CHECK_RE.match(line) or UL_RE.match(line) or OL_RE.match(line):
+        return True
+    if line.startswith((">", "```", "~~~", "|")):
+        return True
+    if line.strip() in ("---", "***"):
+        return True
+    return False
+
+
+def _consume_wrapped_lines(lines: list[str], i: int, parts: list[str]) -> int:
+    """Append indented or lazy continuation lines onto the current block."""
+    while i < len(lines) and not _is_new_md_block(lines[i]):
+        parts.append(lines[i].strip())
+        i += 1
+    return i
+
+
 def _md_blocks(text: str, source_file: Path | None, preview_dir: Path | None) -> str:
     def inl(s: str) -> str:
         return inline_md(s, source_file, preview_dir)
@@ -411,17 +430,33 @@ def _md_blocks(text: str, source_file: Path | None, preview_dir: Path | None) ->
                 um = UL_RE.match(lines[i])
                 om = OL_RE.match(lines[i])
                 if cm:
+                    parts = [cm.group(3)]
+                    i += 1
+                    i = _consume_wrapped_lines(lines, i, parts)
                     box = "☑" if cm.group(2).lower() == "x" else "☐"
-                    items.append(f"{box} {inl(cm.group(3))}")
-                    i += 1
+                    items.append(f"{box} {inl(' '.join(parts))}")
                 elif om and ordered:
-                    items.append(inl(om.group(2)))
+                    parts = [om.group(2)]
                     i += 1
+                    i = _consume_wrapped_lines(lines, i, parts)
+                    items.append(inl(" ".join(parts)))
                 elif um and not ordered:
-                    items.append(inl(um.group(2)))
+                    parts = [um.group(2)]
                     i += 1
+                    i = _consume_wrapped_lines(lines, i, parts)
+                    items.append(inl(" ".join(parts)))
                 else:
                     break
+                # Blanks between items stay in the list if the next non-empty line is another item.
+                j = i
+                while j < len(lines) and not lines[j].strip():
+                    j += 1
+                if j < len(lines) and (
+                    CHECK_RE.match(lines[j])
+                    or (ordered and OL_RE.match(lines[j]))
+                    or ((not ordered) and UL_RE.match(lines[j]))
+                ):
+                    i = j
             tag = "ol" if ordered else "ul"
             lis = "".join(f"<li>{body}</li>" for body in items)
             out.append(f"<{tag}>{lis}</{tag}>")
@@ -461,7 +496,18 @@ def split_sections(md: str) -> list[tuple[str, str]]:
     sections: list[tuple[str, str]] = []
     current = "title"
     buf: list[str] = []
+    fence: str | None = None
     for line in lines:
+        stripped = line.strip()
+        if fence:
+            buf.append(line)
+            if stripped.startswith(fence):
+                fence = None
+            continue
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            fence = "```" if stripped.startswith("```") else "~~~"
+            buf.append(line)
+            continue
         if line.startswith("## "):
             sections.append((current, "\n".join(buf).strip()))
             current = line[3:].strip()
@@ -500,9 +546,19 @@ def detect_lang(playbook_md: str | None, channel_md: str | None = None) -> str:
 
 def parse_opportunity_themes(section_md: str, source_file: Path, preview_dir: Path) -> list[dict]:
     themes: list[dict] = []
-    for m in re.finditer(r"^\s*\d+\.\s+\*\*(.+?)\*\*\s*[—–:：-]\s*(.*)$", section_md, re.M):
+    item_re = re.compile(r"^\s*\d+\.\s+\*\*(.+?)\*\*\s*[—–:：-]\s*(.*)$")
+    lines = section_md.replace("\r\n", "\n").split("\n")
+    i = 0
+    while i < len(lines):
+        m = item_re.match(lines[i])
+        if not m:
+            i += 1
+            continue
         name = m.group(1).strip()
-        rest = m.group(2).strip()
+        parts = [m.group(2).strip()]
+        i += 1
+        i = _consume_wrapped_lines(lines, i, parts)
+        rest = " ".join(p for p in parts if p).strip()
         links = []
         for lm in MD_LINK_RE.finditer(rest):
             href = rewrite_url(lm.group(2), source_file, preview_dir)
@@ -545,14 +601,39 @@ def parse_stage(section_md: str) -> dict:
         ("since_last", ("和上次比：", "和上次比:", "Since last time:", "Since last time：")),
         ("bottleneck", ("卡点：", "卡点:", "Bottleneck:", "Bottleneck：")),
     )
-    for line in section_md.splitlines():
-        s = re.sub(r"^[-*]\s+", "", line).strip()
-        s = re.sub(r"^\*\*[^*]+\*\*\s*:?\s*", "", s, count=1)
+    lines = section_md.replace("\r\n", "\n").split("\n")
+    i = 0
+    current: str | None = None
+    parts: list[str] = []
+
+    def flush() -> None:
+        nonlocal current, parts
+        if current:
+            out[current] = " ".join(p for p in parts if p).strip()
+        current = None
+        parts = []
+
+    while i < len(lines):
+        raw = lines[i]
+        s = re.sub(r"^[-*]\s+", "", raw).strip()
+        # Unwrap a leading **label** (keep the inner text, including any colon).
+        s = re.sub(r"^\*\*([^*]+)\*\*\s*", r"\1 ", s, count=1).strip()
+        matched = False
         for key, keys in prefixes:
             for k in keys:
                 if s.startswith(k):
-                    out[key] = s[len(k):].strip()
+                    flush()
+                    current = key
+                    parts = [s[len(k):].strip()]
+                    i += 1
+                    i = _consume_wrapped_lines(lines, i, parts)
+                    matched = True
                     break
+            if matched:
+                break
+        if not matched:
+            i += 1
+    flush()
     return out
 
 
@@ -1206,6 +1287,7 @@ def html_page(data: dict) -> str:
   <div id="panel-brief" class="panel"></div>
   <div id="panel-channels" class="panel"></div>
   <div id="panel-confirm" class="panel"></div>
+  <noscript><p class="note">{esc(i18n["noscript"])}</p></noscript>
   <footer class="foot">
     <p>{esc(i18n["sources"])} · {esc(i18n["sources_note"])}</p>
     <ul id="source-list"></ul>
@@ -1301,27 +1383,67 @@ Grow.
         errors.append(f"brief confirm text mismatch: {brief['confirm']}")
     if product_title(Path("demo"), [], "# Jev Trade 项目背景\n") != "Jev Trade":
         errors.append("product_title did not strip 项目背景")
+    wrapped_list = """- **In one sentence:** a working product and 14 paying teams, but new visitors cannot
+  start a trial and almost nobody finds it in search.
+- **Since last time:** first run, no earlier snapshot to compare.
+- **Bottleneck:** the product path. The comparison-page CTA leads to a waitlist
+  (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.
+"""
+    list_html = md_to_html(wrapped_list, None, None, lang="en")
+    if "</li></ul>\n<p>" in list_html or "<p>  start a trial" in list_html:
+        errors.append(f"wrapped list item was split: {list_html}")
+    if "start a trial and almost nobody finds it in search" not in list_html or "<li>" not in list_html:
+        errors.append(f"wrapped list item not kept in the li: {list_html}")
+    if "Fixing it is D1." not in list_html:
+        errors.append(f"bottleneck continuation dropped: {list_html}")
+    opp = """1. **Comparison pages for named incumbents** — 4 pages; success is 2 showing
+   impressions by day 10. [SERP, 2026-11-09](https://example.com/serp)
+2. **Free action-item extractor** — 100 uses and 10 sign-ups in its first week. [case](https://example.com/case)
+"""
+    themes = parse_opportunity_themes(opp, Path("x.md"), Path("preview"))
+    if len(themes) != 2:
+        errors.append(f"theme count: {themes}")
+    elif "impressions by day 10" not in themes[0]["text"] or not themes[0]["links"]:
+        errors.append(f"multiline theme truncated: {themes[0]}")
+    elif themes[0]["links"][0].get("href") != "https://example.com/serp":
+        errors.append(f"theme link missing: {themes[0]}")
+    stage = parse_stage(wrapped_list)
+    if "cannot start a trial" not in (stage.get("conclusion") or ""):
+        errors.append(f"official stage conclusion not parsed: {stage}")
+    if stage.get("bottleneck", "").find("Fixing it is D1.") < 0:
+        errors.append(f"official stage bottleneck not parsed: {stage}")
+    zh_stage = parse_stage("- **卡点：** 产品路径")
+    if zh_stage.get("bottleneck") != "产品路径":
+        errors.append(f"bold 卡点： not parsed: {zh_stage}")
+    fenced = "# Title\n\n## Real\n\nHello\n\n```md\n## Fake heading\ninside fence\n```\n\nAfter\n"
+    names = [n for n, _b in split_sections(fenced)]
+    if "Fake heading" in names or "Real" not in names:
+        errors.append(f"fenced ## was treated as a section: {names}")
     return errors
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate a read-only HTML preview for a Playbook project.")
     parser.add_argument("projects", nargs="*", type=Path, help="project directories (contain brief.md / runs / daily)")
-    parser.add_argument("--check", action="store_true", help="run critical-path checks; also generate if projects are given")
+    parser.add_argument("--check", action="store_true", help="run critical-path checks without writing preview files")
     args = parser.parse_args(argv)
 
     if args.check:
         errors = self_check()
+        for project in args.projects:
+            try:
+                collect_project(project)
+            except Exception as exc:
+                errors.append(f"{project}: {exc}")
         if errors:
             print("CHECK FAIL")
             for e in errors:
                 print("-", e)
             return 1
         print("CHECK OK")
+        return 0
 
     if not args.projects:
-        if args.check:
-            return 0
         parser.print_help()
         return 2
 

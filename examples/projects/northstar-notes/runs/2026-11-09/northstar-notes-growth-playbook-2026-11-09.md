@@ -17,7 +17,7 @@ new paying teams (see [brief.md](../../brief.md)).
 
 - [Product and conversion](../../channel-map.md#product-and-conversion): fix the trial CTA on D1.
 - [SEO comparison pages](../../channel-map.md#seo-comparison-pages): 4 incumbent pages.
-- [Community](../../channel-map.md#community): about 8 founder replies.
+- [Community](../../channel-map.md#community): about 10 founder replies.
 - [Free tools](../../channel-map.md#free-tools): ship the extractor on D5.
 - [Directories and listings](../../channel-map.md#directories-and-listings): AlternativeTo and G2 on D3.
 - [Pricing](../../channel-map.md#pricing): annual anchor on D6.
@@ -94,9 +94,39 @@ incumbents they want to leave and the founder can write both.
 | D4 | Reply to 3 `incumbent_switch_thread` hits | Developer builds the extractor | tool works on 5 real notes |
 | D5 | Answer 3 `action_item_workflow_ask` hits with the extractor link | `ship_extractor` | uses, sign-ups |
 | D6 | Handle 2 more `incumbent_alternative_query` hits (pages 3–4); answer 2 `action_item_workflow_ask` hits | `annual_anchor` | pages live |
-| D7 | No new hits | Review the log per rule against trial starts: keep, re-score or drop each rule | decision written per rule |
+| D7 | Reply to 2 `incumbent_switch_thread` hits in r/ProductManagement and Lenny's Slack; log each | Review the log per rule against trial starts: keep, re-score or drop each rule | 2 replies logged; decision written per event_name |
 
 Pages come on D2 before most replies so replies have something to link to.
+
+## Content calendar
+
+This week's themes: 1) trial path is open on the comparison pages — materials from `fix_trial_cta`; 2) free action-item extractor is live — materials from `ship_extractor`.
+Last week: first run, no previous posts to review.
+
+| Day | Platform | Window | Format | Theme · hook | Materials (who, due) | CTA |
+| --- | --- | --- | --- | --- | --- | --- |
+| D2 | Product site (Product and conversion) | 09:00–11:00 PT（待验证） | short site note + screenshot | trial_cta_fixed · "The comparison pages used to drop you on a waitlist. They now go to a trial." | before/after CTA screenshot (from `fix_trial_cta`, D1) | https://northstar.example/compare?utm_campaign=growth_20261109_d2 |
+| D5 | Product site (Free tools) | 09:00–11:00 PT（待验证） | short announcement + sample output | extractor_live · "Paste a meeting note, get owners and due dates. Export is the only sign-up wall." | sample note and extracted action list (from `ship_extractor`, D5) | https://northstar.example/tools?utm_campaign=growth_20261109_d5 |
+
+Both posts are planned drafts for this official example. They have not been published, and no reach or trial numbers are claimed.
+
+### First drafts
+
+**compare_trial_note_d2**
+
+The comparison pages used to send you to a waitlist. That path is now a trial sign-up.
+
+If you are looking at an [Incumbent A] or [Incumbent B] alternative, you can start a trial from the page itself: https://northstar.example/compare?utm_campaign=growth_20261109_d2
+
+(Planned draft for this official example; not a published post and not a real result.)
+
+**extractor_live_d5**
+
+We shipped a free action-item extractor: paste a meeting note and get owners and due dates. Export is the only step that asks for a sign-up.
+
+Try it with a real note: https://northstar.example/tools?utm_campaign=growth_20261109_d5
+
+(Planned draft for this official example; not a published post and not a real result.)
 
 ## One-off assets
 

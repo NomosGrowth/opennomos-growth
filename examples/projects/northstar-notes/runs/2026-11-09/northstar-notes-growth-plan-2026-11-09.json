@@ -59,6 +59,46 @@
       }
     }
   ],
+  "content_calendar": [
+    {
+      "post_id": "compare_trial_note_d2",
+      "channel": "Product and conversion",
+      "day": "D2",
+      "date": "2026-11-10",
+      "window": "09:00–11:00 PT（待验证）",
+      "format": "short site note + screenshot",
+      "theme": "trial_cta_fixed",
+      "hook": "The comparison pages used to drop you on a waitlist. They now go to a trial.",
+      "cta": "https://northstar.example/compare?utm_campaign=growth_20261109_d2",
+      "materials": [
+        "before/after screenshot of the comparison-page CTA"
+      ],
+      "material_assets": [
+        "fix_trial_cta"
+      ],
+      "draft": "The comparison pages used to send you to a waitlist. That path is now a trial sign-up.\n\nIf you are looking at an [Incumbent A] or [Incumbent B] alternative, you can start a trial from the page itself: https://northstar.example/compare?utm_campaign=growth_20261109_d2\n\n(Planned draft for this official example; not a published post and not a real result.)",
+      "status": "planned"
+    },
+    {
+      "post_id": "extractor_live_d5",
+      "channel": "Free tools",
+      "day": "D5",
+      "date": "2026-11-13",
+      "window": "09:00–11:00 PT（待验证）",
+      "format": "short announcement + sample output",
+      "theme": "extractor_live",
+      "hook": "Paste a meeting note, get owners and due dates. Export is the only sign-up wall.",
+      "cta": "https://northstar.example/tools?utm_campaign=growth_20261109_d5",
+      "materials": [
+        "one sample note and the extracted action list"
+      ],
+      "material_assets": [
+        "ship_extractor"
+      ],
+      "draft": "We shipped a free action-item extractor: paste a meeting note and get owners and due dates. Export is the only step that asks for a sign-up.\n\nTry it with a real note: https://northstar.example/tools?utm_campaign=growth_20261109_d5\n\n(Planned draft for this official example; not a published post and not a real result.)",
+      "status": "planned"
+    }
+  ],
   "assets": [
     {
       "asset_id": "fix_trial_cta",
@@ -128,7 +168,10 @@
         }
       ],
       "prep": "",
-      "check": "2 pages live, submitted to Search Console"
+      "check": "2 pages live, submitted to Search Console",
+      "posts": [
+        "compare_trial_note_d2"
+      ]
     },
     {
       "day": "D3",
@@ -180,6 +223,9 @@
       "check": "uses and sign-ups from the tool",
       "assets": [
         "ship_extractor"
+      ],
+      "posts": [
+        "extractor_live_d5"
       ]
     },
     {
@@ -210,9 +256,17 @@
     {
       "day": "D7",
       "date": "2026-11-15",
-      "items": [],
+      "items": [
+        {
+          "event_name": "incumbent_switch_thread",
+          "channel": "Community",
+          "max_hits": 2,
+          "where": "r/ProductManagement, Lenny's Slack",
+          "how": "reply with a concrete answer"
+        }
+      ],
       "prep": "Review the log per rule against trial starts: keep, re-score or drop each rule",
-      "check": "decision written per event_name"
+      "check": "2 replies logged; decision written per event_name"
     }
   ],
   "log": [

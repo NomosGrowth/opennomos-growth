@@ -66,7 +66,7 @@ If MCP is connected, the agent uses it. If not, it continues with public sources
 
 It works in two stages, saved in `projects/<product>/`:
 
-**Stage A — map everything (wide).** If your growth goal, hours per week, budget, team or how money works aren't known, the agent asks once in a short list first (say "use defaults" to skip). It then writes:
+**Stage A — map everything (wide).** If your growth goal, budget, team or how money works aren't known, the agent asks once in a short list first (say "use defaults" to skip). It then writes:
 
 - `brief.md` — the project background, as complete as it can make it: product, ICP, alternatives, price, stage with numbers, resources, what was tried, assumptions. Updated in place on later runs.
 - `channel-map.md` — look at every channel that could reach your buyers; write only those that fit now (not a shortest-path shortlist, and not a list of 不适用). For each fitting channel: why it may work, the main play, enough evidence or leads for you to decide, and what was searched. Each has a status: 待确认 / 做 / 不做 / 以后再说. After you mark 做, Stage B adds templates, denser leads and the content calendar where useful.
