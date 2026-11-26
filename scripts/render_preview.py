@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate a read-only local HTML preview of a Playbook project.
+"""Generate a read-only Stage B workbench preview of a Playbook project.
 
 Markdown and the plan JSON remain the source of truth. The HTML is a
-derived view: regenerate it after those files change. Never write status
-into the preview.
+derived view of those files, written only after Stage B (the weekly
+playbook and plan). Stage A (brief and channel map only) does not
+generate a preview page. Never write status into the preview.
 
   python3 scripts/render_preview.py projects/<product>
   python3 scripts/render_preview.py --check
@@ -20,6 +21,8 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from preview_workbench import render_workbench, stage_a_skip_message
 
 TZ = ZoneInfo("Asia/Shanghai")
 RUN_DIR_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:-([a-z]))?$")
@@ -59,7 +62,7 @@ I18N = {
         "daily_record": "当日记录",
         "no_daily": "这一天没有 daily 记录。",
         "no_plan_day": "这一天没有周计划条目。",
-        "no_runs": "还没有周计划。若已完成 Stage A，可先看下面的渠道总览。",
+        "no_runs": "还没有周计划。预览只在第二阶段写出 Playbook 之后生成。",
         "no_plan_json": "这次运行没有计划 JSON，本周和今日按计划无法展开；Playbook 原文仍可看。",
         "unrecorded": "未记录",
         "themes": "机会类型（搜索主题）",
@@ -104,12 +107,12 @@ I18N = {
         "how": "怎么处理",
         "open_source": "打开来源",
         "empty_section": "这一节没有可展示的内容。",
-        "noscript": "请开启 JavaScript 查看这份只读预览。",
+        "noscript": "复制稿件需要 JavaScript。没有脚本时，仍可用左侧入口查看只读内容。",
         "brief_tab": "简报",
         "channels_tab": "渠道",
         "confirm_tab": "待确认",
         "stage_a_title": "第一阶段",
-        "stage_a_note": "这是第一阶段预览：项目简报和渠道地图。渠道状态以源文件为准；「待确认」不是已经选定去做。",
+        "stage_a_note": "第一阶段不生成预览页。预览只在第二阶段写出本周 Playbook 之后生成。",
         "channels_note": "下面是渠道地图里的适合渠道。理由、线索和行动建议来自原文，状态也不另作判断。",
         "confirm_note": "这些是简报和渠道地图里仍待确认的事项。改状态请改源文件，或告诉你的 Agent。「待确认」不是「做」。",
         "pending_channels": "待确认的渠道",
@@ -119,6 +122,83 @@ I18N = {
         "no_channels": "没有渠道地图。",
         "jump": "查看详情",
         "channel_toc": "渠道列表",
+        "copy_draft": "复制稿件",
+        "readonly_short": "只读原型",
+        "cutoff_note": "记录截至 {date}，不是今天的待办",
+        "plan_week_note": "计划周 {start} 至 {end}；尚无执行记录",
+        "project_kind": "项目",
+        "nav_aria": "工作",
+        "nav_profile": "产品档案",
+        "nav_channels": "渠道",
+        "nav_opportunities": "机会",
+        "nav_plan": "执行计划",
+        "heading_goals": "目标与基线",
+        "heading_position": "定位",
+        "heading_stage": "阶段",
+        "heading_sources": "完整资料",
+        "pos_product": "产品",
+        "pos_who": "谁付钱、谁使用",
+        "pos_icp": "ICP",
+        "pos_job": "要完成的事",
+        "measured_through": "截至 {date} 已记下的数字",
+        "no_snapshot_numbers": "这一周的快照里，没有可展示的已测数字。",
+        "not_recorded": "未记录",
+        "stage_channels": "渠道确认",
+        "stage_week": "当前周计划",
+        "stage_daily": "最后日报",
+        "stage_bottleneck": "当前卡点",
+        "doc_brief": "项目简报",
+        "doc_map": "渠道地图",
+        "doc_playbook": "当周 Playbook",
+        "status_do": "做",
+        "status_pending": "待确认",
+        "status_later": "以后再说",
+        "status_dont": "不做",
+        "status_other": "其他",
+        "group_do": "要做",
+        "group_pending": "待确认",
+        "group_later": "以后再说",
+        "group_dont": "不做",
+        "group_other": "其他",
+        "strategy": "策略",
+        "this_week": "本周安排",
+        "no_week_items": "本周计划里没有排到这个渠道的机会、稿件或资产。",
+        "progress": "已记下的进展",
+        "group_recorded": "已记录",
+        "group_drafts": "已写好的回复",
+        "ready_to_send": "待手发",
+        "group_themes": "本周机会",
+        "recorded": "已记录",
+        "this_week_pill": "本周",
+        "no_opportunities": "这一周还没有写下机会主题，计划日志里也还没有具体条目。",
+        "open_action": "打开行动",
+        "why_related": "为什么相关",
+        "what_was_done": "做了什么",
+        "result": "结果",
+        "opportunity_theme": "机会主题",
+        "opportunity_items": "机会项",
+        "group_days": "按天",
+        "no_plan_days": "没有 D1–D7 计划。",
+        "pill_daily": "有日报",
+        "pill_no_daily": "无日报",
+        "day_items": "机会安排",
+        "no_day_items": "这一天没有机会项。",
+        "day_posts": "稿件",
+        "day_assets": "一次性资产",
+        "day_prep": "准备与检查",
+        "day_log": "当天日志",
+        "day_daily": "当日记录",
+        "post_planned": "计划中，尚无发出记录",
+        "hook": "钩子",
+        "draft": "稿件",
+        "week_review": "本周回看",
+        "review_happened": "已经记下",
+        "review_numbers": "读到的数",
+        "review_gaps": "没有日报的日期",
+        "review_note": "只列出源文件里已经写下的记录；没有的结果不写成 0。",
+        "no_log": "这一周的计划日志还是空的。",
+        "field": "项目",
+        "record": "记录",
     },
     "en": {
         "today_tab": "Today",
@@ -148,7 +228,7 @@ I18N = {
         "daily_record": "Daily record",
         "no_daily": "No daily file for this date.",
         "no_plan_day": "No plan row for this date.",
-        "no_runs": "No weekly plan yet. If Stage A is done, the channel overview is below.",
+        "no_runs": "No weekly plan yet. A preview is written only after Stage B produces the playbook.",
         "no_plan_json": "This run has no plan JSON, so Today and This week cannot be expanded; the Playbook text is still available.",
         "unrecorded": "Not recorded",
         "themes": "Opportunity types (search themes)",
@@ -193,12 +273,12 @@ I18N = {
         "how": "How",
         "open_source": "Open source",
         "empty_section": "Nothing to show in this section.",
-        "noscript": "Turn on JavaScript to view this read-only preview.",
+        "noscript": "Copying drafts needs JavaScript. The read-only pages still work from the left-hand nav.",
         "brief_tab": "Brief",
         "channels_tab": "Channels",
         "confirm_tab": "To confirm",
         "stage_a_title": "Stage A",
-        "stage_a_note": "This is a Stage A preview: the project brief and channel map. Statuses come from the source files; “to confirm” is not a decision to do the channel.",
+        "stage_a_note": "Stage A does not write a preview page. The preview is generated only after Stage B produces the weekly playbook.",
         "channels_note": "Channels below are from the channel map. Reasons, leads, and suggested actions come from the source text. Statuses are not reinterpreted.",
         "confirm_note": "These items are still marked to confirm in the brief or channel map. Change status in the source files, or tell your agent. “To confirm” is not “do”.",
         "pending_channels": "Channels to confirm",
@@ -208,6 +288,83 @@ I18N = {
         "no_channels": "No channel map.",
         "jump": "View details",
         "channel_toc": "Channel list",
+        "copy_draft": "Copy draft",
+        "readonly_short": "Read-only preview",
+        "cutoff_note": "Records through {date}, not today's to-do list",
+        "plan_week_note": "Plan week {start} to {end}; no execution records yet",
+        "project_kind": "Project",
+        "nav_aria": "Work",
+        "nav_profile": "Product brief",
+        "nav_channels": "Channels",
+        "nav_opportunities": "Opportunities",
+        "nav_plan": "Execution plan",
+        "heading_goals": "Goals and baseline",
+        "heading_position": "Positioning",
+        "heading_stage": "Stage",
+        "heading_sources": "Source files",
+        "pos_product": "Product",
+        "pos_who": "Who pays and who uses",
+        "pos_icp": "ICP",
+        "pos_job": "Job to be done",
+        "measured_through": "Numbers recorded through {date}",
+        "no_snapshot_numbers": "The week's snapshot has no measured numbers to show.",
+        "not_recorded": "Not recorded",
+        "stage_channels": "Channel confirmation",
+        "stage_week": "Current weekly plan",
+        "stage_daily": "Last daily",
+        "stage_bottleneck": "Current bottleneck",
+        "doc_brief": "Project brief",
+        "doc_map": "Channel map",
+        "doc_playbook": "This week's playbook",
+        "status_do": "do",
+        "status_pending": "to confirm",
+        "status_later": "later",
+        "status_dont": "don't",
+        "status_other": "other",
+        "group_do": "Do",
+        "group_pending": "To confirm",
+        "group_later": "Later",
+        "group_dont": "Don't",
+        "group_other": "Other",
+        "strategy": "Strategy",
+        "this_week": "This week",
+        "no_week_items": "This week's plan has no opportunity, post, or asset on this channel.",
+        "progress": "Recorded progress",
+        "group_recorded": "Recorded",
+        "group_drafts": "Prepared replies",
+        "ready_to_send": "Ready to send",
+        "group_themes": "This week's opportunities",
+        "recorded": "Recorded",
+        "this_week_pill": "This week",
+        "no_opportunities": "This week has no opportunity themes, and the plan log has no entries yet.",
+        "open_action": "Open action",
+        "why_related": "Why it is relevant",
+        "what_was_done": "What was done",
+        "result": "Result",
+        "opportunity_theme": "Opportunity theme",
+        "opportunity_items": "Opportunity items",
+        "group_days": "By day",
+        "no_plan_days": "No D1–D7 plan.",
+        "pill_daily": "Daily recorded",
+        "pill_no_daily": "No daily",
+        "day_items": "Opportunity items",
+        "no_day_items": "No opportunity items on this day.",
+        "day_posts": "Posts",
+        "day_assets": "One-off assets",
+        "day_prep": "Prep and check",
+        "day_log": "Log for this day",
+        "day_daily": "Daily record",
+        "post_planned": "Planned; no publish record yet",
+        "hook": "Hook",
+        "draft": "Draft",
+        "week_review": "Week review",
+        "review_happened": "Already recorded",
+        "review_numbers": "Recorded numbers",
+        "review_gaps": "Dates with no daily file",
+        "review_note": "Only facts already written in the source files. Missing results are not written as zero.",
+        "no_log": "The plan log for this week is still empty.",
+        "field": "Field",
+        "record": "Record",
     },
 }
 
@@ -1032,6 +1189,75 @@ def parse_playbook(path: Path | None, preview_dir: Path, lang: str) -> dict:
     }
 
 
+_DAILY_DRAFT_RE = re.compile(r"^(?:草稿|Draft)\s*[：:]\s*(.*)$", re.I)
+_BOLD_HEAD_RE = re.compile(r"^\*\*(.+?)\*\*\s*$")
+_EVENT_TICK_RE = re.compile(r"`([a-z][a-z0-9_]{2,})`")
+_URL_RE = re.compile(r'https?://[^\s)>"\']+')
+
+
+def parse_daily_drafts(md: str) -> list[dict]:
+    """Pull prepared reply drafts out of a daily file when they are clearly marked."""
+    drafts: list[dict] = []
+    item: dict | None = None
+    collecting = False
+    buf: list[str] = []
+
+    def flush() -> None:
+        nonlocal collecting, buf
+        text = "\n".join(buf).strip()
+        if item and text:
+            drafts.append({
+                "title": item.get("title") or "",
+                "place": item.get("place") or "",
+                "event_name": item.get("event_name") or "",
+                "url": item.get("url") or "",
+                "draft": text,
+            })
+        collecting = False
+        buf = []
+
+    for raw in (md or "").replace("\r\n", "\n").split("\n"):
+        line = raw.rstrip()
+        stripped = line.strip()
+        dm = _DAILY_DRAFT_RE.match(stripped)
+        if dm:
+            flush()
+            collecting = True
+            if dm.group(1).strip():
+                buf.append(dm.group(1).strip())
+            continue
+        bold = _BOLD_HEAD_RE.match(stripped)
+        heading = stripped.startswith("#") or bool(bold)
+        if collecting and heading:
+            flush()
+        if heading:
+            title = bold.group(1) if bold else stripped.lstrip("#").strip()
+            evs = _EVENT_TICK_RE.findall(title)
+            place = ""
+            visible = _EVENT_TICK_RE.sub("", title)
+            if "·" in visible:
+                place = visible.split("·", 1)[0].strip(" -*")
+                visible = visible.split("·", 1)[1].strip(" -*")
+            place = re.sub(r"^\d+[\.、)\s]+", "", place).strip(" -*")
+            visible = re.sub(r"^\d+[\.、)\s]+", "", visible).strip(" -*")
+            item = {
+                "title": visible or place or (evs[0] if evs else title),
+                "place": place,
+                "event_name": evs[0] if evs else "",
+                "url": "",
+            }
+            continue
+        if item and not collecting:
+            if "原帖" in stripped or re.search(r"(?i)\b(source|url|link)\b", stripped):
+                urls = _URL_RE.findall(stripped)
+                if urls and not item.get("url"):
+                    item["url"] = urls[0].rstrip(").,]")
+        if collecting:
+            buf.append(line)
+    flush()
+    return drafts
+
+
 def parse_daily(path: Path, preview_dir: Path, lang: str) -> dict:
     md = path.read_text(encoding="utf-8")
     return {
@@ -1039,6 +1265,7 @@ def parse_daily(path: Path, preview_dir: Path, lang: str) -> dict:
         "title": first_heading(md) or path.stem,
         "html": md_to_html(md, path, preview_dir, lang=lang),
         "has_text": bool(md.strip()),
+        "drafts": parse_daily_drafts(md),
     }
 
 
@@ -1190,7 +1417,8 @@ def collect_project(project: Path) -> dict:
     overview = parse_overview_table(cmap_md) if cmap_md else []
     channels, channel_notes = parse_channel_sections(cmap_md, cmap if cmap.exists() else None, preview_dir, lang, overview) if cmap_md else ([], [])
     fill_channel_status_from_overview(channels, overview)
-    has_stage_b = bool(runs)
+    has_stage_b = project_has_stage_b(project)
+    channel_map_html = md_to_html(cmap_md, cmap if cmap.exists() else None, preview_dir, lang=lang) if cmap_md else ""
     pending_channels = [ch for ch in channels if status_is_pending(ch.get("status") or "")]
     tabs: list[str] = []
     if has_stage_b:
@@ -1219,6 +1447,7 @@ def collect_project(project: Path) -> dict:
         "channels_overview": overview,
         "channels": channels,
         "channel_notes": channel_notes,
+        "channel_map_html": channel_map_html,
         "runs": runs,
         "dailies": dailies,
         "i18n": I18N[lang],
@@ -1233,84 +1462,204 @@ def load_asset(name: str) -> str:
 
 
 def html_page(data: dict) -> str:
-    lang = data["lang"]
-    i18n = data["i18n"]
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    payload = payload.replace("<", "\\u003c")
-    title = data["title"] or data["product"]
-    suffix = i18n["stage_a_title"] if not data.get("has_stage_b") else "Playbook"
     css = load_asset("preview.css")
     js = load_asset("preview.js")
-    return f"""<!DOCTYPE html>
-<html lang="{esc(lang)}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>{esc(title)} · {esc(suffix)}</title>
-<style>
-{css}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <h1>{esc(title)}</h1>
-      <p class="lede">{esc(i18n["readonly"])}</p>
-      <p class="meta">{esc(i18n["generated"])} {esc(data["generated_at"])}</p>
-      <p class="meta" id="goal-line"></p>
-    </div>
-    <div class="controls" id="week-controls">
-      <label class="ctrl">{esc(i18n["week_select"])}
-        <select id="week-select"></select>
-      </label>
-    </div>
-  </header>
-  <div id="view-flags"></div>
-  <div class="days" id="day-strip"></div>
-  <nav class="tabbar" aria-label="views">
-    <button type="button" id="tab-today">{esc(i18n["today_tab"])}</button>
-    <button type="button" id="tab-week">{esc(i18n["week_tab"])}</button>
-    <button type="button" id="tab-opps">{esc(i18n["opps_tab"])}</button>
-    <button type="button" id="tab-drafts">{esc(i18n["drafts_tab"])}</button>
-    <button type="button" id="tab-playbook">{esc(i18n["playbook_tab"])}</button>
-    <button type="button" id="tab-brief">{esc(i18n["brief_tab"])}</button>
-    <button type="button" id="tab-channels">{esc(i18n["channels_tab"])}</button>
-    <button type="button" id="tab-confirm">{esc(i18n["confirm_tab"])}</button>
-  </nav>
-  <div id="panel-today" class="panel on"></div>
-  <div id="panel-week" class="panel"></div>
-  <div id="panel-opps" class="panel"></div>
-  <div id="panel-drafts" class="panel"></div>
-  <div id="panel-playbook" class="panel"></div>
-  <div id="panel-brief" class="panel"></div>
-  <div id="panel-channels" class="panel"></div>
-  <div id="panel-confirm" class="panel"></div>
-  <noscript><p class="note">{esc(i18n["noscript"])}</p></noscript>
-  <footer class="foot">
-    <p>{esc(i18n["sources"])} · {esc(i18n["sources_note"])}</p>
-    <ul id="source-list"></ul>
-  </footer>
-</div>
-<script type="application/json" id="preview-data">{payload}</script>
-<script>
-{js}
-</script>
-</body>
-</html>
-"""
+    return render_workbench(data, css=css, js=js)
 
 
-def render_project(project: Path) -> Path:
+def project_has_stage_b(project: Path) -> bool:
+    runs = project / "runs"
+    if not runs.is_dir():
+        return False
+    for rd in runs.iterdir():
+        if not rd.is_dir():
+            continue
+        if list(rd.glob("*-growth-playbook-*.md")) or list(rd.glob("*-growth-plan-*.json")):
+            return True
+    return False
+
+
+def render_project(project: Path) -> Path | None:
     if not project.is_dir():
         raise FileNotFoundError(f"not a project directory: {project}")
+    if not project_has_stage_b(project):
+        return None
     data = collect_project(project)
     preview_dir = project / "preview"
     preview_dir.mkdir(parents=True, exist_ok=True)
     dest = preview_dir / "index.html"
     dest.write_text(html_page(data), encoding="utf-8")
     return dest
+
+
+
+def preview_invariants(html: str, *, expect_weeks: int | None = None) -> list[str]:
+    """Structural checks on a generated workbench page."""
+    errors: list[str] = []
+    ids = re.findall(r'\sid="([^"]+)"', html)
+    seen: dict[str, int] = {}
+    for i in ids:
+        seen[i] = seen.get(i, 0) + 1
+    dups = sorted(k for k, n in seen.items() if n > 1)
+    if dups:
+        errors.append("duplicate ids: " + ", ".join(dups[:12]))
+    app_at = html.find('<div class="app">')
+    if app_at < 0:
+        errors.append("missing .app")
+        return errors
+    radio_ids = re.findall(r'<input class="sr"[^>]*\sid="([^"]+)"', html)
+    radio_after = [rid for rid in radio_ids if html.find(f'id="{rid}"') > app_at]
+    if radio_after:
+        errors.append("detail radios were not hoisted before .app: " + ", ".join(radio_after[:8]))
+    # Default module: only the profile section is marked active in the HTML.
+    active_mods = re.findall(r'<section class="mod[^"]*\bis-active\b[^"]*"[^>]*>', html)
+    if not any("id=\"view-profile\"" in m or "profile" in m for m in active_mods):
+        # the class and id may be in either order
+        if 'id="view-profile"' not in html or not re.search(r'<section class="mod profile is-active"', html):
+            errors.append(f"default module is not the profile: {active_mods}")
+    other_active = [m for m in re.findall(r'<section class="mod[^"]*"', html) if "is-active" in m and "profile" not in m]
+    if other_active:
+        errors.append("more than the profile module starts active: " + "; ".join(other_active[:6]))
+    # At most one active detail per list pane
+    panes = re.split(r'(?=<section class="mod\b)', html)
+    for pane in panes:
+        if 'class="mod' not in pane[:80] and 'class="mod ' not in pane[:120]:
+            continue
+        actives = re.findall(r'<article class="detail is-active"', pane)
+        if len(actives) > 1:
+            mid = re.search(r'data-mod="([^"]+)"', pane)
+            rid = re.search(r'data-run="([^"]+)"', pane)
+            errors.append(f"multiple active details in {(mid.group(1) if mid else '?')}/{(rid.group(1) if rid else '?')}: {len(actives)}")
+    # Labels must point at existing radios
+    for attr, prefix in (("data-ch-detail", "ch"), ("data-opp-detail", "opp"), ("data-day-detail", "day")):
+        for val in re.findall(attr + r'="([^"]+)"', html):
+            if val not in seen:
+                errors.append(f"{attr}={val} has no matching id")
+    if expect_weeks is not None:
+        week_select = 'id="week-select"' in html
+        if expect_weeks <= 1 and week_select:
+            errors.append("week switcher shown for a single-week project")
+        if expect_weeks > 1 and not week_select:
+            errors.append("week switcher missing for a multi-week project")
+    return errors
+
+
+def _self_check_workbench(errors: list[str]) -> None:
+    import tempfile
+    lead = "把公开讨论（Reddit、X 等）收成带来源、匹配理由和下一步的机会清单。"
+    brief = f"""# Demo App
+
+## 产品
+
+{lead}
+
+## 谁付钱、谁使用
+
+Founders who already pay for a notes tool.
+
+## 要完成的事
+
+Move a team off an incumbent.
+"""
+    cmap = """# Map
+
+## Community
+
+- Status: do
+- Why it may work: testers already gather here.
+"""
+    playbook = """# Week playbook
+
+## This week's opportunities
+
+1. **Incumbent switch thread** — reply to threads about leaving a tool.
+"""
+    def plan(week_start: str, suffix: str) -> str:
+        d1 = week_start
+        return json.dumps({
+            "week_start": week_start,
+            "stage": {"bottleneck": "the trial path"},
+            "snapshot": {
+                "measured_at": week_start,
+                "cta_ok": False,
+                "cta_status": "waitlist",
+                "robots_public_crawl_allowed": True,
+                "ai_questions": ["how to switch", "best alternative"],
+                "bottleneck": "trial path",
+                "previous_run": "none",
+            },
+            "plan": [
+                {"day": "D1", "date": d1, "items": [{"event_name": "incumbent_switch_thread", "channel": "Reddit", "max_hits": 2}]},
+                {"day": "D2", "date": d1[:8] + f"{int(d1[8:10])+1:02d}", "items": []},
+            ],
+            "log": [
+                {"date": d1, "event_name": "incumbent_switch_thread", "status": "handled", "reason": "PM lead asks for a quieter tool than Incumbent A", "source_url": "https://example.com/a"},
+                {"date": d1, "event_name": "incumbent_switch_thread", "status": "skipped", "reason": "author stopped replying", "source_url": "https://example.com/b"},
+            ],
+            "rules": [{"event_name": "incumbent_switch_thread", "channel": "Reddit"}],
+        }, ensure_ascii=False, indent=2)
+
+    daily = """# 2026-11-09
+
+## 1. Reddit · `incumbent_switch_thread`
+
+- 原帖：https://example.com/a
+
+草稿：
+
+Hello, I had the same switch last month.
+"""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td) / "demo"
+        root.mkdir()
+        (root / "brief.md").write_text(brief, encoding="utf-8")
+        (root / "channel-map.md").write_text(cmap, encoding="utf-8")
+        (root / "daily").mkdir()
+        (root / "daily" / "2026-11-09.md").write_text(daily, encoding="utf-8")
+        for folder, start in (("2026-11-09", "2026-11-09"), ("2026-11-09-b", "2026-11-09")):
+            rd = root / "runs" / folder
+            rd.mkdir(parents=True)
+            (rd / f"demo-growth-playbook-{folder}.md").write_text(playbook, encoding="utf-8")
+            (rd / f"demo-growth-plan-{folder}.json").write_text(plan(start, folder), encoding="utf-8")
+        dest = render_project(root)
+        if dest is None or not dest.exists():
+            errors.append("fixture Stage B project did not render")
+            return
+        html = dest.read_text(encoding="utf-8")
+        errors.extend(preview_invariants(html, expect_weeks=2))
+        # Lead must not be auto-promoted into the page intro / positioning
+        profile = html.split('id="view-profile"', 1)[-1].split('id="view-channels"', 1)[0]
+        # 完整资料 may still contain it; strip that details block first
+        profile_visible = re.sub(r"<details[\s\S]*?</details>", "", profile)
+        if lead in profile_visible:
+            errors.append("product one-liner was used as a page lead")
+        if "measured_at" in profile_visible or "cta_ok" in profile_visible or "robots_public_crawl_allowed" in profile_visible or "ai_questions" in profile_visible:
+            errors.append("raw snapshot keys were rendered in the product brief")
+        if "试用路径是否可用" not in html and "Trial path works" not in html:
+            errors.append("human snapshot labels missing")
+        # Week labels must distinguish the two folders
+        if "2026-11-09-b" not in html:
+            errors.append("week dropdown does not mention the distinct run id")
+        # Opportunity list uses reasons, not raw ids as the only title
+        titles = re.findall(r'<label[^>]*for="opp-[^"]+"[^>]*>\s*<span class="t">(.*?)</span>', html)
+        raw_only = [t for t in titles if t.strip() == "incumbent_switch_thread"]
+        if raw_only:
+            errors.append(f"opportunity list still uses raw event ids: {raw_only}")
+        if "PM lead asks" not in html or "author stopped replying" not in html:
+            errors.append("recorded opportunities were not distinguished by reason")
+        if 'class="copy"' not in html or "Hello, I had the same switch" not in html:
+            errors.append("prepared reply draft or copy button missing")
+        # Day ids are week-prefixed
+        if 'id="day-d1"' in html or 'id="day-d2"' in html:
+            errors.append("plan day ids were not prefixed by the week/run")
+        if 'id="day-2026-11-09-d1"' not in html or 'id="day-2026-11-09-b-d1"' not in html:
+            errors.append("expected unique prefixed day ids were missing")
+        # One checked day radio per week group
+        for name in ("day-2026-11-09", "day-2026-11-09-b"):
+            checked = re.findall(rf'<input class="sr" type="radio" name="{name}"[^>]*>', html)
+            n = sum(1 for tag in checked if "checked" in tag)
+            if n != 1:
+                errors.append(f"{name} should have exactly one checked radio, got {n}")
 
 
 def self_check() -> list[str]:
@@ -1419,11 +1768,21 @@ Grow.
     names = [n for n, _b in split_sections(fenced)]
     if "Fake heading" in names or "Real" not in names:
         errors.append(f"fenced ## was treated as a section: {names}")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        stage_a = Path(td) / "stage-a"
+        stage_a.mkdir()
+        (stage_a / "brief.md").write_text("# Demo product\n\n## ICP\nBuyers.\n", encoding="utf-8")
+        (stage_a / "channel-map.md").write_text("## Community\n- Status: do\n- Why it may work: testers already gather here.\n", encoding="utf-8")
+        dest = render_project(stage_a)
+        if dest is not None or (stage_a / "preview").exists():
+            errors.append(f"Stage A wrote a preview: dest={dest}")
+    _self_check_workbench(errors)
     return errors
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate a read-only HTML preview for a Playbook project.")
+    parser = argparse.ArgumentParser(description="Generate a read-only Stage B workbench preview for a Playbook project.")
     parser.add_argument("projects", nargs="*", type=Path, help="project directories (contain brief.md / runs / daily)")
     parser.add_argument("--check", action="store_true", help="run critical-path checks without writing preview files")
     args = parser.parse_args(argv)
@@ -1447,8 +1806,14 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_help()
         return 2
 
+    skipped = 0
     for project in args.projects:
         dest = render_project(project)
+        if dest is None:
+            print(stage_a_skip_message())
+            print(f"skipped: {project}")
+            skipped += 1
+            continue
         print(dest)
     return 0
 

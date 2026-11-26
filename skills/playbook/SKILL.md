@@ -248,7 +248,12 @@ fact.
    takes 2–3 themes from real material this week (product changes, log numbers,
    questions the rules caught, category events), schedules posts on every 做
    channel the product can post to, lists each post's materials with who makes them
-   and by when, and drafts the first days' posts in full.
+   and by when, and drafts the first days' posts in full. When writing
+   owned-account copy, refer to [blader/humanizer](https://github.com/blader/humanizer)
+   for English and [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) for
+   Chinese (and [LifelongLazyLearner/qu-ai-wei](https://github.com/LifelongLazyLearner/qu-ai-wei)
+   if needed) to reduce AI-sounding prose, while keeping the project's facts and
+   the account's voice.
    → [references/owned-publishing.md](references/owned-publishing.md) Fresh, specific targets for this week
    (threads, keywords, directories) come from the map's leads plus a quick new search.
    → [references/output-format.md](references/output-format.md)
@@ -276,7 +281,7 @@ projects/<product>/
   channel-map.md        Stage A: each fitting channel's plays, leads, executable items, and the user's decision
   runs/YYYY-MM-DD/      Stage B: <product>-growth-playbook-YYYY-MM-DD.md and <product>-growth-plan-YYYY-MM-DD.json
   daily/YYYY-MM-DD.md   what was run and executed that day
-  preview/index.html    generated, read-only HTML preview (open in a browser)
+  preview/index.html    Stage B only: generated, read-only workbench preview (open in a browser)
 ```
 
 1. **`brief.md`** — the 14 brief items (including 自有账号现状) written out in full, with dates and sources,
@@ -297,10 +302,12 @@ projects/<product>/
    or a launch), `plan` (D1–D7, each day's items name an `event_name`, a suggested
    `max_hits`, where and how, plus the `assets` and `posts` due that day), and `log`
    (empty).
-5. **`preview/index.html`** — a generated, read-only view of those files (Today, this
-   week, opportunities, drafts, Playbook; or, after Stage A only, the brief, channel map, and items to confirm). After writing or updating the files above,
-   run `python3 scripts/render_preview.py projects/<product>` and tell the user they
-   can open `preview/index.html` in a browser. Markdown and the plan JSON remain the
+5. **`preview/index.html`** — generated only after Stage B, a read-only workbench
+   with four entries (product brief, channels, opportunities, execution plan). It is
+   not written at the end of Stage A. After writing or updating the Stage B playbook,
+   plan JSON, or daily/log records, run
+   `python3 scripts/render_preview.py projects/<product>` and tell the user they can
+   open `preview/index.html` in a browser. Markdown and the plan JSON remain the
    source of truth; never write status into the HTML.
 
 The rule set appears in the weekly playbook and the plan file only, identical in

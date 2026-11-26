@@ -1,501 +1,1050 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Northstar Notes · Playbook</title>
-<style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Northstar Notes</title>
+  <style>
 
 :root {
-  --paper: #fbf8f2;
-  --ink: #2a2926;
-  --muted: #5e5a53;
-  --line: #e4dfd4;
-  --sage: #5f7356;
-  --sage-dark: #3e4d38;
-  --sage-soft: #e6eee3;
-  --cream: #f3eee3;
-  --card: #fffdf8;
-  --warn: #8a6a2f;
-  --warn-bg: #f6efd9;
-  --skip: #7a5550;
-  --skip-bg: #f3e6e4;
-  --later: #6d6558;
+  --bg: #f5f5f4;
+  --sidebar: #f5f5f4;
+  --panel: #fff;
+  --list-bg: #fafafa;
+  --ink: #171717;
+  --muted: #6d6d6d;
+  --faint: #8a8a8a;
+  --line: #e6e6e5;
+  --fill: #ececeb;
+  --hover: #f0f0ef;
+  --accent: #3b5b8c;
+  --accent-soft: rgba(59, 91, 140, 0.28);
+  --top: 48px;
+  --side: 216px;
+  --list: 280px;
+  --radius: 8px;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html, body { margin: 0; height: 100%; }
 body {
-  margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
+  font: 14.5px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-h1, h2, h3, h4, .serif {
-  font-family: Palatino, "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--sage-dark);
+button, input, textarea { font: inherit; }
+.ico { display: block; flex: none; }
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  border: 0;
 }
-h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
-h2 { font-size: 1.25rem; margin: 1.6rem 0 .7rem; }
-h3 { font-size: 1.05rem; margin: 1.1rem 0 .4rem; }
-p { margin: .55rem 0; }
-a { color: var(--sage-dark); text-underline-offset: 3px; }
-a:hover { color: var(--sage); }
-code, .mono {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: .86em;
-  background: var(--cream);
-  padding: .05rem .28rem;
-  border-radius: 4px;
-  word-break: break-all;
-}
-pre {
-  background: var(--cream);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: .85rem 1rem;
-  overflow-x: auto;
-  font-size: .86rem;
-}
-pre code { background: none; padding: 0; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 1.1rem 1.15rem 3.5rem; }
-.top {
+
+.topbar {
+  height: var(--top);
   display: flex;
-  flex-wrap: wrap;
-  gap: .8rem 1.2rem;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: .4rem;
-}
-.controls { display: flex; flex-wrap: wrap; gap: .55rem; align-items: end; }
-label.ctrl { display: flex; flex-direction: column; gap: .15rem; font-size: .75rem; color: var(--muted); }
-select, button, .day-btn { font: inherit; color: inherit; }
-select {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: .35rem .55rem;
-  min-width: 11rem;
-}
-.lede, .meta, .foot { color: var(--muted); font-size: .9rem; }
-.note, .banner {
-  background: var(--cream);
-  border-left: 4px solid var(--sage);
-  padding: .7rem .95rem;
-  margin: .8rem 0 1rem;
-  border-radius: 0 10px 10px 0;
-}
-.banner.warn { background: var(--warn-bg); border-left-color: var(--warn); }
-.tabbar {
-  position: sticky; top: 0; z-index: 5;
-  display: flex; flex-wrap: wrap; gap: .35rem;
-  background: var(--paper);
-  padding: .65rem 0 .5rem;
-  margin: .7rem 0 .4rem;
+  padding: 0 20px;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
-.tabbar button {
-  border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: 999px;
-  padding: .32rem .95rem;
-  cursor: pointer;
-}
-.tabbar button.on { background: var(--sage-dark); color: #fff; border-color: transparent; }
-.panel { display: none; }
-.panel.on { display: block; }
-.grid { display: grid; gap: .85rem; margin: .8rem 0; }
-@media (min-width: 800px) {
-  .grid.cols-2 { grid-template-columns: 1fr 1fr; }
-  .grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: .9rem 1rem 1rem;
-}
-.card h3 { margin: 0 0 .35rem; }
-.card .kicker { font-size: .75rem; color: var(--sage); font-weight: 600; margin-bottom: .2rem; }
-.muted { color: var(--muted); }
-.badge {
-  display: inline-block;
-  font-size: .74rem;
+.topbar .mark {
+  color: var(--ink);
+  font-size: 13.5px;
   font-weight: 600;
-  padding: .12rem .5rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  margin: 0 .25rem .25rem 0;
-  vertical-align: middle;
+  letter-spacing: -0.01em;
 }
-.badge.do { background: var(--sage); color: #fff; border-color: var(--sage); }
-.badge.pending { background: var(--warn-bg); color: var(--warn); border-color: #e2d2a4; }
-.badge.later { background: #ece8e0; color: var(--later); border-color: #cfc8bb; }
-.badge.skip { background: var(--skip-bg); color: var(--skip); border-color: #e0c7c4; }
-.badge.handled, .badge.published { background: var(--sage-soft); color: var(--sage-dark); border-color: var(--sage); }
-.badge.none, .badge.skipped, .badge.dropped, .badge.moved { background: #ece8e0; color: var(--later); }
-.badge.planned { background: var(--cream); color: var(--muted); }
-.badge.unrecorded, .badge.other { background: var(--cream); color: var(--muted); }
-.days { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 1rem; }
-.day-btn {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: .4rem .55rem;
-  min-width: 4.6rem;
-  cursor: pointer;
-  text-align: left;
-  line-height: 1.3;
-}
-.day-btn small { display: block; color: var(--muted); font-size: .72rem; }
-.day-btn.on { background: var(--sage-dark); color: #fff; border-color: transparent; }
-.day-btn.on small { color: #e6eee3; }
-.day-btn.is-today { outline: 2px solid var(--sage); }
-.day-btn.has-log::after { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); margin-top: .2rem; }
-.day-btn.on.has-log::after { background: #fff; }
-.list { margin: 0; padding-left: 1.15rem; }
-.list li { margin: .25rem 0; }
-.table-wrap { overflow-x: auto; margin: .6rem 0; }
-table { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--card); }
-th, td { border: 1px solid var(--line); padding: .4rem .55rem; text-align: left; vertical-align: top; }
-th { background: var(--sage-soft); color: var(--sage-dark); }
-.draft {
-  white-space: pre-wrap;
-  background: var(--cream);
-  border-radius: 10px;
-  padding: .75rem .85rem;
-  margin: .6rem 0;
-  font-size: .95rem;
-}
-.copy-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
-.copy-btn {
-  background: var(--sage-soft);
-  border: 1px solid var(--sage);
-  color: var(--sage-dark);
-  border-radius: 8px;
-  padding: .25rem .7rem;
-  cursor: pointer;
-}
-.copy-fallback { display: none; width: 100%; min-height: 6rem; margin-top: .4rem; font: inherit; }
-.copy-fallback.on { display: block; }
-.playbook-body h1 { font-size: 1.55rem; }
-.playbook-body h2 { border-bottom: 2px solid var(--sage-soft); padding-bottom: .3rem; }
-details.raw-json { margin: .5rem 0 1rem; color: var(--muted); }
-.foot { margin-top: 2.2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
-.foot ul { padding-left: 1.15rem; }
-@media (max-width: 700px) {
-  .wrap { padding: .85rem .8rem 2.5rem; }
-  h1 { font-size: 1.5rem; }
-  select { min-width: 8rem; }
+.topbar .note {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--faint);
 }
 
-.hidden { display: none !important; }
-.channel-toc {
+.app {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  height: calc(100% - var(--top));
+  min-height: 0;
+}
+
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 0 12px;
+}
+.project {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 12px 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.project-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f3f3f2;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.project-mark .ico { width: 16px; height: 16px; }
+.project-meta { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.project .n { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.project .k { font-size: 11.5px; color: var(--faint); line-height: 1.3; }
+
+.nav { display: flex; flex-direction: column; gap: 2px; padding: 0 8px; }
+.nav label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+.nav label .ico { color: #525252; }
+.nav label:hover { background: var(--hover); }
+.nav label:focus-visible,
+.list label:focus-visible,
+button.copy:focus-visible,
+a:focus-visible,
+details.doc > summary:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 1px;
+}
+
+.account {
+  margin: auto 12px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+  flex: none;
+  min-width: 0;
+  overflow: visible;
+}
+.account .account-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #f3f3f2;
+  color: #444;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.avatar .ico { width: 13px; height: 13px; }
+
+.workspace {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.mod {
+  display: none !important;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+}
+#mod-profile:checked ~ .app #view-profile {
+  display: block !important;
+}
+#mod-channels:checked ~ .app #view-channels,
+#mod-opportunities:checked ~ .app .run-panel[data-mod="opportunities"]:not([hidden]),
+#mod-plan:checked ~ .app .run-panel[data-mod="plan"]:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: var(--list) minmax(0, 1fr);
+}
+.split { height: 100%; min-height: 0; }
+
+.list {
+  border-right: 1px solid var(--line);
+  overflow: auto;
+  background: var(--list-bg);
+  padding: 14px 0 28px;
+}
+.list h2 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+  margin: 16px 18px 6px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+.list h2:first-child { margin-top: 4px; }
+.list label {
+  display: block;
+  margin: 1px 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.list label:hover { background: var(--hover); }
+.list label.is-active { background: var(--fill); }
+.list .t {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.list .s {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
-  margin: .4rem 0 1.1rem;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
 }
-a.toc-chip {
+
+.pane {
+  overflow: auto;
+  padding: 32px 36px 64px;
+  min-width: 0;
+  width: 100%;
+}
+.profile {
+  padding: 32px 36px 64px;
+  width: 100%;
+  max-width: none;
+}
+
+.pane h1, .profile h1, .datebar h1 {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.lead {
+  margin: 0;
+  max-width: 42rem;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.meta, .pane .meta, .profile .meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+.pane p, .profile p, .pane ul, .profile ul {
+  margin: 0 0 12px;
+  max-width: 48rem;
+}
+.pane ul, .profile ul, .doc-body ul { padding-left: 1.2em; }
+.pane li, .profile li { margin: 0 0 6px; }
+.detail { display: none !important; }
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 32px;
+  max-width: 48rem;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #f4f4f3;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.page-head h1 { margin: 0 0 6px; font-size: 22px; }
+.page-head .lead { font-size: 14.5px; }
+
+.block { margin: 0 0 28px; max-width: 48rem; }
+.block > h2, .group > h2, .draft-head h2 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 10px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.block > h3 {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 18px 0 8px;
+}
+.help.flush { margin-top: 0; }
+.help {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 48rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 32rem;
+  background: var(--panel);
+}
+.metric { padding: 14px 16px; }
+.metric + .metric { border-left: 1px solid var(--line); }
+.metric .n {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.metric .l { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+.fields {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--panel);
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 13.5rem) minmax(0, 1fr);
+  gap: 12px 20px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.field:last-child { border-bottom: 0; }
+.field .k {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  padding-top: 1px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  min-width: 0;
+}
+.field .v { font-size: 14.5px; line-height: 1.6; min-width: 0; overflow-wrap: break-word; }
+.field .v .help { margin: 4px 0 0; }
+.empty { color: var(--muted); }
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pill {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .15rem;
-  text-decoration: none;
-  background: var(--card);
-  border: 1px solid var(--line);
+  height: 20px;
+  padding: 0 7px;
   border-radius: 999px;
-  padding: .2rem .65rem;
-  font-size: .86rem;
-  color: var(--ink);
+  background: #f1f1f0;
+  color: #525252;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
 }
-a.toc-chip:hover { border-color: var(--sage); color: var(--sage-dark); }
-.channel-card { margin: 1rem 0; scroll-margin-top: 4rem; }
-.channel-card h3, .confirm-card h3 {
+.link-row { margin: 0 0 20px; }
+.link-row a, .quiet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.group { margin: 0 0 24px; max-width: 48rem; }
+.group > h2 { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+
+.datebar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 0 18px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid var(--line);
+  max-width: 48rem;
+}
+.datebar h1 { margin: 0 0 4px; }
+.datebar .meta { margin: 0; }
+
+.draft-block { max-width: 48rem; margin: 0 0 8px; }
+.draft-head {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .35rem;
-  margin-top: 0;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
 }
-.confirm-card {
-  border-color: #e2d2a4;
-  background: #fbf7ee;
+.draft-head h2 { margin: 0; color: var(--muted); font-size: 12.5px; }
+.draft {
+  white-space: pre-wrap;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.7;
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 0;
+  max-width: 48rem;
+  color: var(--ink);
 }
-.brief-section { margin: 1rem 0; }
-.brief-section h2 { margin-top: 0; }
-.brief-body > *:first-child { margin-top: 0; }
-.subhead {
-  font-size: .95rem;
-  color: var(--sage-dark);
-  margin: .85rem 0 .3rem;
+button.copy {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 1;
+}
+button.copy:hover { background: var(--hover); }
+button.copy .ico { width: 14px; height: 14px; color: #444; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: #2f4b75; }
+.st { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.st b { color: var(--ink); font-weight: 600; }
+
+details.doc {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 0 0 8px;
+  background: var(--panel);
+  max-width: 48rem;
+}
+details.doc > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+}
+details.doc > summary::-webkit-details-marker { display: none; }
+details.doc > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid #6d6d6d;
+  border-bottom: 1.5px solid #6d6d6d;
+  transform: rotate(-45deg);
+  flex: none;
+  margin: 0 2px 0 2px;
+}
+details.doc[open] > summary::before { transform: rotate(45deg); margin-top: -2px; }
+details.doc[open] > summary { border-bottom: 1px solid var(--line); }
+details.doc > summary:hover { background: var(--hover); }
+details.doc[open] > summary:hover { border-radius: 8px 8px 0 0; }
+.doc-body {
+  padding: 16px 18px 20px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 48rem;
+}
+.doc-body h1, .doc-body h2, .doc-body h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.doc-body h1 { font-size: 18px; margin: 0 0 10px; }
+.doc-body h2 { font-size: 15px; margin: 1.25em 0 8px; }
+.doc-body h3 { font-size: 14px; margin: 1.1em 0 6px; }
+.doc-body p, .doc-body ul, .doc-body ol { margin: 0 0 10px; }
+.doc-body code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #f3f3f2;
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.doc-body pre {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+.doc-body table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.doc-body th, .doc-body td,
+.rows th, .rows td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rows {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  max-width: 60rem;
+}
+.rows th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.rows th, .rows td { overflow-wrap: break-word; word-break: break-word; }
+.rows th:first-child, .rows td:first-child { width: 13.5rem; max-width: 18rem; }
+
+#mod-profile:checked ~ .app .nav label[for="mod-profile"],
+#mod-channels:checked ~ .app .nav label[for="mod-channels"],
+#mod-opportunities:checked ~ .app .nav label[for="mod-opportunities"],
+#mod-plan:checked ~ .app .nav label[for="mod-plan"] {
+  background: var(--fill);
+  color: var(--ink);
+}
+#mod-profile:checked ~ .app .nav label[for="mod-profile"] .ico,
+#mod-channels:checked ~ .app .nav label[for="mod-channels"] .ico,
+#mod-opportunities:checked ~ .app .nav label[for="mod-opportunities"] .ico,
+#mod-plan:checked ~ .app .nav label[for="mod-plan"] .ico {
+  color: var(--ink);
 }
 
-</style>
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; height: auto; min-height: calc(100% - var(--top)); }
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    overflow-x: auto;
+  }
+  .project { margin: 0; flex: 0 0 auto; }
+  .account { display: none; }
+  .nav { flex-direction: row; padding: 0; }
+  .nav label { white-space: nowrap; }
+  .mod.split { grid-template-columns: 1fr; height: auto; }
+  .list { border-right: 0; border-bottom: 1px solid var(--line); max-height: 240px; }
+  .pane, .profile { padding: 20px 16px 40px; }
+  .mod { overflow: visible; height: auto; }
+  .field { grid-template-columns: 1fr; gap: 4px; }
+  .metrics { grid-template-columns: 1fr; }
+  .metric + .metric { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+  
+.topbar .tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.topbar select {
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  max-width: 220px;
+}
+.list .empty-list {
+  margin: 8px 16px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.run-panel[hidden] { display: none !important; }
+noscript p.ns {
+  margin: 0;
+  padding: 8px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+#mod-profile:checked ~ .app #view-profile { display: block !important; }
+#mod-channels:checked ~ .app #view-profile,
+#mod-opportunities:checked ~ .app #view-profile,
+#mod-plan:checked ~ .app #view-profile { display: none !important; }
+#mod-channels:checked ~ .app #view-channels { display: grid !important; grid-template-columns: var(--list) minmax(0, 1fr); }
+#mod-opportunities:checked ~ .app [data-mod="opportunities"]:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: var(--list) minmax(0, 1fr);
+}
+#mod-plan:checked ~ .app [data-mod="plan"]:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: var(--list) minmax(0, 1fr);
+}
+
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <h1>Northstar Notes</h1>
-      <p class="lede">Read-only preview. Change status in the source files, or tell your agent.</p>
-      <p class="meta">Generated 2026-11-25 11:08 (Asia/Shanghai)</p>
-      <p class="meta" id="goal-line"></p>
-    </div>
-    <div class="controls" id="week-controls">
-      <label class="ctrl">Weekly plan
-        <select id="week-select"></select>
-      </label>
-    </div>
+<input class="sr" type="radio" name="mod" id="mod-profile" checked><input class="sr" type="radio" name="mod" id="mod-channels"><input class="sr" type="radio" name="mod" id="mod-opportunities"><input class="sr" type="radio" name="mod" id="mod-plan"><input class="sr" type="radio" name="ch" id="ch-product-and-conversion" checked><input class="sr" type="radio" name="ch" id="ch-seo-comparison-pages"><input class="sr" type="radio" name="ch" id="ch-community"><input class="sr" type="radio" name="ch" id="ch-free-tools"><input class="sr" type="radio" name="ch" id="ch-directories-and-listings"><input class="sr" type="radio" name="ch" id="ch-pricing"><input class="sr" type="radio" name="ch" id="ch-newsletters-and-creators"><input class="sr" type="radio" name="ch" id="ch-integrations"><input class="sr" type="radio" name="ch" id="ch-launch-platforms"><input class="sr" type="radio" name="ch" id="ch-founder-s-linkedin"><input class="sr" type="radio" name="ch" id="ch-paid-search"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-log-1" checked><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-log-2"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-log-3"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-log-4"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-theme-comparison-pages-for-named-incumbents"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-theme-founder-replies-to-switch-threads"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-theme-free-action-item-extractor"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-theme-listings-next-to-the-incumbents"><input class="sr" type="radio" name="opp-2026-11-09" id="opp-2026-11-09-theme-annual-plan-anchor"><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-d1"><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-d2" checked><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-d3"><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-d4"><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-d5"><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-d6"><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-d7"><input class="sr" type="radio" name="day-2026-11-09" id="day-2026-11-09-review">
+<style>
+#opp-2026-11-09-log-1:checked ~ .app [data-opp-detail="opp-2026-11-09-log-1"] { display: block !important; }#opp-2026-11-09-log-1:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-log-1"] { background: var(--fill); }#opp-2026-11-09-log-2:checked ~ .app [data-opp-detail="opp-2026-11-09-log-2"] { display: block !important; }#opp-2026-11-09-log-2:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-log-2"] { background: var(--fill); }#opp-2026-11-09-log-3:checked ~ .app [data-opp-detail="opp-2026-11-09-log-3"] { display: block !important; }#opp-2026-11-09-log-3:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-log-3"] { background: var(--fill); }#opp-2026-11-09-log-4:checked ~ .app [data-opp-detail="opp-2026-11-09-log-4"] { display: block !important; }#opp-2026-11-09-log-4:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-log-4"] { background: var(--fill); }#opp-2026-11-09-theme-comparison-pages-for-named-incumbents:checked ~ .app [data-opp-detail="opp-2026-11-09-theme-comparison-pages-for-named-incumbents"] { display: block !important; }#opp-2026-11-09-theme-comparison-pages-for-named-incumbents:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-theme-comparison-pages-for-named-incumbents"] { background: var(--fill); }#opp-2026-11-09-theme-founder-replies-to-switch-threads:checked ~ .app [data-opp-detail="opp-2026-11-09-theme-founder-replies-to-switch-threads"] { display: block !important; }#opp-2026-11-09-theme-founder-replies-to-switch-threads:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-theme-founder-replies-to-switch-threads"] { background: var(--fill); }#opp-2026-11-09-theme-free-action-item-extractor:checked ~ .app [data-opp-detail="opp-2026-11-09-theme-free-action-item-extractor"] { display: block !important; }#opp-2026-11-09-theme-free-action-item-extractor:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-theme-free-action-item-extractor"] { background: var(--fill); }#opp-2026-11-09-theme-listings-next-to-the-incumbents:checked ~ .app [data-opp-detail="opp-2026-11-09-theme-listings-next-to-the-incumbents"] { display: block !important; }#opp-2026-11-09-theme-listings-next-to-the-incumbents:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-theme-listings-next-to-the-incumbents"] { background: var(--fill); }#opp-2026-11-09-theme-annual-plan-anchor:checked ~ .app [data-opp-detail="opp-2026-11-09-theme-annual-plan-anchor"] { display: block !important; }#opp-2026-11-09-theme-annual-plan-anchor:checked ~ .app [data-mod="opportunities"][data-run="2026-11-09"] .list label[for="opp-2026-11-09-theme-annual-plan-anchor"] { background: var(--fill); }
+#day-2026-11-09-d1:checked ~ .app [data-day-detail="day-2026-11-09-d1"] { display: block !important; }#day-2026-11-09-d1:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-d1"] { background: var(--fill); }#day-2026-11-09-d2:checked ~ .app [data-day-detail="day-2026-11-09-d2"] { display: block !important; }#day-2026-11-09-d2:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-d2"] { background: var(--fill); }#day-2026-11-09-d3:checked ~ .app [data-day-detail="day-2026-11-09-d3"] { display: block !important; }#day-2026-11-09-d3:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-d3"] { background: var(--fill); }#day-2026-11-09-d4:checked ~ .app [data-day-detail="day-2026-11-09-d4"] { display: block !important; }#day-2026-11-09-d4:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-d4"] { background: var(--fill); }#day-2026-11-09-d5:checked ~ .app [data-day-detail="day-2026-11-09-d5"] { display: block !important; }#day-2026-11-09-d5:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-d5"] { background: var(--fill); }#day-2026-11-09-d6:checked ~ .app [data-day-detail="day-2026-11-09-d6"] { display: block !important; }#day-2026-11-09-d6:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-d6"] { background: var(--fill); }#day-2026-11-09-d7:checked ~ .app [data-day-detail="day-2026-11-09-d7"] { display: block !important; }#day-2026-11-09-d7:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-d7"] { background: var(--fill); }#day-2026-11-09-review:checked ~ .app [data-day-detail="day-2026-11-09-review"] { display: block !important; }#day-2026-11-09-review:checked ~ .app [data-mod="plan"][data-run="2026-11-09"] .list label[for="day-2026-11-09-review"] { background: var(--fill); }
+</style>
+  <header class="topbar">
+    <span class="mark">Northstar Notes</span>
+    <span class="tools"><span class="note">Records through 10 Nov 2026, not today&#x27;s to-do list</span></span>
   </header>
-  <div id="view-flags"></div>
-  <div class="days" id="day-strip"></div>
-  <nav class="tabbar" aria-label="views">
-    <button type="button" id="tab-today">Today</button>
-    <button type="button" id="tab-week">This week</button>
-    <button type="button" id="tab-opps">Opportunities</button>
-    <button type="button" id="tab-drafts">Drafts</button>
-    <button type="button" id="tab-playbook">Playbook</button>
-    <button type="button" id="tab-brief">Brief</button>
-    <button type="button" id="tab-channels">Channels</button>
-    <button type="button" id="tab-confirm">To confirm</button>
-  </nav>
-  <div id="panel-today" class="panel on"></div>
-  <div id="panel-week" class="panel"></div>
-  <div id="panel-opps" class="panel"></div>
-  <div id="panel-drafts" class="panel"></div>
-  <div id="panel-playbook" class="panel"></div>
-  <div id="panel-brief" class="panel"></div>
-  <div id="panel-channels" class="panel"></div>
-  <div id="panel-confirm" class="panel"></div>
-  <noscript><p class="note">Turn on JavaScript to view this read-only preview.</p></noscript>
-  <footer class="foot">
-    <p>Source files · These links work when the file is opened from the repo&#x27;s preview/ folder.</p>
-    <ul id="source-list"></ul>
-  </footer>
-</div>
-<script type="application/json" id="preview-data">{"product":"northstar-notes","title":"Northstar Notes","lang":"en","generated_at":"2026-11-25 11:08 (Asia/Shanghai)","today":"2026-11-25","default_run":"2026-11-09","default_date":"2026-11-10","default_tab":"today","has_stage_b":true,"tabs":["today","week","opps","drafts","playbook","brief","channels"],"brief_rel":"../brief.md","map_rel":"../channel-map.md","brief":{"title":"Northstar Notes · project brief","lede_html":"\u003cp>Updated: 2026-11-09\u003c/p>\n\u003cblockquote>Illustrative data only. Northstar Notes is not a real customer project, and the links are placeholders.\u003c/blockquote>","sections":[{"title":"Growth goal","html":"\u003cp>More trial starts from search and community this month, then new paying teams. Not a one-by-one hunt for a handful of users. Success: trial starts by source, read weekly.\u003c/p>","kind":"normal"},{"title":"Product","html":"\u003cp>Lightweight meeting notes for remote product teams. The first real use is a clean action-item list shared with a teammate after the first meeting. \u003ca href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">site\u003c/a>\u003c/p>","kind":"normal"},{"title":"Who pays and who uses","html":"\u003cp>The product manager uses it and usually pays on a team card; an engineering manager or head of product approves above 10 seats.\u003c/p>","kind":"normal"},{"title":"ICP","html":"\u003cp>Product managers at 10–80 person remote software companies who run 10+ meetings a week and already use Notion or Linear.\u003c/p>","kind":"normal"},{"title":"Job to be done","html":"\u003cp>&quot;When a meeting ends, I want the decisions and owners written down so nobody re-asks in Slack.&quot;\u003c/p>","kind":"normal"},{"title":"Alternatives","html":"\u003cul>\u003cli>Incumbent A (AI note-taker, a bot joins every call): people switch for privacy and noise; they stay for transcripts.\u003c/li>\u003cli>Incumbent B (AI note-taker): switches follow its 2026-10 price rise. \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>\u003c/li>\u003cli>Notion meeting templates: free, but nobody fills them in.\u003c/li>\u003cli>Doing nothing: decisions are re-asked in Slack.\u003c/li>\u003c/ul>","kind":"normal"},{"title":"Why switch","html":"\u003cp>No bot in the call, and a one-screen summary with owners and due dates.\u003c/p>","kind":"normal"},{"title":"Market and language","html":"\u003cp>English, US first; remote teams in the UK and EU second.\u003c/p>","kind":"normal"},{"title":"Business model and price","html":"\u003cp>$12 per seat per month; annual plan $120 per seat. 14-day trial, no card.\u003c/p>","kind":"normal"},{"title":"Stage and starting point","html":"\u003cp>Early post-launch, 14 paying teams, 11 trial starts last month with no pages or replies (founder, 2026-11-09). Almost no brand search. The comparison-page CTA leads to a waitlist instead of the trial (opened 2026-11-09).\u003c/p>","kind":"normal"},{"title":"Resources","html":"\u003cp>One founder plus a part-time developer, 12 hours a week for growth, up to $200 a month (default assumptions, see below).\u003c/p>","kind":"normal"},{"title":"What has been tried","html":"\u003cp>A Product Hunt launch in 2026-06 (#9 of the day, about 40 sign-ups, few kept), and founder posts on LinkedIn that got little reach.\u003c/p>","kind":"normal"},{"title":"Assumptions to confirm","html":"\u003cul>\u003cli>The team has 12 hours a week for growth; with 6, pages drop to 2 a week.\u003c/li>\u003cli>Cash is up to $200 a month; paid ads stay off this month either way.\u003c/li>\u003cli>Gross margin is about 70%; if lower, creator rev-share is dropped.\u003c/li>\u003cli>Naming incumbents on pages is acceptable to the founder.\u003c/li>\u003c/ul>","kind":"confirm"},{"title":"Update log","html":"\u003cul>\u003cli>2026-11-09: first brief.\u003c/li>\u003c/ul>","kind":"normal"}],"confirm":{"title":"Assumptions to confirm","html":"\u003cul>\u003cli>The team has 12 hours a week for growth; with 6, pages drop to 2 a week.\u003c/li>\u003cli>Cash is up to $200 a month; paid ads stay off this month either way.\u003c/li>\u003cli>Gross margin is about 70%; if lower, creator rev-share is dropped.\u003c/li>\u003cli>Naming incumbents on pages is acceptable to the founder.\u003c/li>\u003c/ul>","items":[{"checked":false,"text":"The team has 12 hours a week for growth; with 6, pages drop to 2 a week.","html":"The team has 12 hours a week for growth; with 6, pages drop to 2 a week."},{"checked":false,"text":"Cash is up to $200 a month; paid ads stay off this month either way.","html":"Cash is up to $200 a month; paid ads stay off this month either way."},{"checked":false,"text":"Gross margin is about 70%; if lower, creator rev-share is dropped.","html":"Gross margin is about 70%; if lower, creator rev-share is dropped."},{"checked":false,"text":"Naming incumbents on pages is acceptable to the founder.","html":"Naming incumbents on pages is acceptable to the founder."}]}},"channels_overview":[{"name":"Product and conversion","status":"do","play":"Point CTAs to the trial","leads":"1"},{"name":"SEO comparison pages","status":"do","play":"One page per incumbent","leads":"4"},{"name":"Community","status":"do","play":"Founder replies to switch threads","leads":"3"},{"name":"Free tools","status":"do","play":"Action-item extractor","leads":"1"},{"name":"Directories and listings","status":"do","play":"AlternativeTo, G2, Notion gallery","leads":"3"},{"name":"Pricing","status":"do","play":"Annual plan anchor","leads":"1"},{"name":"Newsletters and creators","status":"to confirm","play":"Sponsor or guest-post in PM newsletters","leads":"2"},{"name":"Integrations","status":"later (after the Linear sync ships)","play":"Linear and Notion integration listings","leads":"1"},{"name":"Launch platforms","status":"later (next launch: Linear sync)","play":"Product Hunt relaunch","leads":"—"},{"name":"Founder's LinkedIn","status":"don't (founder: no time to post daily)","play":"Build in public","leads":"—"},{"name":"Paid search","status":"later (when trial-to-paid passes 15%)","play":"Competitor-name ads","leads":"1"}],"channels":[{"id":"product-and-conversion","name":"Product and conversion","status":"do","why":"comparison-page CTAs lead to a waitlist, so any traffic sent now\nis lost (opened 2026-11-09).","why_html":"comparison-page CTAs lead to a waitlist, so any traffic sent now\nis lost (opened 2026-11-09).","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Fix the trial path\u003c/strong> — point every comparison-page CTA to the trial sign-up and test it end to end. Metric: trial starts from /compare.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/compare\" target=\"_blank\" rel=\"noopener noreferrer\">/compare CTA\u003c/a> — goes to the waitlist.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>fix_trial_cta\u003c/code> — CTAs on /compare to the trial sign-up.\u003c/li>\u003c/ul>"}]},{"id":"seo-comparison-pages","name":"SEO comparison pages","status":"do","why":"\"[Incumbent A] alternative\" ranks thin listicles on page one, KD\n12–22 (2026-11-09). A lookalike grew from 0 to 300 teams with 30 comparison pages.\n[SERP](https://example.com/serp) · [case](https://example.com/case)","why_html":"&quot;[Incumbent A] alternative&quot; ranks thin listicles on page one, KD\n12–22 (2026-11-09). A lookalike grew from 0 to 300 teams with 30 comparison pages.\n\u003ca href=\"https://example.com/serp\" target=\"_blank\" rel=\"noopener noreferrer\">SERP\u003c/a> · \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>One page per incumbent\u003c/strong> (page factory) — side-by-side table, a &quot;no bot in your call&quot; demo GIF, price per seat, trial CTA. Up to 4 pages a week. Metric: impressions by day 10, trial starts from search. Template: H1 &quot;[Incumbent] alternative without a bot in your meetings&quot; → H2 &quot;Side by side&quot; → H2 &quot;When [Incumbent] is the better choice&quot; → H2 &quot;Switch in 5 minutes&quot;.\u003c/li>\u003cli>\u003cstrong>Turn the best page into a community post\u003c/strong> after it ranks.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 &quot;[Incumbent A] alternative&quot;, KD 18, page one is listicles.\u003c/li>\u003cli>2026-11-09 &quot;[Incumbent B] alternative&quot;, KD 22.\u003c/li>\u003cli>2026-11-09 &quot;[Incumbent B] pricing&quot;, KD 12, rising after the price change.\u003c/li>\u003cli>2026-11-09 &quot;meeting notes without bot&quot;, no volume data; autocomplete shows it.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>Recurring: \u003ccode>incumbent_alternative_query\u003c/code>, about 4 a week.\u003c/li>\u003c/ul>"}]},{"id":"community","name":"Community","status":"do","why":"PMs ask for \"meeting notes without a bot joining\" in\nr/ProductManagement every week, and in Lenny's Slack #tools. [thread, 2026-11-02](https://example.com/thread)","why_html":"PMs ask for &quot;meeting notes without a bot joining&quot; in\nr/ProductManagement every week, and in Lenny&#x27;s Slack #tools. \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">thread, 2026-11-02\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Answer switch threads first\u003c/strong> — mention Northstar only when asked or when it is the direct answer; no link in the first reply on Reddit. About 10 a week. Template: &quot;We stopped using bots in calls because [reason]. What worked: [method]. (I build Northstar Notes, happy to share if useful.)&quot;\u003c/li>\u003cli>\u003cstrong>Answer action-item workflow questions\u003c/strong> with the free tool once it ships.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-02 \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">r/ProductManagement: quieter note-taker?\u003c/a> — open.\u003c/li>\u003cli>2026-11-07 \u003ca href=\"https://example.com/thread-1\" target=\"_blank\" rel=\"noopener noreferrer\">Lenny&#x27;s Slack #tools\u003c/a> — open.\u003c/li>\u003cli>2026-10-20 \u003ca href=\"https://example.com/thread-2\" target=\"_blank\" rel=\"noopener noreferrer\">r/remotework thread\u003c/a> — stale.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>Recurring: \u003ccode>incumbent_switch_thread\u003c/code> (about 10 a week), \u003ccode>action_item_workflow_ask\u003c/code> (about 5 a week after the tool ships).\u003c/li>\u003c/ul>"}]},{"id":"free-tools","name":"Free tools","status":"do","why":"the lookalike's free tool brought 20% of its sign-ups. [case](https://example.com/case)","why_html":"the lookalike&#x27;s free tool brought 20% of its sign-ups. \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Action-item extractor\u003c/strong> — paste notes, get owners and due dates; sign-up wall only on export. Metric: 100 uses and 10 sign-ups in week 1.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 the lookalike&#x27;s tool page ranks for &quot;meeting action items template&quot;.\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>ship_extractor\u003c/code> — one page on northstar.example/tools.\u003c/li>\u003c/ul>"}]},{"id":"directories-and-listings","name":"Directories and listings","status":"do","why":"AlternativeTo lists both incumbents with 200+ likes each, and the\nNotion template gallery is where the ICP looks for meeting templates (2026-11-09).","why_html":"AlternativeTo lists both incumbents with 200+ likes each, and the\nNotion template gallery is where the ICP looks for meeting templates (2026-11-09).","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>List once, keep current\u003c/strong> — AlternativeTo as an alternative to both incumbents, a G2 profile, a Notion gallery template that exports to Northstar.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/alt-a\" target=\"_blank\" rel=\"noopener noreferrer\">AlternativeTo: Incumbent A\u003c/a>\u003c/li>\u003cli>2026-11-09 \u003ca href=\"https://example.com/g2\" target=\"_blank\" rel=\"noopener noreferrer\">G2 category\u003c/a>\u003c/li>\u003cli>2026-11-09 \u003ca href=\"https://example.com/notion\" target=\"_blank\" rel=\"noopener noreferrer\">Notion template gallery\u003c/a>\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>list_alternativeto\u003c/code>, \u003ccode>list_g2\u003c/code>, \u003ccode>notion_template\u003c/code>.\u003c/li>\u003c/ul>"}]},{"id":"pricing","name":"Pricing","status":"do","why":"Incumbent B now costs $20 per seat (2026-10). [pricing](https://example.com/pricing)","why_html":"Incumbent B now costs $20 per seat (2026-10). \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Annual anchor\u003c/strong> — show the annual price next to Incumbent B&#x27;s per-seat price. Metric: 2 of the next 10 paid teams choose annual.\u003c/li>\u003c/ol>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: \u003ccode>annual_anchor\u003c/code> — one line on the pricing page.\u003c/li>\u003c/ul>"}]},{"id":"newsletters-and-creators","name":"Newsletters and creators","status":"to confirm","why":"two PM newsletters review tools monthly and accept sponsors from\n$150 (2026-11-09).","why_html":"two PM newsletters review tools monthly and accept sponsors from\n$150 (2026-11-09).","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Small sponsor test\u003c/strong> — one $150 slot, a trial link with UTM; kill if fewer than 5 trial starts.\u003c/li>\u003cli>\u003cstrong>Guest post\u003c/strong> — &quot;How we run meetings without a bot&quot;, free.\u003c/li>\u003c/ol>"},{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/news-a\" target=\"_blank\" rel=\"noopener noreferrer\">PM newsletter A, sponsor page\u003c/a>\u003c/li>\u003cli>2026-11-09 \u003ca href=\"https://example.com/news-b\" target=\"_blank\" rel=\"noopener noreferrer\">PM newsletter B, tool reviews\u003c/a>\u003c/li>\u003c/ul>"},{"title":"Executable items","kind":"items","html":"\u003cul>\u003cli>One-off: one sponsor slot or one guest post.\u003c/li>\u003c/ul>"},{"title":"Searched","kind":"other","html":"\u003cul>\u003cli>2026-11-09 \u003ccode>creator_lookup\u003c/code> YouTube &quot;product manager meeting notes&quot; → only general productivity channels.\u003c/li>\u003c/ul>"}]},{"id":"integrations","name":"Integrations","status":"later (after the Linear sync ships)","why":"Linear's integration directory lists two note-takers.","why_html":"Linear&#x27;s integration directory lists two note-takers.","intro_html":"","sections":[{"title":"Leads","kind":"leads","html":"\u003cul>\u003cli>2026-11-09 \u003ca href=\"https://example.com/linear\" target=\"_blank\" rel=\"noopener noreferrer\">Linear integrations\u003c/a>\u003c/li>\u003c/ul>"}]},{"id":"launch-platforms","name":"Launch platforms","status":"later (next launch node: the Linear sync)","why":"the 2026-06 launch brought about 40 sign-ups.","why_html":"the 2026-06 launch brought about 40 sign-ups.","intro_html":"","sections":[{"title":"Growth plays","kind":"plays","html":"\u003col>\u003cli>\u003cstrong>Relaunch with the Linear sync\u003c/strong> — 14-day warm-up, Product Hunt plus Show HN.\u003c/li>\u003c/ol>"}]},{"id":"founder-s-linkedin","name":"Founder's LinkedIn","status":"don't (founder: no time to post daily)","why":"","why_html":"","intro_html":"","sections":[]},{"id":"paid-search","name":"Paid search","status":"later (when trial-to-paid passes 15%)","why":"Incumbent B has run the same ad for 9 months. [ad library, 2026-11-09](https://example.com/ads)","why_html":"Incumbent B has run the same ad for 9 months. \u003ca href=\"https://example.com/ads\" target=\"_blank\" rel=\"noopener noreferrer\">ad library, 2026-11-09\u003c/a>","intro_html":"","sections":[]}],"channel_notes":[],"runs":[{"id":"2026-11-09","label":"2026-11-09","week_start":"2026-11-09","week_end":"2026-11-15","growth_goal":"more trial starts from search and community, then new paying teams","bottleneck":"the product path. The comparison-page CTA leads to a waitlist (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.","title":"Northstar Notes · weekly growth playbook · 2026-11-09","lede_html":"\u003cblockquote>Illustrative data only. Northstar Notes is not a real customer project.\u003c/blockquote>\n\u003cp>Week of 11-09 to 11-15. Growth goal: more trial starts from search and community, then new paying teams (see \u003ca href=\"../brief.md\">brief.md\u003c/a>).\u003c/p>","stage":{"conclusion":"a working product and 14 paying teams, but new visitors cannot start a trial and almost nobody finds it in search.","since_last":"first run, no earlier snapshot to compare.","bottleneck":"the product path. The comparison-page CTA leads to a waitlist (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.","raw":"- **In one sentence:** a working product and 14 paying teams, but new visitors cannot\n  start a trial and almost nobody finds it in search.\n- **Since last time:** first run, no earlier snapshot to compare.\n- **Bottleneck:** the product path. The comparison-page CTA leads to a waitlist\n  (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.","html":"\u003cul>\u003cli>\u003cstrong>In one sentence:\u003c/strong> a working product and 14 paying teams, but new visitors cannot start a trial and almost nobody finds it in search.\u003c/li>\u003cli>\u003cstrong>Since last time:\u003c/strong> first run, no earlier snapshot to compare.\u003c/li>\u003cli>\u003cstrong>Bottleneck:\u003c/strong> the product path. The comparison-page CTA leads to a waitlist (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.\u003c/li>\u003c/ul>"},"channels_html":"\u003cul>\u003cli>\u003ca href=\"../channel-map.md#product-and-conversion\">Product and conversion\u003c/a>: fix the trial CTA on D1.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#seo-comparison-pages\">SEO comparison pages\u003c/a>: 4 incumbent pages.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#community\">Community\u003c/a>: about 10 founder replies.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#free-tools\">Free tools\u003c/a>: ship the extractor on D5.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#directories-and-listings\">Directories and listings\u003c/a>: AlternativeTo and G2 on D3.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#pricing\">Pricing\u003c/a>: annual anchor on D6.\u003c/li>\u003c/ul>\n\u003cp>Main bet: comparison pages plus founder replies, because buyers already name the incumbents they want to leave and the founder can write both.\u003c/p>","themes":[{"name":"Comparison pages for named incumbents","text":"4 pages; success is 2 showing impressions by day 10. [SERP, 2026-11-09](https://example.com/serp)","html":"\u003cstrong>Comparison pages for named incumbents\u003c/strong> — 4 pages; success is 2 showing impressions by day 10. \u003ca href=\"https://example.com/serp\" target=\"_blank\" rel=\"noopener noreferrer\">SERP, 2026-11-09\u003c/a>","links":[{"label":"SERP, 2026-11-09","href":"https://example.com/serp"}]},{"name":"Founder replies to switch threads","text":"success is 5 trial starts from replies by day 14. [r/ProductManagement thread, 2026-11-02](https://example.com/thread)","html":"\u003cstrong>Founder replies to switch threads\u003c/strong> — success is 5 trial starts from replies by day 14. \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">r/ProductManagement thread, 2026-11-02\u003c/a>","links":[{"label":"r/ProductManagement thread, 2026-11-02","href":"https://example.com/thread"}]},{"name":"Free action-item extractor","text":"100 uses and 10 sign-ups in its first week. [case](https://example.com/case)","html":"\u003cstrong>Free action-item extractor\u003c/strong> — 100 uses and 10 sign-ups in its first week. \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>","links":[{"label":"case","href":"https://example.com/case"}]},{"name":"Listings next to the incumbents","text":"AlternativeTo and G2 send their first referral visits. [AlternativeTo](https://example.com/alt-a)","html":"\u003cstrong>Listings next to the incumbents\u003c/strong> — AlternativeTo and G2 send their first referral visits. \u003ca href=\"https://example.com/alt-a\" target=\"_blank\" rel=\"noopener noreferrer\">AlternativeTo\u003c/a>","links":[{"label":"AlternativeTo","href":"https://example.com/alt-a"}]},{"name":"Annual plan anchor","text":"2 of the next 10 paid teams choose annual. [pricing](https://example.com/pricing)","html":"\u003cstrong>Annual plan anchor\u003c/strong> — 2 of the next 10 paid teams choose annual. \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>","links":[{"label":"pricing","href":"https://example.com/pricing"}]}],"metrics_html":"\u003cul>\u003cli>\u003cstrong>This week&#x27;s focus:\u003c/strong> more trial starts from search and community, then new paying teams (from the brief). Watch whether the trial CTA is fixed, whether the first comparison pages get impressions, and whether founder replies produce trial starts.\u003c/li>\u003cli>\u003cstrong>Activation:\u003c/strong> a team shares one meeting&#x27;s action items with a teammate within 72 hours of sign-up.\u003c/li>\u003cli>\u003cstrong>Reported weekly (not rules):\u003c/strong> trial starts by source, activated teams, new paying teams.\u003c/li>\u003c/ul>","confirm":[{"checked":false,"text":"Default: up to $200 a month, no paid ads.","html":"Default: up to $200 a month, no paid ads."},{"checked":false,"text":"Is a 70% gross margin right? It decides whether creator rev-share can pay back.","html":"Is a 70% gross margin right? It decides whether creator rev-share can pay back."},{"checked":false,"text":"May we name incumbents on comparison pages?","html":"May we name incumbents on comparison pages?"},{"checked":false,"text":"Newsletters and creators is still \"to confirm\" in the map: do, don't, or later?","html":"Newsletters and creators is still &quot;to confirm&quot; in the map: do, don&#x27;t, or later?"}],"playbook_html":"\u003ch1>Northstar Notes · weekly growth playbook · 2026-11-09\u003c/h1>\n\u003cblockquote>Illustrative data only. Northstar Notes is not a real customer project.\u003c/blockquote>\n\u003cp>Week of 11-09 to 11-15. Growth goal: more trial starts from search and community, then new paying teams (see \u003ca href=\"../brief.md\">brief.md\u003c/a>).\u003c/p>\n\u003ch2>Current stage\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>In one sentence:\u003c/strong> a working product and 14 paying teams, but new visitors cannot start a trial and almost nobody finds it in search.\u003c/li>\u003cli>\u003cstrong>Since last time:\u003c/strong> first run, no earlier snapshot to compare.\u003c/li>\u003cli>\u003cstrong>Bottleneck:\u003c/strong> the product path. The comparison-page CTA leads to a waitlist (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.\u003c/li>\u003c/ul>\n\u003ch2>Channels this week\u003c/h2>\n\u003cul>\u003cli>\u003ca href=\"../channel-map.md#product-and-conversion\">Product and conversion\u003c/a>: fix the trial CTA on D1.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#seo-comparison-pages\">SEO comparison pages\u003c/a>: 4 incumbent pages.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#community\">Community\u003c/a>: about 10 founder replies.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#free-tools\">Free tools\u003c/a>: ship the extractor on D5.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#directories-and-listings\">Directories and listings\u003c/a>: AlternativeTo and G2 on D3.\u003c/li>\u003cli>\u003ca href=\"../channel-map.md#pricing\">Pricing\u003c/a>: annual anchor on D6.\u003c/li>\u003c/ul>\n\u003cp>Main bet: comparison pages plus founder replies, because buyers already name the incumbents they want to leave and the founder can write both.\u003c/p>\n\u003ch2>Opportunities this week\u003c/h2>\n\u003col>\u003cli>\u003cstrong>Comparison pages for named incumbents\u003c/strong> — 4 pages; success is 2 showing impressions by day 10. \u003ca href=\"https://example.com/serp\" target=\"_blank\" rel=\"noopener noreferrer\">SERP, 2026-11-09\u003c/a>\u003c/li>\u003cli>\u003cstrong>Founder replies to switch threads\u003c/strong> — success is 5 trial starts from replies by day 14. \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">r/ProductManagement thread, 2026-11-02\u003c/a>\u003c/li>\u003cli>\u003cstrong>Free action-item extractor\u003c/strong> — 100 uses and 10 sign-ups in its first week. \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">case\u003c/a>\u003c/li>\u003cli>\u003cstrong>Listings next to the incumbents\u003c/strong> — AlternativeTo and G2 send their first referral visits. \u003ca href=\"https://example.com/alt-a\" target=\"_blank\" rel=\"noopener noreferrer\">AlternativeTo\u003c/a>\u003c/li>\u003cli>\u003cstrong>Annual plan anchor\u003c/strong> — 2 of the next 10 paid teams choose annual. \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>\u003c/li>\u003c/ol>\n\u003ch2>Goal and metrics\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>This week&#x27;s focus:\u003c/strong> more trial starts from search and community, then new paying teams (from the brief). Watch whether the trial CTA is fixed, whether the first comparison pages get impressions, and whether founder replies produce trial starts.\u003c/li>\u003cli>\u003cstrong>Activation:\u003c/strong> a team shares one meeting&#x27;s action items with a teammate within 72 hours of sign-up.\u003c/li>\u003cli>\u003cstrong>Reported weekly (not rules):\u003c/strong> trial starts by source, activated teams, new paying teams.\u003c/li>\u003c/ul>\n\u003ch2>Rule set\u003c/h2>\n\u003cp class=\"note\">The rule set is shown as types on the Opportunities tab. Source data is in the plan JSON.\u003c/p>\u003cdetails class=\"raw-json\">\u003csummary>JSON\u003c/summary>\u003cpre>\u003ccode>[\n  {\n    &quot;event_name&quot;: &quot;incumbent_switch_thread&quot;,\n    &quot;channel&quot;: &quot;Community&quot;,\n    &quot;action_category&quot;: &quot;opportunity&quot;,\n    &quot;description&quot;: &quot;A post from the last 7 days in r/ProductManagement or Lenny&#x27;s Slack where a remote product team says it wants to leave a named AI note-taker or asks for quieter meeting notes; the author is still replying; skip vendor self-promotion&quot;,\n    &quot;score&quot;: 4,\n    &quot;mode&quot;: &quot;weekly&quot;,\n    &quot;limit&quot;: { &quot;limit_num&quot;: 10 }\n  },\n  {\n    &quot;event_name&quot;: &quot;incumbent_alternative_query&quot;,\n    &quot;channel&quot;: &quot;SEO comparison pages&quot;,\n    &quot;action_category&quot;: &quot;opportunity&quot;,\n    &quot;description&quot;: &quot;An \\&quot;[incumbent] alternative\\&quot; or \\&quot;[incumbent] vs\\&quot; query with measured US search demand where page one has no honest side-by-side; one hit per query&quot;,\n    &quot;score&quot;: 3,\n    &quot;mode&quot;: &quot;weekly&quot;,\n    &quot;limit&quot;: { &quot;limit_num&quot;: 4 }\n  },\n  {\n    &quot;event_name&quot;: &quot;action_item_workflow_ask&quot;,\n    &quot;channel&quot;: &quot;Community&quot;,\n    &quot;action_category&quot;: &quot;opportunity&quot;,\n    &quot;description&quot;: &quot;A public question about turning meeting notes into a task list, in a community where linking a free tool is allowed&quot;,\n    &quot;score&quot;: 2,\n    &quot;mode&quot;: &quot;weekly&quot;,\n    &quot;limit&quot;: { &quot;limit_num&quot;: 5 }\n  }\n]\u003c/code>\u003c/pre>\u003c/details>\n\u003cul>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code> scores highest because these posters can start a trial this week; about 10 a week is a comfortable pace.\u003c/li>\u003cli>\u003ccode>incumbent_alternative_query\u003c/code> turns into a page; 4 a week is the writing capacity once the template exists.\u003c/li>\u003cli>\u003ccode>action_item_workflow_ask\u003c/code> brings tool users first and sign-ups second; 5 a week once the tool ships.\u003c/li>\u003c/ul>\n\u003ch2>7-day plan\u003c/h2>\n\u003cdiv class=\"table-wrap\">\u003ctable>\u003ctr>\u003cth>Day\u003c/th>\u003cth>Opportunities to handle (rule · how many · where · how)\u003c/th>\u003cth>One-off assets / prep\u003c/th>\u003cth>Check today\u003c/th>\u003c/tr>\u003ctr>\u003ctd>D1\u003c/td>\u003ctd>Reply to 2 \u003ccode>incumbent_switch_thread\u003c/code> hits in r/ProductManagement and Lenny&#x27;s Slack; log each\u003c/td>\u003ctd>\u003ccode>fix_trial_cta\u003c/code>; comparison page template\u003c/td>\u003ctd>2 replies posted, each logged\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D2\u003c/td>\u003ctd>Handle 2 \u003ccode>incumbent_alternative_query\u003c/code> hits: publish &quot;[Incumbent A] alternative&quot; and &quot;[Incumbent B] alternative&quot;\u003c/td>\u003ctd>—\u003c/td>\u003ctd>2 pages live, submitted to Search Console\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D3\u003c/td>\u003ctd>Reply to 3 \u003ccode>incumbent_switch_thread\u003c/code> hits; log each\u003c/td>\u003ctd>\u003ccode>list_alternativeto\u003c/code>, \u003ccode>list_g2\u003c/code>\u003c/td>\u003ctd>3 replies logged, listings submitted\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D4\u003c/td>\u003ctd>Reply to 3 \u003ccode>incumbent_switch_thread\u003c/code> hits\u003c/td>\u003ctd>Developer builds the extractor\u003c/td>\u003ctd>tool works on 5 real notes\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D5\u003c/td>\u003ctd>Answer 3 \u003ccode>action_item_workflow_ask\u003c/code> hits with the extractor link\u003c/td>\u003ctd>\u003ccode>ship_extractor\u003c/code>\u003c/td>\u003ctd>uses, sign-ups\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D6\u003c/td>\u003ctd>Handle 2 more \u003ccode>incumbent_alternative_query\u003c/code> hits (pages 3–4); answer 2 \u003ccode>action_item_workflow_ask\u003c/code> hits\u003c/td>\u003ctd>\u003ccode>annual_anchor\u003c/code>\u003c/td>\u003ctd>pages live\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D7\u003c/td>\u003ctd>Reply to 2 \u003ccode>incumbent_switch_thread\u003c/code> hits in r/ProductManagement and Lenny&#x27;s Slack; log each\u003c/td>\u003ctd>Review the log per rule against trial starts: keep, re-score or drop each rule\u003c/td>\u003ctd>2 replies logged; decision written per event_name\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cp>Pages come on D2 before most replies so replies have something to link to.\u003c/p>\n\u003ch2>Content calendar\u003c/h2>\n\u003cp>This week&#x27;s themes: 1) trial path is open on the comparison pages — materials from \u003ccode>fix_trial_cta\u003c/code>; 2) free action-item extractor is live — materials from \u003ccode>ship_extractor\u003c/code>. Last week: first run, no previous posts to review.\u003c/p>\n\u003cdiv class=\"table-wrap\">\u003ctable>\u003ctr>\u003cth>Day\u003c/th>\u003cth>Platform\u003c/th>\u003cth>Window\u003c/th>\u003cth>Format\u003c/th>\u003cth>Theme · hook\u003c/th>\u003cth>Materials (who, due)\u003c/th>\u003cth>CTA\u003c/th>\u003c/tr>\u003ctr>\u003ctd>D2\u003c/td>\u003ctd>Product site (Product and conversion)\u003c/td>\u003ctd>09:00–11:00 PT（待验证）\u003c/td>\u003ctd>short site note + screenshot\u003c/td>\u003ctd>trial_cta_fixed · &quot;The comparison pages used to drop you on a waitlist. They now go to a trial.&quot;\u003c/td>\u003ctd>before/after CTA screenshot (from \u003ccode>fix_trial_cta\u003c/code>, D1)\u003c/td>\u003ctd>https://northstar.example/compare?utm_campaign=growth_20261109_d2\u003c/td>\u003c/tr>\u003ctr>\u003ctd>D5\u003c/td>\u003ctd>Product site (Free tools)\u003c/td>\u003ctd>09:00–11:00 PT（待验证）\u003c/td>\u003ctd>short announcement + sample output\u003c/td>\u003ctd>extractor_live · &quot;Paste a meeting note, get owners and due dates. Export is the only sign-up wall.&quot;\u003c/td>\u003ctd>sample note and extracted action list (from \u003ccode>ship_extractor\u003c/code>, D5)\u003c/td>\u003ctd>https://northstar.example/tools?utm_campaign=growth_20261109_d5\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\n\u003cp>Both posts are planned drafts for this official example. They have not been published, and no reach or trial numbers are claimed.\u003c/p>\n\u003ch3>First drafts\u003c/h3>\n\u003cp>\u003cstrong>compare_trial_note_d2\u003c/strong>\u003c/p>\n\u003cp>The comparison pages used to send you to a waitlist. That path is now a trial sign-up.\u003c/p>\n\u003cp>If you are looking at an [Incumbent A] or [Incumbent B] alternative, you can start a trial from the page itself: https://northstar.example/compare?utm_campaign=growth_20261109_d2\u003c/p>\n\u003cp>(Planned draft for this official example; not a published post and not a real result.)\u003c/p>\n\u003cp>\u003cstrong>extractor_live_d5\u003c/strong>\u003c/p>\n\u003cp>We shipped a free action-item extractor: paste a meeting note and get owners and due dates. Export is the only step that asks for a sign-up.\u003c/p>\n\u003cp>Try it with a real note: https://northstar.example/tools?utm_campaign=growth_20261109_d5\u003c/p>\n\u003cp>(Planned draft for this official example; not a published post and not a real result.)\u003c/p>\n\u003ch2>One-off assets\u003c/h2>\n\u003cul>\u003cli>\u003ccode>fix_trial_cta\u003c/code> (Product and conversion): CTAs on northstar.example/compare to the trial sign-up, D1.\u003c/li>\u003cli>\u003ccode>list_alternativeto\u003c/code>, \u003ccode>list_g2\u003c/code> (Directories and listings): list as an alternative to both incumbents, D3.\u003c/li>\u003cli>\u003ccode>ship_extractor\u003c/code> (Free tools): one page on northstar.example/tools, D5.\u003c/li>\u003cli>\u003ccode>annual_anchor\u003c/code> (Pricing): annual price next to Incumbent B&#x27;s per-seat price, D6.\u003c/li>\u003c/ul>\n\u003ch2>This week per channel\u003c/h2>\n\u003cul>\u003cli>\u003cstrong>SEO comparison pages:\u003c/strong> Incumbent A and B pages first (KD 18 and 22), then &quot;[Incumbent B] pricing&quot; and &quot;meeting notes without bot&quot;. Template in the map.\u003c/li>\u003cli>\u003cstrong>Community:\u003c/strong> start with the open threads listed in the map; no link in the first Reddit reply; Lenny&#x27;s Slack allows a link when asked.\u003c/li>\u003cli>\u003cstrong>Directories:\u003c/strong> reuse the comparison table as the AlternativeTo description.\u003c/li>\u003c/ul>\n\u003ch2>Please confirm\u003c/h2>\n\u003cul>\u003cli>☐ Default: up to $200 a month, no paid ads.\u003c/li>\u003cli>☐ Is a 70% gross margin right? It decides whether creator rev-share can pay back.\u003c/li>\u003cli>☐ May we name incumbents on comparison pages?\u003c/li>\u003cli>☐ Newsletters and creators is still &quot;to confirm&quot; in the map: do, don&#x27;t, or later?\u003c/li>\u003c/ul>\n\u003ch2>Sources\u003c/h2>\n\u003cul>\u003cli>Product: \u003ca href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">site\u003c/a> · \u003ca href=\"https://example.com/pricing\" target=\"_blank\" rel=\"noopener noreferrer\">pricing\u003c/a>\u003c/li>\u003cli>Buyers: \u003ca href=\"https://example.com/thread\" target=\"_blank\" rel=\"noopener noreferrer\">r/ProductManagement thread, 2026-11-02\u003c/a>\u003c/li>\u003cli>Competitors and cases: \u003ca href=\"https://example.com/serp\" target=\"_blank\" rel=\"noopener noreferrer\">SERP, 2026-11-09\u003c/a> · \u003ca href=\"https://example.com/ads\" target=\"_blank\" rel=\"noopener noreferrer\">ad library\u003c/a> · \u003ca href=\"https://example.com/case\" target=\"_blank\" rel=\"noopener noreferrer\">lookalike case\u003c/a>\u003c/li>\u003c/ul>\n\u003cp>Plan file: \u003ca href=\"../runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json\">northstar-notes-growth-plan-2026-11-09.json\u003c/a>\u003c/p>","playbook_rel":"../runs/2026-11-09/northstar-notes-growth-playbook-2026-11-09.md","plan_rel":"../runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json","has_plan":true,"snapshot":{"date":"2026-11-09","bottleneck":"product path","cta_ok":false,"queries":[{"q":"notion alternative for product managers","google_rank":null}],"ai_questions":[{"q":"best note-taking tool for product managers","cited":false}]},"rules":[{"event_name":"incumbent_switch_thread","channel":"Community","description":"A post from the last 7 days in r/ProductManagement or Lenny's Slack where a remote product team says it wants to leave a named AI note-taker or asks for quieter meeting notes; the author is still replying; skip vendor self-promotion","score":4,"mode":"weekly","limit_num":10},{"event_name":"incumbent_alternative_query","channel":"SEO comparison pages","description":"An \"[incumbent] alternative\" or \"[incumbent] vs\" query with measured US search demand where page one has no honest side-by-side; one hit per query","score":3,"mode":"weekly","limit_num":4},{"event_name":"action_item_workflow_ask","channel":"Community","description":"A public question about turning meeting notes into a task list, in a community where linking a free tool is allowed","score":2,"mode":"weekly","limit_num":5}],"assets":[{"asset_id":"fix_trial_cta","channel":"Product and conversion","what":"Point comparison-page CTAs to the trial sign-up instead of the waitlist","where":"northstar.example/compare","day":"D1"},{"asset_id":"list_alternativeto","channel":"Directories and listings","what":"List as an alternative to both incumbents","where":"AlternativeTo","day":"D3"},{"asset_id":"list_g2","channel":"Directories and listings","what":"Create the G2 profile","where":"G2","day":"D3"},{"asset_id":"ship_extractor","channel":"Free tools","what":"Ship the action-item extractor","where":"northstar.example/tools","day":"D5"},{"asset_id":"annual_anchor","channel":"Pricing","what":"Show the annual price next to Incumbent B's per-seat price","where":"northstar.example/pricing","day":"D6"}],"posts":[{"post_id":"compare_trial_note_d2","channel":"Product and conversion","day":"D2","date":"2026-11-10","window":"09:00–11:00 PT（待验证）","format":"short site note + screenshot","theme":"trial_cta_fixed","hook":"The comparison pages used to drop you on a waitlist. They now go to a trial.","cta":"https://northstar.example/compare?utm_campaign=growth_20261109_d2","materials":["before/after screenshot of the comparison-page CTA"],"material_assets":["fix_trial_cta"],"draft":"The comparison pages used to send you to a waitlist. That path is now a trial sign-up.\n\nIf you are looking at an [Incumbent A] or [Incumbent B] alternative, you can start a trial from the page itself: https://northstar.example/compare?utm_campaign=growth_20261109_d2\n\n(Planned draft for this official example; not a published post and not a real result.)","status":"planned"},{"post_id":"extractor_live_d5","channel":"Free tools","day":"D5","date":"2026-11-13","window":"09:00–11:00 PT（待验证）","format":"short announcement + sample output","theme":"extractor_live","hook":"Paste a meeting note, get owners and due dates. Export is the only sign-up wall.","cta":"https://northstar.example/tools?utm_campaign=growth_20261109_d5","materials":["one sample note and the extracted action list"],"material_assets":["ship_extractor"],"draft":"We shipped a free action-item extractor: paste a meeting note and get owners and due dates. Export is the only step that asks for a sign-up.\n\nTry it with a real note: https://northstar.example/tools?utm_campaign=growth_20261109_d5\n\n(Planned draft for this official example; not a published post and not a real result.)","status":"planned"}],"days":[{"day":"D1","date":"2026-11-09","items":[{"event_name":"incumbent_switch_thread","channel":"Community","max_hits":2,"where":"r/ProductManagement, Lenny's Slack","how":"reply with a concrete answer; link the comparison page only where allowed"}],"assets":["fix_trial_cta"],"posts":[],"prep":"Comparison page template","check":"2 replies posted, each logged"},{"day":"D2","date":"2026-11-10","items":[{"event_name":"incumbent_alternative_query","channel":"SEO comparison pages","max_hits":2,"where":"US Google, page one","how":"publish an \"[Incumbent] alternative\" page per query"}],"assets":[],"posts":["compare_trial_note_d2"],"prep":"","check":"2 pages live, submitted to Search Console"},{"day":"D3","date":"2026-11-11","items":[{"event_name":"incumbent_switch_thread","channel":"Community","max_hits":3,"where":"r/ProductManagement, Lenny's Slack","how":"reply with a concrete answer"}],"assets":["list_alternativeto","list_g2"],"posts":[],"prep":"","check":"3 replies logged, trial starts from replies"},{"day":"D4","date":"2026-11-12","items":[{"event_name":"incumbent_switch_thread","channel":"Community","max_hits":3,"where":"r/ProductManagement, Lenny's Slack","how":"reply with a concrete answer"}],"assets":[],"posts":[],"prep":"Developer builds the extractor tool","check":"tool works on 5 real notes"},{"day":"D5","date":"2026-11-13","items":[{"event_name":"action_item_workflow_ask","channel":"Community","max_hits":3,"where":"communities that allow free-tool links","how":"answer with the extractor link"}],"assets":["ship_extractor"],"posts":["extractor_live_d5"],"prep":"Final test on 5 real notes","check":"uses and sign-ups from the tool"},{"day":"D6","date":"2026-11-14","items":[{"event_name":"incumbent_alternative_query","channel":"SEO comparison pages","max_hits":2,"where":"US Google, page one","how":"publish pages 3-4"},{"event_name":"action_item_workflow_ask","channel":"Community","max_hits":2,"where":"communities that allow free-tool links","how":"answer with the extractor link"}],"assets":["annual_anchor"],"posts":[],"prep":"","check":"pages live"},{"day":"D7","date":"2026-11-15","items":[{"event_name":"incumbent_switch_thread","channel":"Community","max_hits":2,"where":"r/ProductManagement, Lenny's Slack","how":"reply with a concrete answer"}],"assets":[],"posts":[],"prep":"Review the log per rule against trial starts: keep, re-score or drop each rule","check":"2 replies logged; decision written per event_name"}],"log":[{"date":"2026-11-09","event_name":"incumbent_switch_thread","post_id":"","asset_id":"","status":"handled","source_url":"https://example.com/thread-1","action_url":"https://example.com/reply-1","reason":"PM lead asks for a quieter note-taker than [Incumbent A]; author replied today","action":"reply with a side-by-side of what each tool captures","result":"","next_check":"2026-11-12"},{"date":"2026-11-09","event_name":"incumbent_switch_thread","post_id":"","asset_id":"","status":"skipped","source_url":"https://example.com/thread-2","action_url":"","reason":"older than 7 days and the author stopped replying","action":"","result":"","next_check":""},{"date":"2026-11-09","event_name":"incumbent_switch_thread","post_id":"","asset_id":"","status":"handled","source_url":"https://example.com/thread-3","action_url":"https://example.com/reply-3","reason":"team leaving [Incumbent B] after a price rise","action":"reply with setup steps for a 5-person team","result":"","next_check":"2026-11-12"},{"date":"2026-11-10","event_name":"incumbent_alternative_query","post_id":"","asset_id":"","status":"handled","source_url":"https://example.com/serp","action_url":"https://example.com/incumbent-a-alternative","reason":"\"[Incumbent A] alternative\" has US demand; page one has no honest side-by-side","action":"publish comparison page","result":"","next_check":"2026-11-17"}],"daily_dates":["2026-11-09","2026-11-10"]}],"dailies":{"2026-11-09":{"date":"2026-11-09","title":"2026-11-09","html":"\u003ch1>2026-11-09\u003c/h1>\n\u003ch2>Playbook\u003c/h2>\n\u003cul>\u003cli>\u003ca href=\"../runs/2026-11-09\">runs/2026-11-09/\u003c/a>\u003c/li>\u003c/ul>\n\u003cp>当前生效：\u003ccode>runs/2026-11-09/\u003c/code>\u003c/p>\n\u003ch2>执行\u003c/h2>\n\u003cul>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code>：\u003ca href=\"https://example.com/thread-1\" target=\"_blank\" rel=\"noopener noreferrer\">thread-1\u003c/a>，回复了两款工具各记下什么的对比，\u003ca href=\"https://example.com/reply-1\" target=\"_blank\" rel=\"noopener noreferrer\">回复\u003c/a>，11-12 看结果\u003c/li>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code>：\u003ca href=\"https://example.com/thread-2\" target=\"_blank\" rel=\"noopener noreferrer\">thread-2\u003c/a>，跳过（超过 7 天，作者已不回复）\u003c/li>\u003cli>\u003ccode>incumbent_switch_thread\u003c/code>：\u003ca href=\"https://example.com/thread-3\" target=\"_blank\" rel=\"noopener noreferrer\">thread-3\u003c/a>，回复了 5 人团队的设置步骤，\u003ca href=\"https://example.com/reply-3\" target=\"_blank\" rel=\"noopener noreferrer\">回复\u003c/a>，11-12 看结果\u003c/li>\u003c/ul>\n\u003ch2>变更\u003c/h2>\n\u003cul>\u003cli>渠道地图确认：6 个渠道标为 do，Newsletters and creators 待确认，LinkedIn 不做（示意）\u003c/li>\u003c/ul>","has_text":true,"rel":"../daily/2026-11-09.md"},"2026-11-10":{"date":"2026-11-10","title":"2026-11-10","html":"\u003ch1>2026-11-10\u003c/h1>\n\u003ch2>Playbook\u003c/h2>\n\u003cp>当前生效：\u003ccode>runs/2026-11-09/\u003c/code>\u003c/p>\n\u003ch2>执行\u003c/h2>\n\u003cul>\u003cli>\u003ccode>incumbent_alternative_query\u003c/code>：发布对比页 \u003ca href=\"https://example.com/incumbent-a-alternative\" target=\"_blank\" rel=\"noopener noreferrer\">incumbent-a-alternative\u003c/a>，11-17 看收录和访问\u003c/li>\u003c/ul>\n\u003ch2>变更\u003c/h2>\n\u003cul>\u003cli>无\u003c/li>\u003c/ul>","has_text":true,"rel":"../daily/2026-11-10.md"}},"i18n":{"today_tab":"Today","week_tab":"This week","opps_tab":"Opportunities","drafts_tab":"Drafts","playbook_tab":"Playbook","readonly":"Read-only preview. Change status in the source files, or tell your agent.","generated":"Generated","sources":"Source files","sources_note":"These links work when the file is opened from the repo's preview/ folder.","week_select":"Weekly plan","latest":"current","viewing":"Viewing","today_is":"Today is","not_today":"The date you are viewing is not today.","historical_week":"This is a historical weekly plan.","goal":"Growth goal","bottleneck":"Bottleneck","confirm":"Please confirm","actions":"Today's actions","opp_items":"Opportunity types to handle","assets":"Assets due","posts":"Posts due","check":"Check today","prep":"Prep","daily_record":"Daily record","no_daily":"No daily file for this date.","no_plan_day":"No plan row for this date.","no_runs":"No weekly plan yet. If Stage A is done, the channel overview is below.","no_plan_json":"This run has no plan JSON, so Today and This week cannot be expanded; the Playbook text is still available.","unrecorded":"Not recorded","themes":"Opportunity types (search themes)","themes_help":"These are the kinds of opportunities to look for this week, not specific posts already found.","real":"Recorded opportunities","real_help":"Only log entries already written in the plan file. No log means no progress is shown.","real_none":"The plan log has no opportunity entries for this day.","daily_not_log":"Text from that day's daily file is below. It is not treated as progress.","copy":"Copy","copied":"Copied","copy_manual":"Copy did not succeed. Select and copy the text below.","draft_empty":"No draft was recorded.","no_posts":"No content-calendar entries this week.","no_assets":"No one-off assets this week.","related":"Related","theme":"Theme","day":"Day","channel":"Channel","status":"Status","channels_week":"Channels this week","channels_map":"Channel map overview","metrics":"Goal and metrics","week_strip":"7-day plan","rules_note":"The rule JSON lives in the plan file; types are shown here as cards.","playbook_json_note":"The rule set is shown as types on the Opportunities tab. Source data is in the plan JSON.","source_playbook":"Weekly playbook","source_plan":"Plan JSON","source_daily":"Daily record","source_brief":"Brief","source_map":"Channel map","handled":"Handled","skipped":"Skipped","none":"None found","published":"Published","moved":"Moved","dropped":"Dropped","planned":"Planned","score":"score","limit":"suggested count","max_hits":"suggested","where":"Where","how":"How","open_source":"Open source","empty_section":"Nothing to show in this section.","noscript":"Turn on JavaScript to view this read-only preview.","brief_tab":"Brief","channels_tab":"Channels","confirm_tab":"To confirm","stage_a_title":"Stage A","stage_a_note":"This is a Stage A preview: the project brief and channel map. Statuses come from the source files; “to confirm” is not a decision to do the channel.","channels_note":"Channels below are from the channel map. Reasons, leads, and suggested actions come from the source text. Statuses are not reinterpreted.","confirm_note":"These items are still marked to confirm in the brief or channel map. Change status in the source files, or tell your agent. “To confirm” is not “do”.","pending_channels":"Channels to confirm","brief_confirm":"Assumptions and items to confirm in the brief","why":"Why it may work","no_brief":"No brief file.","no_channels":"No channel map.","jump":"View details","channel_toc":"Channel list"}}</script>
-<script>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="project">
+        <span class="project-mark"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.7 19.3 8v8L12 20.3 4.7 16V8L12 3.7Z"/><path d="M12 8.2v7.6M8.6 10.2 12 12.1l3.4-1.9"/></svg></span>
+        <span class="project-meta"><span class="n">Northstar Notes</span><span class="k">Project</span></span>
+      </div>
+      <nav class="nav" aria-label="Work">
+        <label for="mod-profile"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4.5" width="12" height="15" rx="2"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></svg>Product brief</label>
+        <label for="mod-channels"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="2.15"/><circle cx="17" cy="7" r="2.15"/><circle cx="12" cy="17" r="2.15"/><path d="M8.9 8.6c.9 2.3 5.3 2.3 6.2 0M12 14.85V11.1"/></svg>Channels</label>
+        <label for="mod-opportunities"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 6h13v10H9.2L5.5 20V6Z"/></svg>Opportunities</label>
+        <label for="mod-plan"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="5.5" width="15" height="14.2" rx="2"/><path d="M4.5 10h15M9 3.6v3.8M15 3.6v3.8"/></svg>Execution plan</label>
+      </nav>
+      <div class="account"><span class="avatar"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3"/><path d="M6.2 18.6c.9-2.6 3.1-4 5.8-4s4.9 1.4 5.8 4"/></svg></span><span class="account-label">Read-only preview</span></div>
+    </aside>
+    <div class="workspace">
+      
+    <section class="mod profile is-active" id="view-profile">
+      <header class="page-head">
+        <span class="brand-mark"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.7 19.3 8v8L12 20.3 4.7 16V8L12 3.7Z"/><path d="M12 8.2v7.6M8.6 10.2 12 12.1l3.4-1.9"/></svg></span>
+        <div>
+          <h1>Northstar Notes</h1>
+        </div>
+      </header>
+      <section class="block">
+        <h2>Goals and baseline</h2>
+        <p>more trial starts from search and community, then new paying teams</p><ul><li><strong>This week&#x27;s focus:</strong> more trial starts from search and community, then new paying teams (from the brief). Watch whether the trial CTA is fixed, whether the first comparison pages get impressions, and whether founder replies produce trial starts.</li><li><strong>Activation:</strong> a team shares one meeting&#x27;s action items with a teammate within 72 hours of sign-up.</li><li><strong>Reported weekly (not rules):</strong> trial starts by source, activated teams, new paying teams.</li></ul><h3>Numbers recorded through 10 Nov 2026</h3><div class="fields"><div class="field"><div class="k">Bottleneck</div><div class="v">product path</div></div><div class="field"><div class="k">Trial path works</div><div class="v">No</div></div><div class="field"><div class="k">Search queries recorded</div><div class="v">1 recorded</div></div><div class="field"><div class="k">AI questions recorded</div><div class="v">1 recorded</div></div></div>
+      </section>
+      <section class="block"><h2>Positioning</h2><div class="fields"><div class="field"><div class="k">Who pays and who uses</div><div class="v"><p>The product manager uses it and usually pays on a team card; an engineering manager or head of product approves above 10 seats.</p></div></div><div class="field"><div class="k">ICP</div><div class="v"><p>Product managers at 10–80 person remote software companies who run 10+ meetings a week and already use Notion or Linear.</p></div></div><div class="field"><div class="k">Job to be done</div><div class="v"><p>&quot;When a meeting ends, I want the decisions and owners written down so nobody re-asks in Slack.&quot;</p></div></div></div></section>
+      <section class="block">
+        <h2>Stage</h2>
+        <div class="fields"><div class="field"><div class="k">Channel confirmation</div><div class="v">6 do · 1 to confirm · 3 later · 1 don&#x27;t</div></div><div class="field"><div class="k">Current weekly plan</div><div class="v">9 Nov 2026 – 15 Nov 2026</div></div><div class="field"><div class="k">Last daily</div><div class="v">10 Nov 2026</div></div><div class="field"><div class="k">Current bottleneck</div><div class="v">the product path. The comparison-page CTA leads to a waitlist (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.</div></div></div>
+      </section>
+      <section class="block">
+        <h2>Source files</h2>
+        <details class="doc"><summary>Project brief</summary><div class="doc-body"><h1>Northstar Notes · project brief</h1><p>Updated: 2026-11-09</p>
+<blockquote>Illustrative data only. Northstar Notes is not a real customer project, and the links are placeholders.</blockquote><h2>Growth goal</h2><p>More trial starts from search and community this month, then new paying teams. Not a one-by-one hunt for a handful of users. Success: trial starts by source, read weekly.</p><h2>Product</h2><p>Lightweight meeting notes for remote product teams. The first real use is a clean action-item list shared with a teammate after the first meeting. <a href="https://example.com" target="_blank" rel="noopener noreferrer">site</a></p><h2>Who pays and who uses</h2><p>The product manager uses it and usually pays on a team card; an engineering manager or head of product approves above 10 seats.</p><h2>ICP</h2><p>Product managers at 10–80 person remote software companies who run 10+ meetings a week and already use Notion or Linear.</p><h2>Job to be done</h2><p>&quot;When a meeting ends, I want the decisions and owners written down so nobody re-asks in Slack.&quot;</p><h2>Alternatives</h2><ul><li>Incumbent A (AI note-taker, a bot joins every call): people switch for privacy and noise; they stay for transcripts.</li><li>Incumbent B (AI note-taker): switches follow its 2026-10 price rise. <a href="https://example.com/pricing" target="_blank" rel="noopener noreferrer">pricing</a></li><li>Notion meeting templates: free, but nobody fills them in.</li><li>Doing nothing: decisions are re-asked in Slack.</li></ul><h2>Why switch</h2><p>No bot in the call, and a one-screen summary with owners and due dates.</p><h2>Market and language</h2><p>English, US first; remote teams in the UK and EU second.</p><h2>Business model and price</h2><p>$12 per seat per month; annual plan $120 per seat. 14-day trial, no card.</p><h2>Stage and starting point</h2><p>Early post-launch, 14 paying teams, 11 trial starts last month with no pages or replies (founder, 2026-11-09). Almost no brand search. The comparison-page CTA leads to a waitlist instead of the trial (opened 2026-11-09).</p><h2>Resources</h2><p>One founder plus a part-time developer, 12 hours a week for growth, up to $200 a month (default assumptions, see below).</p><h2>What has been tried</h2><p>A Product Hunt launch in 2026-06 (#9 of the day, about 40 sign-ups, few kept), and founder posts on LinkedIn that got little reach.</p><h2>Assumptions to confirm</h2><ul><li>The team has 12 hours a week for growth; with 6, pages drop to 2 a week.</li><li>Cash is up to $200 a month; paid ads stay off this month either way.</li><li>Gross margin is about 70%; if lower, creator rev-share is dropped.</li><li>Naming incumbents on pages is acceptable to the founder.</li></ul><h2>Update log</h2><ul><li>2026-11-09: first brief.</li></ul></div></details><details class="doc"><summary>Channel map</summary><div class="doc-body"><h1>Northstar Notes · channel map</h1>
+<p>Updated: 2026-11-09</p>
+<blockquote>Illustrative data only. Statuses are set by the founder (here: after the 2026-11-09 confirmation). The real map has more leads per channel; this one is shortened.</blockquote>
+<h2>Overview</h2>
+<div class="table-wrap"><table><tr><th>Channel</th><th>Status</th><th>Main play</th><th>Leads</th></tr><tr><td>Product and conversion</td><td>do</td><td>Point CTAs to the trial</td><td>1</td></tr><tr><td>SEO comparison pages</td><td>do</td><td>One page per incumbent</td><td>4</td></tr><tr><td>Community</td><td>do</td><td>Founder replies to switch threads</td><td>3</td></tr><tr><td>Free tools</td><td>do</td><td>Action-item extractor</td><td>1</td></tr><tr><td>Directories and listings</td><td>do</td><td>AlternativeTo, G2, Notion gallery</td><td>3</td></tr><tr><td>Pricing</td><td>do</td><td>Annual plan anchor</td><td>1</td></tr><tr><td>Newsletters and creators</td><td>to confirm</td><td>Sponsor or guest-post in PM newsletters</td><td>2</td></tr><tr><td>Integrations</td><td>later (after the Linear sync ships)</td><td>Linear and Notion integration listings</td><td>1</td></tr><tr><td>Launch platforms</td><td>later (next launch: Linear sync)</td><td>Product Hunt relaunch</td><td>—</td></tr><tr><td>Founder&#x27;s LinkedIn</td><td>don&#x27;t (founder: no time to post daily)</td><td>Build in public</td><td>—</td></tr><tr><td>Paid search</td><td>later (when trial-to-paid passes 15%)</td><td>Competitor-name ads</td><td>1</td></tr></table></div>
+<h2>Product and conversion</h2>
+<ul><li>Status: do</li><li>Why it may work: comparison-page CTAs lead to a waitlist, so any traffic sent now is lost (opened 2026-11-09).</li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>Fix the trial path</strong> — point every comparison-page CTA to the trial sign-up and test it end to end. Metric: trial starts from /compare.</li></ol>
+<h3>Leads</h3>
+<ul><li>2026-11-09 <a href="https://example.com/compare" target="_blank" rel="noopener noreferrer">/compare CTA</a> — goes to the waitlist.</li></ul>
+<h3>Executable items</h3>
+<ul><li>One-off: <code>fix_trial_cta</code> — CTAs on /compare to the trial sign-up.</li></ul>
+<h2>SEO comparison pages</h2>
+<ul><li>Status: do</li><li>Why it may work: &quot;[Incumbent A] alternative&quot; ranks thin listicles on page one, KD 12–22 (2026-11-09). A lookalike grew from 0 to 300 teams with 30 comparison pages. <a href="https://example.com/serp" target="_blank" rel="noopener noreferrer">SERP</a> · <a href="https://example.com/case" target="_blank" rel="noopener noreferrer">case</a></li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>One page per incumbent</strong> (page factory) — side-by-side table, a &quot;no bot in your call&quot; demo GIF, price per seat, trial CTA. Up to 4 pages a week. Metric: impressions by day 10, trial starts from search. Template: H1 &quot;[Incumbent] alternative without a bot in your meetings&quot; → H2 &quot;Side by side&quot; → H2 &quot;When [Incumbent] is the better choice&quot; → H2 &quot;Switch in 5 minutes&quot;.</li><li><strong>Turn the best page into a community post</strong> after it ranks.</li></ol>
+<h3>Leads</h3>
+<ul><li>2026-11-09 &quot;[Incumbent A] alternative&quot;, KD 18, page one is listicles.</li><li>2026-11-09 &quot;[Incumbent B] alternative&quot;, KD 22.</li><li>2026-11-09 &quot;[Incumbent B] pricing&quot;, KD 12, rising after the price change.</li><li>2026-11-09 &quot;meeting notes without bot&quot;, no volume data; autocomplete shows it.</li></ul>
+<h3>Executable items</h3>
+<ul><li>Recurring: <code>incumbent_alternative_query</code>, about 4 a week.</li></ul>
+<h2>Community</h2>
+<ul><li>Status: do</li><li>Why it may work: PMs ask for &quot;meeting notes without a bot joining&quot; in r/ProductManagement every week, and in Lenny&#x27;s Slack #tools. <a href="https://example.com/thread" target="_blank" rel="noopener noreferrer">thread, 2026-11-02</a></li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>Answer switch threads first</strong> — mention Northstar only when asked or when it is the direct answer; no link in the first reply on Reddit. About 10 a week. Template: &quot;We stopped using bots in calls because [reason]. What worked: [method]. (I build Northstar Notes, happy to share if useful.)&quot;</li><li><strong>Answer action-item workflow questions</strong> with the free tool once it ships.</li></ol>
+<h3>Leads</h3>
+<ul><li>2026-11-02 <a href="https://example.com/thread" target="_blank" rel="noopener noreferrer">r/ProductManagement: quieter note-taker?</a> — open.</li><li>2026-11-07 <a href="https://example.com/thread-1" target="_blank" rel="noopener noreferrer">Lenny&#x27;s Slack #tools</a> — open.</li><li>2026-10-20 <a href="https://example.com/thread-2" target="_blank" rel="noopener noreferrer">r/remotework thread</a> — stale.</li></ul>
+<h3>Executable items</h3>
+<ul><li>Recurring: <code>incumbent_switch_thread</code> (about 10 a week), <code>action_item_workflow_ask</code> (about 5 a week after the tool ships).</li></ul>
+<h2>Free tools</h2>
+<ul><li>Status: do</li><li>Why it may work: the lookalike&#x27;s free tool brought 20% of its sign-ups. <a href="https://example.com/case" target="_blank" rel="noopener noreferrer">case</a></li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>Action-item extractor</strong> — paste notes, get owners and due dates; sign-up wall only on export. Metric: 100 uses and 10 sign-ups in week 1.</li></ol>
+<h3>Leads</h3>
+<ul><li>2026-11-09 the lookalike&#x27;s tool page ranks for &quot;meeting action items template&quot;.</li></ul>
+<h3>Executable items</h3>
+<ul><li>One-off: <code>ship_extractor</code> — one page on northstar.example/tools.</li></ul>
+<h2>Directories and listings</h2>
+<ul><li>Status: do</li><li>Why it may work: AlternativeTo lists both incumbents with 200+ likes each, and the Notion template gallery is where the ICP looks for meeting templates (2026-11-09).</li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>List once, keep current</strong> — AlternativeTo as an alternative to both incumbents, a G2 profile, a Notion gallery template that exports to Northstar.</li></ol>
+<h3>Leads</h3>
+<ul><li>2026-11-09 <a href="https://example.com/alt-a" target="_blank" rel="noopener noreferrer">AlternativeTo: Incumbent A</a></li><li>2026-11-09 <a href="https://example.com/g2" target="_blank" rel="noopener noreferrer">G2 category</a></li><li>2026-11-09 <a href="https://example.com/notion" target="_blank" rel="noopener noreferrer">Notion template gallery</a></li></ul>
+<h3>Executable items</h3>
+<ul><li>One-off: <code>list_alternativeto</code>, <code>list_g2</code>, <code>notion_template</code>.</li></ul>
+<h2>Pricing</h2>
+<ul><li>Status: do</li><li>Why it may work: Incumbent B now costs $20 per seat (2026-10). <a href="https://example.com/pricing" target="_blank" rel="noopener noreferrer">pricing</a></li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>Annual anchor</strong> — show the annual price next to Incumbent B&#x27;s per-seat price. Metric: 2 of the next 10 paid teams choose annual.</li></ol>
+<h3>Executable items</h3>
+<ul><li>One-off: <code>annual_anchor</code> — one line on the pricing page.</li></ul>
+<h2>Newsletters and creators</h2>
+<ul><li>Status: to confirm</li><li>Why it may work: two PM newsletters review tools monthly and accept sponsors from $150 (2026-11-09).</li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>Small sponsor test</strong> — one $150 slot, a trial link with UTM; kill if fewer than 5 trial starts.</li><li><strong>Guest post</strong> — &quot;How we run meetings without a bot&quot;, free.</li></ol>
+<h3>Leads</h3>
+<ul><li>2026-11-09 <a href="https://example.com/news-a" target="_blank" rel="noopener noreferrer">PM newsletter A, sponsor page</a></li><li>2026-11-09 <a href="https://example.com/news-b" target="_blank" rel="noopener noreferrer">PM newsletter B, tool reviews</a></li></ul>
+<h3>Executable items</h3>
+<ul><li>One-off: one sponsor slot or one guest post.</li></ul>
+<h3>Searched</h3>
+<ul><li>2026-11-09 <code>creator_lookup</code> YouTube &quot;product manager meeting notes&quot; → only general productivity channels.</li></ul>
+<h2>Integrations</h2>
+<ul><li>Status: later (after the Linear sync ships)</li><li>Why it may work: Linear&#x27;s integration directory lists two note-takers.</li></ul>
+<h3>Leads</h3>
+<ul><li>2026-11-09 <a href="https://example.com/linear" target="_blank" rel="noopener noreferrer">Linear integrations</a></li></ul>
+<h2>Launch platforms</h2>
+<ul><li>Status: later (next launch node: the Linear sync)</li><li>Why it may work: the 2026-06 launch brought about 40 sign-ups.</li></ul>
+<h3>Growth plays</h3>
+<ol><li><strong>Relaunch with the Linear sync</strong> — 14-day warm-up, Product Hunt plus Show HN.</li></ol>
+<h2>Founder&#x27;s LinkedIn</h2>
+<ul><li>Status: don&#x27;t (founder: no time to post daily)</li></ul>
+<h2>Paid search</h2>
+<ul><li>Status: later (when trial-to-paid passes 15%)</li><li>Why it may work: Incumbent B has run the same ad for 9 months. <a href="https://example.com/ads" target="_blank" rel="noopener noreferrer">ad library, 2026-11-09</a></li></ul></div></details><details class="doc"><summary>This week&#x27;s playbook</summary><div class="doc-body"><h1>Northstar Notes · weekly growth playbook · 2026-11-09</h1>
+<blockquote>Illustrative data only. Northstar Notes is not a real customer project.</blockquote>
+<p>Week of 11-09 to 11-15. Growth goal: more trial starts from search and community, then new paying teams (see <a href="../brief.md">brief.md</a>).</p>
+<h2>Current stage</h2>
+<ul><li><strong>In one sentence:</strong> a working product and 14 paying teams, but new visitors cannot start a trial and almost nobody finds it in search.</li><li><strong>Since last time:</strong> first run, no earlier snapshot to compare.</li><li><strong>Bottleneck:</strong> the product path. The comparison-page CTA leads to a waitlist (opened 2026-11-09), so traffic sent now is lost. Fixing it is D1.</li></ul>
+<h2>Channels this week</h2>
+<ul><li><a href="../channel-map.md#product-and-conversion">Product and conversion</a>: fix the trial CTA on D1.</li><li><a href="../channel-map.md#seo-comparison-pages">SEO comparison pages</a>: 4 incumbent pages.</li><li><a href="../channel-map.md#community">Community</a>: about 10 founder replies.</li><li><a href="../channel-map.md#free-tools">Free tools</a>: ship the extractor on D5.</li><li><a href="../channel-map.md#directories-and-listings">Directories and listings</a>: AlternativeTo and G2 on D3.</li><li><a href="../channel-map.md#pricing">Pricing</a>: annual anchor on D6.</li></ul>
+<p>Main bet: comparison pages plus founder replies, because buyers already name the incumbents they want to leave and the founder can write both.</p>
+<h2>Opportunities this week</h2>
+<ol><li><strong>Comparison pages for named incumbents</strong> — 4 pages; success is 2 showing impressions by day 10. <a href="https://example.com/serp" target="_blank" rel="noopener noreferrer">SERP, 2026-11-09</a></li><li><strong>Founder replies to switch threads</strong> — success is 5 trial starts from replies by day 14. <a href="https://example.com/thread" target="_blank" rel="noopener noreferrer">r/ProductManagement thread, 2026-11-02</a></li><li><strong>Free action-item extractor</strong> — 100 uses and 10 sign-ups in its first week. <a href="https://example.com/case" target="_blank" rel="noopener noreferrer">case</a></li><li><strong>Listings next to the incumbents</strong> — AlternativeTo and G2 send their first referral visits. <a href="https://example.com/alt-a" target="_blank" rel="noopener noreferrer">AlternativeTo</a></li><li><strong>Annual plan anchor</strong> — 2 of the next 10 paid teams choose annual. <a href="https://example.com/pricing" target="_blank" rel="noopener noreferrer">pricing</a></li></ol>
+<h2>Goal and metrics</h2>
+<ul><li><strong>This week&#x27;s focus:</strong> more trial starts from search and community, then new paying teams (from the brief). Watch whether the trial CTA is fixed, whether the first comparison pages get impressions, and whether founder replies produce trial starts.</li><li><strong>Activation:</strong> a team shares one meeting&#x27;s action items with a teammate within 72 hours of sign-up.</li><li><strong>Reported weekly (not rules):</strong> trial starts by source, activated teams, new paying teams.</li></ul>
+<h2>Rule set</h2>
+<p class="note">The rule set is shown as types on the Opportunities tab. Source data is in the plan JSON.</p><details class="raw-json"><summary>JSON</summary><pre><code>[
+  {
+    &quot;event_name&quot;: &quot;incumbent_switch_thread&quot;,
+    &quot;channel&quot;: &quot;Community&quot;,
+    &quot;action_category&quot;: &quot;opportunity&quot;,
+    &quot;description&quot;: &quot;A post from the last 7 days in r/ProductManagement or Lenny&#x27;s Slack where a remote product team says it wants to leave a named AI note-taker or asks for quieter meeting notes; the author is still replying; skip vendor self-promotion&quot;,
+    &quot;score&quot;: 4,
+    &quot;mode&quot;: &quot;weekly&quot;,
+    &quot;limit&quot;: { &quot;limit_num&quot;: 10 }
+  },
+  {
+    &quot;event_name&quot;: &quot;incumbent_alternative_query&quot;,
+    &quot;channel&quot;: &quot;SEO comparison pages&quot;,
+    &quot;action_category&quot;: &quot;opportunity&quot;,
+    &quot;description&quot;: &quot;An \&quot;[incumbent] alternative\&quot; or \&quot;[incumbent] vs\&quot; query with measured US search demand where page one has no honest side-by-side; one hit per query&quot;,
+    &quot;score&quot;: 3,
+    &quot;mode&quot;: &quot;weekly&quot;,
+    &quot;limit&quot;: { &quot;limit_num&quot;: 4 }
+  },
+  {
+    &quot;event_name&quot;: &quot;action_item_workflow_ask&quot;,
+    &quot;channel&quot;: &quot;Community&quot;,
+    &quot;action_category&quot;: &quot;opportunity&quot;,
+    &quot;description&quot;: &quot;A public question about turning meeting notes into a task list, in a community where linking a free tool is allowed&quot;,
+    &quot;score&quot;: 2,
+    &quot;mode&quot;: &quot;weekly&quot;,
+    &quot;limit&quot;: { &quot;limit_num&quot;: 5 }
+  }
+]</code></pre></details>
+<ul><li><code>incumbent_switch_thread</code> scores highest because these posters can start a trial this week; about 10 a week is a comfortable pace.</li><li><code>incumbent_alternative_query</code> turns into a page; 4 a week is the writing capacity once the template exists.</li><li><code>action_item_workflow_ask</code> brings tool users first and sign-ups second; 5 a week once the tool ships.</li></ul>
+<h2>7-day plan</h2>
+<div class="table-wrap"><table><tr><th>Day</th><th>Opportunities to handle (rule · how many · where · how)</th><th>One-off assets / prep</th><th>Check today</th></tr><tr><td>D1</td><td>Reply to 2 <code>incumbent_switch_thread</code> hits in r/ProductManagement and Lenny&#x27;s Slack; log each</td><td><code>fix_trial_cta</code>; comparison page template</td><td>2 replies posted, each logged</td></tr><tr><td>D2</td><td>Handle 2 <code>incumbent_alternative_query</code> hits: publish &quot;[Incumbent A] alternative&quot; and &quot;[Incumbent B] alternative&quot;</td><td>—</td><td>2 pages live, submitted to Search Console</td></tr><tr><td>D3</td><td>Reply to 3 <code>incumbent_switch_thread</code> hits; log each</td><td><code>list_alternativeto</code>, <code>list_g2</code></td><td>3 replies logged, listings submitted</td></tr><tr><td>D4</td><td>Reply to 3 <code>incumbent_switch_thread</code> hits</td><td>Developer builds the extractor</td><td>tool works on 5 real notes</td></tr><tr><td>D5</td><td>Answer 3 <code>action_item_workflow_ask</code> hits with the extractor link</td><td><code>ship_extractor</code></td><td>uses, sign-ups</td></tr><tr><td>D6</td><td>Handle 2 more <code>incumbent_alternative_query</code> hits (pages 3–4); answer 2 <code>action_item_workflow_ask</code> hits</td><td><code>annual_anchor</code></td><td>pages live</td></tr><tr><td>D7</td><td>Reply to 2 <code>incumbent_switch_thread</code> hits in r/ProductManagement and Lenny&#x27;s Slack; log each</td><td>Review the log per rule against trial starts: keep, re-score or drop each rule</td><td>2 replies logged; decision written per event_name</td></tr></table></div>
+<p>Pages come on D2 before most replies so replies have something to link to.</p>
+<h2>Content calendar</h2>
+<p>This week&#x27;s themes: 1) trial path is open on the comparison pages — materials from <code>fix_trial_cta</code>; 2) free action-item extractor is live — materials from <code>ship_extractor</code>. Last week: first run, no previous posts to review.</p>
+<div class="table-wrap"><table><tr><th>Day</th><th>Platform</th><th>Window</th><th>Format</th><th>Theme · hook</th><th>Materials (who, due)</th><th>CTA</th></tr><tr><td>D2</td><td>Product site (Product and conversion)</td><td>09:00–11:00 PT（待验证）</td><td>short site note + screenshot</td><td>trial_cta_fixed · &quot;The comparison pages used to drop you on a waitlist. They now go to a trial.&quot;</td><td>before/after CTA screenshot (from <code>fix_trial_cta</code>, D1)</td><td>https://northstar.example/compare?utm_campaign=growth_20261109_d2</td></tr><tr><td>D5</td><td>Product site (Free tools)</td><td>09:00–11:00 PT（待验证）</td><td>short announcement + sample output</td><td>extractor_live · &quot;Paste a meeting note, get owners and due dates. Export is the only sign-up wall.&quot;</td><td>sample note and extracted action list (from <code>ship_extractor</code>, D5)</td><td>https://northstar.example/tools?utm_campaign=growth_20261109_d5</td></tr></table></div>
+<p>Both posts are planned drafts for this official example. They have not been published, and no reach or trial numbers are claimed.</p>
+<h3>First drafts</h3>
+<p><strong>compare_trial_note_d2</strong></p>
+<p>The comparison pages used to send you to a waitlist. That path is now a trial sign-up.</p>
+<p>If you are looking at an [Incumbent A] or [Incumbent B] alternative, you can start a trial from the page itself: https://northstar.example/compare?utm_campaign=growth_20261109_d2</p>
+<p>(Planned draft for this official example; not a published post and not a real result.)</p>
+<p><strong>extractor_live_d5</strong></p>
+<p>We shipped a free action-item extractor: paste a meeting note and get owners and due dates. Export is the only step that asks for a sign-up.</p>
+<p>Try it with a real note: https://northstar.example/tools?utm_campaign=growth_20261109_d5</p>
+<p>(Planned draft for this official example; not a published post and not a real result.)</p>
+<h2>One-off assets</h2>
+<ul><li><code>fix_trial_cta</code> (Product and conversion): CTAs on northstar.example/compare to the trial sign-up, D1.</li><li><code>list_alternativeto</code>, <code>list_g2</code> (Directories and listings): list as an alternative to both incumbents, D3.</li><li><code>ship_extractor</code> (Free tools): one page on northstar.example/tools, D5.</li><li><code>annual_anchor</code> (Pricing): annual price next to Incumbent B&#x27;s per-seat price, D6.</li></ul>
+<h2>This week per channel</h2>
+<ul><li><strong>SEO comparison pages:</strong> Incumbent A and B pages first (KD 18 and 22), then &quot;[Incumbent B] pricing&quot; and &quot;meeting notes without bot&quot;. Template in the map.</li><li><strong>Community:</strong> start with the open threads listed in the map; no link in the first Reddit reply; Lenny&#x27;s Slack allows a link when asked.</li><li><strong>Directories:</strong> reuse the comparison table as the AlternativeTo description.</li></ul>
+<h2>Please confirm</h2>
+<ul><li>☐ Default: up to $200 a month, no paid ads.</li><li>☐ Is a 70% gross margin right? It decides whether creator rev-share can pay back.</li><li>☐ May we name incumbents on comparison pages?</li><li>☐ Newsletters and creators is still &quot;to confirm&quot; in the map: do, don&#x27;t, or later?</li></ul>
+<h2>Sources</h2>
+<ul><li>Product: <a href="https://example.com" target="_blank" rel="noopener noreferrer">site</a> · <a href="https://example.com/pricing" target="_blank" rel="noopener noreferrer">pricing</a></li><li>Buyers: <a href="https://example.com/thread" target="_blank" rel="noopener noreferrer">r/ProductManagement thread, 2026-11-02</a></li><li>Competitors and cases: <a href="https://example.com/serp" target="_blank" rel="noopener noreferrer">SERP, 2026-11-09</a> · <a href="https://example.com/ads" target="_blank" rel="noopener noreferrer">ad library</a> · <a href="https://example.com/case" target="_blank" rel="noopener noreferrer">lookalike case</a></li></ul>
+<p>Plan file: <a href="../runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json">northstar-notes-growth-plan-2026-11-09.json</a></p></div></details>
+      </section>
+    </section>
+    
+      <style>#ch-product-and-conversion:checked ~ .app [data-ch-detail="ch-product-and-conversion"] { display: block !important; }
+#ch-product-and-conversion:checked ~ .app #view-channels .list label[for="ch-product-and-conversion"] { background: var(--fill); }
+#ch-seo-comparison-pages:checked ~ .app [data-ch-detail="ch-seo-comparison-pages"] { display: block !important; }
+#ch-seo-comparison-pages:checked ~ .app #view-channels .list label[for="ch-seo-comparison-pages"] { background: var(--fill); }
+#ch-community:checked ~ .app [data-ch-detail="ch-community"] { display: block !important; }
+#ch-community:checked ~ .app #view-channels .list label[for="ch-community"] { background: var(--fill); }
+#ch-free-tools:checked ~ .app [data-ch-detail="ch-free-tools"] { display: block !important; }
+#ch-free-tools:checked ~ .app #view-channels .list label[for="ch-free-tools"] { background: var(--fill); }
+#ch-directories-and-listings:checked ~ .app [data-ch-detail="ch-directories-and-listings"] { display: block !important; }
+#ch-directories-and-listings:checked ~ .app #view-channels .list label[for="ch-directories-and-listings"] { background: var(--fill); }
+#ch-pricing:checked ~ .app [data-ch-detail="ch-pricing"] { display: block !important; }
+#ch-pricing:checked ~ .app #view-channels .list label[for="ch-pricing"] { background: var(--fill); }
+#ch-newsletters-and-creators:checked ~ .app [data-ch-detail="ch-newsletters-and-creators"] { display: block !important; }
+#ch-newsletters-and-creators:checked ~ .app #view-channels .list label[for="ch-newsletters-and-creators"] { background: var(--fill); }
+#ch-integrations:checked ~ .app [data-ch-detail="ch-integrations"] { display: block !important; }
+#ch-integrations:checked ~ .app #view-channels .list label[for="ch-integrations"] { background: var(--fill); }
+#ch-launch-platforms:checked ~ .app [data-ch-detail="ch-launch-platforms"] { display: block !important; }
+#ch-launch-platforms:checked ~ .app #view-channels .list label[for="ch-launch-platforms"] { background: var(--fill); }
+#ch-founder-s-linkedin:checked ~ .app [data-ch-detail="ch-founder-s-linkedin"] { display: block !important; }
+#ch-founder-s-linkedin:checked ~ .app #view-channels .list label[for="ch-founder-s-linkedin"] { background: var(--fill); }
+#ch-paid-search:checked ~ .app [data-ch-detail="ch-paid-search"] { display: block !important; }
+#ch-paid-search:checked ~ .app #view-channels .list label[for="ch-paid-search"] { background: var(--fill); }</style>
+    <section class="mod split" id="view-channels">
+      <div class="list">
+        <h2>Do</h2><label class="is-active" for="ch-product-and-conversion"><span class="t">Product and conversion</span><span class="s"><span class="pill">do</span></span></label><label for="ch-seo-comparison-pages"><span class="t">SEO comparison pages</span><span class="s"><span class="pill">do</span></span></label><label for="ch-community"><span class="t">Community</span><span class="s"><span class="pill">do</span></span></label><label for="ch-free-tools"><span class="t">Free tools</span><span class="s"><span class="pill">do</span></span></label><label for="ch-directories-and-listings"><span class="t">Directories and listings</span><span class="s"><span class="pill">do</span></span></label><label for="ch-pricing"><span class="t">Pricing</span><span class="s"><span class="pill">do</span></span></label><h2>To confirm</h2><label for="ch-newsletters-and-creators"><span class="t">Newsletters and creators</span><span class="s"><span class="pill">to confirm</span></span></label><h2>Later</h2><label for="ch-integrations"><span class="t">Integrations</span><span class="s"><span class="pill">later (after the Linear sync ships)</span></span></label><label for="ch-launch-platforms"><span class="t">Launch platforms</span><span class="s"><span class="pill">later (next launch node: the Linear sync)</span></span></label><label for="ch-paid-search"><span class="t">Paid search</span><span class="s"><span class="pill">later (when trial-to-paid passes 15%)</span></span></label><h2>Don&#x27;t</h2><label for="ch-founder-s-linkedin"><span class="t">Founder&#x27;s LinkedIn</span><span class="s"><span class="pill">don&#x27;t (founder: no time to post daily)</span></span></label>
+      </div>
+      <div class="pane"><article class="detail is-active" data-ch-detail="ch-product-and-conversion"><h1>Product and conversion</h1><div class="meta-row"><span class="pill">do</span></div><section class="group"><h2>Strategy</h2>comparison-page CTAs lead to a waitlist, so any traffic sent now
+is lost (opened 2026-11-09).</section><section class="group"><h2>Growth plays</h2><ol><li><strong>Fix the trial path</strong> — point every comparison-page CTA to the trial sign-up and test it end to end. Metric: trial starts from /compare.</li></ol></section><section class="group"><h2>Leads</h2><ul><li>2026-11-09 <a href="https://example.com/compare" target="_blank" rel="noopener noreferrer">/compare CTA</a> — goes to the waitlist.</li></ul></section><section class="group"><h2>Executable items</h2><ul><li>One-off: <code>fix_trial_cta</code> — CTAs on /compare to the trial sign-up.</li></ul></section><section class="group"><h2>This week</h2><p>D1: fix_trial_cta<br>D2: compare_trial_note_d2</p></section></article><article class="detail" data-ch-detail="ch-seo-comparison-pages"><h1>SEO comparison pages</h1><div class="meta-row"><span class="pill">do</span></div><section class="group"><h2>Strategy</h2>&quot;[Incumbent A] alternative&quot; ranks thin listicles on page one, KD
+12–22 (2026-11-09). A lookalike grew from 0 to 300 teams with 30 comparison pages.
+<a href="https://example.com/serp" target="_blank" rel="noopener noreferrer">SERP</a> · <a href="https://example.com/case" target="_blank" rel="noopener noreferrer">case</a></section><section class="group"><h2>Growth plays</h2><ol><li><strong>One page per incumbent</strong> (page factory) — side-by-side table, a &quot;no bot in your call&quot; demo GIF, price per seat, trial CTA. Up to 4 pages a week. Metric: impressions by day 10, trial starts from search. Template: H1 &quot;[Incumbent] alternative without a bot in your meetings&quot; → H2 &quot;Side by side&quot; → H2 &quot;When [Incumbent] is the better choice&quot; → H2 &quot;Switch in 5 minutes&quot;.</li><li><strong>Turn the best page into a community post</strong> after it ranks.</li></ol></section><section class="group"><h2>Leads</h2><ul><li>2026-11-09 &quot;[Incumbent A] alternative&quot;, KD 18, page one is listicles.</li><li>2026-11-09 &quot;[Incumbent B] alternative&quot;, KD 22.</li><li>2026-11-09 &quot;[Incumbent B] pricing&quot;, KD 12, rising after the price change.</li><li>2026-11-09 &quot;meeting notes without bot&quot;, no volume data; autocomplete shows it.</li></ul></section><section class="group"><h2>Executable items</h2><ul><li>Recurring: <code>incumbent_alternative_query</code>, about 4 a week.</li></ul></section><section class="group"><h2>This week</h2><p>D2: incumbent_alternative_query<br>D6: incumbent_alternative_query</p></section><section class="group"><h2>Recorded progress</h2><ul><li>2026-11-10 — incumbent_alternative_query · handled · publish comparison page</li></ul></section></article><article class="detail" data-ch-detail="ch-community"><h1>Community</h1><div class="meta-row"><span class="pill">do</span></div><section class="group"><h2>Strategy</h2>PMs ask for &quot;meeting notes without a bot joining&quot; in
+r/ProductManagement every week, and in Lenny&#x27;s Slack #tools. <a href="https://example.com/thread" target="_blank" rel="noopener noreferrer">thread, 2026-11-02</a></section><section class="group"><h2>Growth plays</h2><ol><li><strong>Answer switch threads first</strong> — mention Northstar only when asked or when it is the direct answer; no link in the first reply on Reddit. About 10 a week. Template: &quot;We stopped using bots in calls because [reason]. What worked: [method]. (I build Northstar Notes, happy to share if useful.)&quot;</li><li><strong>Answer action-item workflow questions</strong> with the free tool once it ships.</li></ol></section><section class="group"><h2>Leads</h2><ul><li>2026-11-02 <a href="https://example.com/thread" target="_blank" rel="noopener noreferrer">r/ProductManagement: quieter note-taker?</a> — open.</li><li>2026-11-07 <a href="https://example.com/thread-1" target="_blank" rel="noopener noreferrer">Lenny&#x27;s Slack #tools</a> — open.</li><li>2026-10-20 <a href="https://example.com/thread-2" target="_blank" rel="noopener noreferrer">r/remotework thread</a> — stale.</li></ul></section><section class="group"><h2>Executable items</h2><ul><li>Recurring: <code>incumbent_switch_thread</code> (about 10 a week), <code>action_item_workflow_ask</code> (about 5 a week after the tool ships).</li></ul></section><section class="group"><h2>This week</h2><p>D1: incumbent_switch_thread<br>D3: incumbent_switch_thread<br>D4: incumbent_switch_thread<br>D5: action_item_workflow_ask<br>D6: action_item_workflow_ask<br>D7: incumbent_switch_thread</p></section><section class="group"><h2>Recorded progress</h2><ul><li>2026-11-09 — incumbent_switch_thread · handled · reply with a side-by-side of what each tool captures</li><li>2026-11-09 — incumbent_switch_thread · skipped</li><li>2026-11-09 — incumbent_switch_thread · handled · reply with setup steps for a 5-person team</li></ul></section></article><article class="detail" data-ch-detail="ch-free-tools"><h1>Free tools</h1><div class="meta-row"><span class="pill">do</span></div><section class="group"><h2>Strategy</h2>the lookalike&#x27;s free tool brought 20% of its sign-ups. <a href="https://example.com/case" target="_blank" rel="noopener noreferrer">case</a></section><section class="group"><h2>Growth plays</h2><ol><li><strong>Action-item extractor</strong> — paste notes, get owners and due dates; sign-up wall only on export. Metric: 100 uses and 10 sign-ups in week 1.</li></ol></section><section class="group"><h2>Leads</h2><ul><li>2026-11-09 the lookalike&#x27;s tool page ranks for &quot;meeting action items template&quot;.</li></ul></section><section class="group"><h2>Executable items</h2><ul><li>One-off: <code>ship_extractor</code> — one page on northstar.example/tools.</li></ul></section><section class="group"><h2>This week</h2><p>D5: extractor_live_d5 · ship_extractor</p></section></article><article class="detail" data-ch-detail="ch-directories-and-listings"><h1>Directories and listings</h1><div class="meta-row"><span class="pill">do</span></div><section class="group"><h2>Strategy</h2>AlternativeTo lists both incumbents with 200+ likes each, and the
+Notion template gallery is where the ICP looks for meeting templates (2026-11-09).</section><section class="group"><h2>Growth plays</h2><ol><li><strong>List once, keep current</strong> — AlternativeTo as an alternative to both incumbents, a G2 profile, a Notion gallery template that exports to Northstar.</li></ol></section><section class="group"><h2>Leads</h2><ul><li>2026-11-09 <a href="https://example.com/alt-a" target="_blank" rel="noopener noreferrer">AlternativeTo: Incumbent A</a></li><li>2026-11-09 <a href="https://example.com/g2" target="_blank" rel="noopener noreferrer">G2 category</a></li><li>2026-11-09 <a href="https://example.com/notion" target="_blank" rel="noopener noreferrer">Notion template gallery</a></li></ul></section><section class="group"><h2>Executable items</h2><ul><li>One-off: <code>list_alternativeto</code>, <code>list_g2</code>, <code>notion_template</code>.</li></ul></section><section class="group"><h2>This week</h2><p>D3: list_alternativeto, list_g2</p></section></article><article class="detail" data-ch-detail="ch-pricing"><h1>Pricing</h1><div class="meta-row"><span class="pill">do</span></div><section class="group"><h2>Strategy</h2>Incumbent B now costs $20 per seat (2026-10). <a href="https://example.com/pricing" target="_blank" rel="noopener noreferrer">pricing</a></section><section class="group"><h2>Growth plays</h2><ol><li><strong>Annual anchor</strong> — show the annual price next to Incumbent B&#x27;s per-seat price. Metric: 2 of the next 10 paid teams choose annual.</li></ol></section><section class="group"><h2>Executable items</h2><ul><li>One-off: <code>annual_anchor</code> — one line on the pricing page.</li></ul></section><section class="group"><h2>This week</h2><p>D6: annual_anchor</p></section></article><article class="detail" data-ch-detail="ch-newsletters-and-creators"><h1>Newsletters and creators</h1><div class="meta-row"><span class="pill">to confirm</span></div><section class="group"><h2>Strategy</h2>two PM newsletters review tools monthly and accept sponsors from
+$150 (2026-11-09).</section><section class="group"><h2>Growth plays</h2><ol><li><strong>Small sponsor test</strong> — one $150 slot, a trial link with UTM; kill if fewer than 5 trial starts.</li><li><strong>Guest post</strong> — &quot;How we run meetings without a bot&quot;, free.</li></ol></section><section class="group"><h2>Leads</h2><ul><li>2026-11-09 <a href="https://example.com/news-a" target="_blank" rel="noopener noreferrer">PM newsletter A, sponsor page</a></li><li>2026-11-09 <a href="https://example.com/news-b" target="_blank" rel="noopener noreferrer">PM newsletter B, tool reviews</a></li></ul></section><section class="group"><h2>Executable items</h2><ul><li>One-off: one sponsor slot or one guest post.</li></ul></section><section class="group"><h2>Searched</h2><ul><li>2026-11-09 <code>creator_lookup</code> YouTube &quot;product manager meeting notes&quot; → only general productivity channels.</li></ul></section><section class="group"><h2>This week</h2><p>This week's plan has no opportunity, post, or asset on this channel.</p></section></article><article class="detail" data-ch-detail="ch-integrations"><h1>Integrations</h1><div class="meta-row"><span class="pill">later (after the Linear sync ships)</span></div><section class="group"><h2>Strategy</h2>Linear&#x27;s integration directory lists two note-takers.</section><section class="group"><h2>Leads</h2><ul><li>2026-11-09 <a href="https://example.com/linear" target="_blank" rel="noopener noreferrer">Linear integrations</a></li></ul></section><section class="group"><h2>This week</h2><p>This week's plan has no opportunity, post, or asset on this channel.</p></section></article><article class="detail" data-ch-detail="ch-launch-platforms"><h1>Launch platforms</h1><div class="meta-row"><span class="pill">later (next launch node: the Linear sync)</span></div><section class="group"><h2>Strategy</h2>the 2026-06 launch brought about 40 sign-ups.</section><section class="group"><h2>Growth plays</h2><ol><li><strong>Relaunch with the Linear sync</strong> — 14-day warm-up, Product Hunt plus Show HN.</li></ol></section><section class="group"><h2>This week</h2><p>This week's plan has no opportunity, post, or asset on this channel.</p></section></article><article class="detail" data-ch-detail="ch-founder-s-linkedin"><h1>Founder&#x27;s LinkedIn</h1><div class="meta-row"><span class="pill">don&#x27;t (founder: no time to post daily)</span></div><section class="group"><h2>This week</h2><p>This week's plan has no opportunity, post, or asset on this channel.</p></section></article><article class="detail" data-ch-detail="ch-paid-search"><h1>Paid search</h1><div class="meta-row"><span class="pill">later (when trial-to-paid passes 15%)</span></div><section class="group"><h2>Strategy</h2>Incumbent B has run the same ad for 9 months. <a href="https://example.com/ads" target="_blank" rel="noopener noreferrer">ad library, 2026-11-09</a></section><section class="group"><h2>This week</h2><p>This week's plan has no opportunity, post, or asset on this channel.</p></section></article></div>
+    </section>
+    
+      
+    <section class="mod split run-panel" id="view-opportunities" data-mod="opportunities" data-run="2026-11-09">
+      <div class="list">
+        <h2>Recorded</h2><label class="is-active" for="opp-2026-11-09-log-1"><span class="t">PM lead asks for a quieter note-taker than [Incumbent A]; author replied today</span><span class="s"><span class="pill">handled</span><span>Incumbent Switch Thread · Community · 9 Nov 2026</span></span></label><label for="opp-2026-11-09-log-2"><span class="t">older than 7 days and the author stopped replying</span><span class="s"><span class="pill">skipped</span><span>Incumbent Switch Thread · Community · 9 Nov 2026</span></span></label><label for="opp-2026-11-09-log-3"><span class="t">team leaving [Incumbent B] after a price rise</span><span class="s"><span class="pill">handled</span><span>Incumbent Switch Thread · Community · 9 Nov 2026</span></span></label><label for="opp-2026-11-09-log-4"><span class="t">&quot;[Incumbent A] alternative&quot; has US demand; page one has no honest side-by-side</span><span class="s"><span class="pill">handled</span><span>Incumbent Alternative Query · SEO comparison pages · 10 Nov 2026</span></span></label><h2>This week&#x27;s opportunities</h2><label for="opp-2026-11-09-theme-comparison-pages-for-named-incumbents"><span class="t">Comparison pages for named incumbents</span><span class="s"><span class="pill">This week</span></span></label><label for="opp-2026-11-09-theme-founder-replies-to-switch-threads"><span class="t">Founder replies to switch threads</span><span class="s"><span class="pill">This week</span></span></label><label for="opp-2026-11-09-theme-free-action-item-extractor"><span class="t">Free action-item extractor</span><span class="s"><span class="pill">This week</span></span></label><label for="opp-2026-11-09-theme-listings-next-to-the-incumbents"><span class="t">Listings next to the incumbents</span><span class="s"><span class="pill">This week</span></span></label><label for="opp-2026-11-09-theme-annual-plan-anchor"><span class="t">Annual plan anchor</span><span class="s"><span class="pill">This week</span></span></label>
+      </div>
+      <div class="pane"><article class="detail is-active" data-opp-detail="opp-2026-11-09-log-1"><h1>PM lead asks for a quieter note-taker than [Incumbent A]; author replied today</h1><div class="meta-row"><span>9 Nov 2026</span><span>Community</span><span class="pill">Incumbent Switch Thread</span><span class="pill">handled</span></div><p class="link-row"><a href="https://example.com/thread-1" rel="noopener noreferrer" target="_blank">Open source</a></p><section class="group"><h2>Why it is relevant</h2><p>PM lead asks for a quieter note-taker than [Incumbent A]; author replied today</p></section><section class="group"><h2>What was done</h2><p>reply with a side-by-side of what each tool captures <a href="https://example.com/reply-1" rel="noopener noreferrer" target="_blank">Open action</a></p></section></article><article class="detail" data-opp-detail="opp-2026-11-09-log-2"><h1>older than 7 days and the author stopped replying</h1><div class="meta-row"><span>9 Nov 2026</span><span>Community</span><span class="pill">Incumbent Switch Thread</span><span class="pill">skipped</span></div><p class="link-row"><a href="https://example.com/thread-2" rel="noopener noreferrer" target="_blank">Open source</a></p><section class="group"><h2>Why it is relevant</h2><p>older than 7 days and the author stopped replying</p></section></article><article class="detail" data-opp-detail="opp-2026-11-09-log-3"><h1>team leaving [Incumbent B] after a price rise</h1><div class="meta-row"><span>9 Nov 2026</span><span>Community</span><span class="pill">Incumbent Switch Thread</span><span class="pill">handled</span></div><p class="link-row"><a href="https://example.com/thread-3" rel="noopener noreferrer" target="_blank">Open source</a></p><section class="group"><h2>Why it is relevant</h2><p>team leaving [Incumbent B] after a price rise</p></section><section class="group"><h2>What was done</h2><p>reply with setup steps for a 5-person team <a href="https://example.com/reply-3" rel="noopener noreferrer" target="_blank">Open action</a></p></section></article><article class="detail" data-opp-detail="opp-2026-11-09-log-4"><h1>&quot;[Incumbent A] alternative&quot; has US demand; page one has no honest side-by-side</h1><div class="meta-row"><span>10 Nov 2026</span><span>SEO comparison pages</span><span class="pill">Incumbent Alternative Query</span><span class="pill">handled</span></div><p class="link-row"><a href="https://example.com/serp" rel="noopener noreferrer" target="_blank">Open source</a></p><section class="group"><h2>Why it is relevant</h2><p>&quot;[Incumbent A] alternative&quot; has US demand; page one has no honest side-by-side</p></section><section class="group"><h2>What was done</h2><p>publish comparison page <a href="https://example.com/incumbent-a-alternative" rel="noopener noreferrer" target="_blank">Open action</a></p></section></article><article class="detail" data-opp-detail="opp-2026-11-09-theme-comparison-pages-for-named-incumbents"><h1>Comparison pages for named incumbents</h1><p class="link-row"><a href="https://example.com/serp" rel="noopener noreferrer" target="_blank">SERP, 2026-11-09</a></p><strong>Comparison pages for named incumbents</strong> — 4 pages; success is 2 showing impressions by day 10. <a href="https://example.com/serp" target="_blank" rel="noopener noreferrer">SERP, 2026-11-09</a></article><article class="detail" data-opp-detail="opp-2026-11-09-theme-founder-replies-to-switch-threads"><h1>Founder replies to switch threads</h1><p class="link-row"><a href="https://example.com/thread" rel="noopener noreferrer" target="_blank">r/ProductManagement thread, 2026-11-02</a></p><strong>Founder replies to switch threads</strong> — success is 5 trial starts from replies by day 14. <a href="https://example.com/thread" target="_blank" rel="noopener noreferrer">r/ProductManagement thread, 2026-11-02</a></article><article class="detail" data-opp-detail="opp-2026-11-09-theme-free-action-item-extractor"><h1>Free action-item extractor</h1><p class="link-row"><a href="https://example.com/case" rel="noopener noreferrer" target="_blank">case</a></p><strong>Free action-item extractor</strong> — 100 uses and 10 sign-ups in its first week. <a href="https://example.com/case" target="_blank" rel="noopener noreferrer">case</a></article><article class="detail" data-opp-detail="opp-2026-11-09-theme-listings-next-to-the-incumbents"><h1>Listings next to the incumbents</h1><p class="link-row"><a href="https://example.com/alt-a" rel="noopener noreferrer" target="_blank">AlternativeTo</a></p><strong>Listings next to the incumbents</strong> — AlternativeTo and G2 send their first referral visits. <a href="https://example.com/alt-a" target="_blank" rel="noopener noreferrer">AlternativeTo</a></article><article class="detail" data-opp-detail="opp-2026-11-09-theme-annual-plan-anchor"><h1>Annual plan anchor</h1><p class="link-row"><a href="https://example.com/pricing" rel="noopener noreferrer" target="_blank">pricing</a></p><strong>Annual plan anchor</strong> — 2 of the next 10 paid teams choose annual. <a href="https://example.com/pricing" target="_blank" rel="noopener noreferrer">pricing</a></article></div>
+    </section>
+    
+      
+    <section class="mod split run-panel" id="view-plan" data-mod="plan" data-run="2026-11-09">
+      <div class="list">
+        <h2>By day</h2><label for="day-2026-11-09-d1"><span class="t">D1</span><span class="s"><span class="pill">Daily recorded</span><span>9 Nov 2026</span></span></label><label class="is-active" for="day-2026-11-09-d2"><span class="t">D2</span><span class="s"><span class="pill">Daily recorded</span><span>10 Nov 2026</span></span></label><label for="day-2026-11-09-d3"><span class="t">D3</span><span class="s"><span class="pill">No daily</span><span>11 Nov 2026</span></span></label><label for="day-2026-11-09-d4"><span class="t">D4</span><span class="s"><span class="pill">No daily</span><span>12 Nov 2026</span></span></label><label for="day-2026-11-09-d5"><span class="t">D5</span><span class="s"><span class="pill">No daily</span><span>13 Nov 2026</span></span></label><label for="day-2026-11-09-d6"><span class="t">D6</span><span class="s"><span class="pill">No daily</span><span>14 Nov 2026</span></span></label><label for="day-2026-11-09-d7"><span class="t">D7</span><span class="s"><span class="pill">No daily</span><span>15 Nov 2026</span></span></label><label for="day-2026-11-09-review"><span class="t">Week review</span><span class="s">9 Nov 2026</span></label>
+      </div>
+      <div class="pane"><article class="detail" data-day-detail="day-2026-11-09-d1"><header class="datebar"><div><h1>D1</h1><p class="meta">9 Nov 2026</p></div></header><section class="group"><h2>Opportunity items</h2><ul><li><strong>Incumbent Switch Thread</strong> <span class="st">Community · ×2</span><div class="st">r/ProductManagement, Lenny&#x27;s Slack — reply with a concrete answer; link the comparison page only where allowed</div></li></ul></section><section class="group"><h2>One-off assets</h2><ul><li>Fix Trial CTA — Point comparison-page CTAs to the trial sign-up instead of the waitlist — northstar.example/compare</li></ul></section><section class="group"><h2>Prep and check</h2><p><b>Prep</b> Comparison page template</p><p><b>Check today</b> 2 replies posted, each logged</p></section><section class="group"><h2>Log for this day</h2><ul><li>Incumbent Switch Thread · handled</li><li>Incumbent Switch Thread · skipped</li><li>Incumbent Switch Thread · handled</li></ul></section><section class="group"><h2>Daily record</h2><h1>2026-11-09</h1>
+<h2>Playbook</h2>
+<ul><li><a href="../runs/2026-11-09">runs/2026-11-09/</a></li></ul>
+<p>当前生效：<code>runs/2026-11-09/</code></p>
+<h2>执行</h2>
+<ul><li><code>incumbent_switch_thread</code>：<a href="https://example.com/thread-1" target="_blank" rel="noopener noreferrer">thread-1</a>，回复了两款工具各记下什么的对比，<a href="https://example.com/reply-1" target="_blank" rel="noopener noreferrer">回复</a>，11-12 看结果</li><li><code>incumbent_switch_thread</code>：<a href="https://example.com/thread-2" target="_blank" rel="noopener noreferrer">thread-2</a>，跳过（超过 7 天，作者已不回复）</li><li><code>incumbent_switch_thread</code>：<a href="https://example.com/thread-3" target="_blank" rel="noopener noreferrer">thread-3</a>，回复了 5 人团队的设置步骤，<a href="https://example.com/reply-3" target="_blank" rel="noopener noreferrer">回复</a>，11-12 看结果</li></ul>
+<h2>变更</h2>
+<ul><li>渠道地图确认：6 个渠道标为 do，Newsletters and creators 待确认，LinkedIn 不做（示意）</li></ul></section></article><article class="detail is-active" data-day-detail="day-2026-11-09-d2"><header class="datebar"><div><h1>D2</h1><p class="meta">10 Nov 2026</p></div></header><section class="group"><h2>Opportunity items</h2><ul><li><strong>Incumbent Alternative Query</strong> <span class="st">SEO comparison pages · ×2</span><div class="st">US Google, page one — publish an &quot;[Incumbent] alternative&quot; page per query</div></li></ul></section><section class="group"><h2>Posts</h2><p><strong>Compare Trial Note D2</strong> · short site note + screenshot</p><p class="st"><b>Status</b> Planned; no publish record yet</p><p class="st"><b>Hook</b> The comparison pages used to drop you on a waitlist. They now go to a trial.</p><p class="link-row"><a href="https://northstar.example/compare?utm_campaign=growth_20261109_d2" rel="noopener noreferrer" target="_blank">https://northstar.example/compare?utm_campaign=growth_20261109_d2</a></p><div class="draft-block"><div class="draft-head"><h2>Draft</h2><button type="button" class="copy" data-copied="Copied" onclick="copyFrom('plan-draft-2026-11-09-compare_trial_note_d2', this)"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.6" y="8.6" width="10.2" height="10.2" rx="1.6"/><path d="M15.2 8.6V6.9A1.9 1.9 0 0 0 13.3 5H6.9A1.9 1.9 0 0 0 5 6.9v6.4A1.9 1.9 0 0 0 6.9 15.2H8.6"/></svg><span class="copy-label">Copy draft</span></button></div><pre class="draft" id="plan-draft-2026-11-09-compare_trial_note_d2" data-copy="The comparison pages used to send you to a waitlist. That path is now a trial sign-up.
 
+If you are looking at an [Incumbent A] or [Incumbent B] alternative, you can start a trial from the page itself: https://northstar.example/compare?utm_campaign=growth_20261109_d2
+
+(Planned draft for this official example; not a published post and not a real result.)">The comparison pages used to send you to a waitlist. That path is now a trial sign-up.
+
+If you are looking at an [Incumbent A] or [Incumbent B] alternative, you can start a trial from the page itself: https://northstar.example/compare?utm_campaign=growth_20261109_d2
+
+(Planned draft for this official example; not a published post and not a real result.)</pre></div></section><section class="group"><h2>Prep and check</h2><p><b>Check today</b> 2 pages live, submitted to Search Console</p></section><section class="group"><h2>Log for this day</h2><ul><li>Incumbent Alternative Query · handled</li></ul></section><section class="group"><h2>Daily record</h2><h1>2026-11-10</h1>
+<h2>Playbook</h2>
+<p>当前生效：<code>runs/2026-11-09/</code></p>
+<h2>执行</h2>
+<ul><li><code>incumbent_alternative_query</code>：发布对比页 <a href="https://example.com/incumbent-a-alternative" target="_blank" rel="noopener noreferrer">incumbent-a-alternative</a>，11-17 看收录和访问</li></ul>
+<h2>变更</h2>
+<ul><li>无</li></ul></section></article><article class="detail" data-day-detail="day-2026-11-09-d3"><header class="datebar"><div><h1>D3</h1><p class="meta">11 Nov 2026</p></div></header><section class="group"><h2>Opportunity items</h2><ul><li><strong>Incumbent Switch Thread</strong> <span class="st">Community · ×3</span><div class="st">r/ProductManagement, Lenny&#x27;s Slack — reply with a concrete answer</div></li></ul></section><section class="group"><h2>One-off assets</h2><ul><li>List Alternativeto — List as an alternative to both incumbents — AlternativeTo</li><li>List G2 — Create the G2 profile — G2</li></ul></section><section class="group"><h2>Prep and check</h2><p><b>Check today</b> 3 replies logged, trial starts from replies</p></section></article><article class="detail" data-day-detail="day-2026-11-09-d4"><header class="datebar"><div><h1>D4</h1><p class="meta">12 Nov 2026</p></div></header><section class="group"><h2>Opportunity items</h2><ul><li><strong>Incumbent Switch Thread</strong> <span class="st">Community · ×3</span><div class="st">r/ProductManagement, Lenny&#x27;s Slack — reply with a concrete answer</div></li></ul></section><section class="group"><h2>Prep and check</h2><p><b>Prep</b> Developer builds the extractor tool</p><p><b>Check today</b> tool works on 5 real notes</p></section></article><article class="detail" data-day-detail="day-2026-11-09-d5"><header class="datebar"><div><h1>D5</h1><p class="meta">13 Nov 2026</p></div></header><section class="group"><h2>Opportunity items</h2><ul><li><strong>Action Item Workflow Ask</strong> <span class="st">Community · ×3</span><div class="st">communities that allow free-tool links — answer with the extractor link</div></li></ul></section><section class="group"><h2>Posts</h2><p><strong>Extractor Live D5</strong> · short announcement + sample output</p><p class="st"><b>Status</b> Planned; no publish record yet</p><p class="st"><b>Hook</b> Paste a meeting note, get owners and due dates. Export is the only sign-up wall.</p><p class="link-row"><a href="https://northstar.example/tools?utm_campaign=growth_20261109_d5" rel="noopener noreferrer" target="_blank">https://northstar.example/tools?utm_campaign=growth_20261109_d5</a></p><div class="draft-block"><div class="draft-head"><h2>Draft</h2><button type="button" class="copy" data-copied="Copied" onclick="copyFrom('plan-draft-2026-11-09-extractor_live_d5', this)"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.6" y="8.6" width="10.2" height="10.2" rx="1.6"/><path d="M15.2 8.6V6.9A1.9 1.9 0 0 0 13.3 5H6.9A1.9 1.9 0 0 0 5 6.9v6.4A1.9 1.9 0 0 0 6.9 15.2H8.6"/></svg><span class="copy-label">Copy draft</span></button></div><pre class="draft" id="plan-draft-2026-11-09-extractor_live_d5" data-copy="We shipped a free action-item extractor: paste a meeting note and get owners and due dates. Export is the only step that asks for a sign-up.
+
+Try it with a real note: https://northstar.example/tools?utm_campaign=growth_20261109_d5
+
+(Planned draft for this official example; not a published post and not a real result.)">We shipped a free action-item extractor: paste a meeting note and get owners and due dates. Export is the only step that asks for a sign-up.
+
+Try it with a real note: https://northstar.example/tools?utm_campaign=growth_20261109_d5
+
+(Planned draft for this official example; not a published post and not a real result.)</pre></div></section><section class="group"><h2>One-off assets</h2><ul><li>Ship Extractor — Ship the action-item extractor — northstar.example/tools</li></ul></section><section class="group"><h2>Prep and check</h2><p><b>Prep</b> Final test on 5 real notes</p><p><b>Check today</b> uses and sign-ups from the tool</p></section></article><article class="detail" data-day-detail="day-2026-11-09-d6"><header class="datebar"><div><h1>D6</h1><p class="meta">14 Nov 2026</p></div></header><section class="group"><h2>Opportunity items</h2><ul><li><strong>Incumbent Alternative Query</strong> <span class="st">SEO comparison pages · ×2</span><div class="st">US Google, page one — publish pages 3-4</div></li><li><strong>Action Item Workflow Ask</strong> <span class="st">Community · ×2</span><div class="st">communities that allow free-tool links — answer with the extractor link</div></li></ul></section><section class="group"><h2>One-off assets</h2><ul><li>Annual Anchor — Show the annual price next to Incumbent B&#x27;s per-seat price — northstar.example/pricing</li></ul></section><section class="group"><h2>Prep and check</h2><p><b>Check today</b> pages live</p></section></article><article class="detail" data-day-detail="day-2026-11-09-d7"><header class="datebar"><div><h1>D7</h1><p class="meta">15 Nov 2026</p></div></header><section class="group"><h2>Opportunity items</h2><ul><li><strong>Incumbent Switch Thread</strong> <span class="st">Community · ×2</span><div class="st">r/ProductManagement, Lenny&#x27;s Slack — reply with a concrete answer</div></li></ul></section><section class="group"><h2>Prep and check</h2><p><b>Prep</b> Review the log per rule against trial starts: keep, re-score or drop each rule</p><p><b>Check today</b> 2 replies logged; decision written per event_name</p></section></article><article class="detail" data-day-detail="day-2026-11-09-review"><header class="datebar"><div><h1>Week review</h1><p class="meta">9 Nov 2026 – 15 Nov 2026</p></div></header><p class="help flush">Only facts already written in the source files. Missing results are not written as zero.</p><section class="group"><h2>Already recorded</h2><ul><li>2026-11-09 — Incumbent Switch Thread · handled</li><li>2026-11-09 — Incumbent Switch Thread · skipped</li><li>2026-11-09 — Incumbent Switch Thread · handled</li><li>2026-11-10 — Incumbent Alternative Query · handled</li></ul></section><section class="group"><h2>Recorded numbers</h2><table class="rows"><tr><th>Field</th><th>Record</th></tr><tr><td>Bottleneck</td><td>product path</td></tr><tr><td>Trial path works</td><td>No</td></tr><tr><td>Search queries recorded</td><td>1 recorded</td></tr><tr><td>AI questions recorded</td><td>1 recorded</td></tr></table></section><section class="group"><h2>Dates with no daily file</h2><ul><li>11 Nov 2026 — No daily</li><li>12 Nov 2026 — No daily</li><li>13 Nov 2026 — No daily</li><li>14 Nov 2026 — No daily</li><li>15 Nov 2026 — No daily</li></ul></section></article></div>
+    </section>
+    
+    </div>
+  </div>
+  <noscript><p class="ns">Copying drafts needs JavaScript. The read-only pages still work from the left-hand nav.</p></noscript>
+  <script>
 (function () {
-  var dataEl = document.getElementById("preview-data");
-  var DATA = JSON.parse(dataEl.textContent);
-  var I = DATA.i18n;
-  var ALL_TABS = ["today", "week", "opps", "drafts", "playbook", "brief", "channels", "confirm"];
-  var state = {
-    run: DATA.default_run || (DATA.runs[0] && DATA.runs[0].id) || "",
-    date: DATA.default_date || DATA.today,
-    tab: DATA.default_tab || (DATA.has_stage_b ? "today" : "brief")
-  };
+  "use strict";
+  var mods = ["profile", "channels", "opportunities", "plan"];
 
-  function visibleTabs() {
-    if (DATA.tabs && DATA.tabs.length) return DATA.tabs.slice();
-    if (DATA.has_stage_b) {
-      var tabs = ["today", "week", "opps", "drafts", "playbook"];
-      if (DATA.brief) tabs.push("brief");
-      if ((DATA.channels && DATA.channels.length) || (DATA.channels_overview && DATA.channels_overview.length)) tabs.push("channels");
-      return tabs;
-    }
-    var t = [];
-    if (DATA.brief) t.push("brief");
-    if ((DATA.channels && DATA.channels.length) || (DATA.channels_overview && DATA.channels_overview.length)) t.push("channels");
-    if ((DATA.brief && DATA.brief.confirm) || (DATA.channels || []).some(function (c) { return channelKind(c.status) === "pending"; })) t.push("confirm");
-    return t.length ? t : ["brief"];
+  function checkedId(name) {
+    var nodes = document.querySelectorAll('input[name="' + name + '"]');
+    for (var i = 0; i < nodes.length; i++) if (nodes[i].checked) return nodes[i].id;
+    return "";
   }
 
-  function channelBadge(status) {
-    if (!status) return badge({ label: I.unrecorded, kind: "unrecorded" });
-    return el("span", { class: "badge " + channelKind(status), text: status });
-  }
-
-  function $(id) { return document.getElementById(id); }
-  function el(tag, attrs, kids) {
-    var n = document.createElement(tag);
-    attrs = attrs || {};
-    Object.keys(attrs).forEach(function (k) {
-      if (k === "class") n.className = attrs[k];
-      else if (k === "html") n.innerHTML = attrs[k];
-      else if (k === "text") n.textContent = attrs[k];
-      else n.setAttribute(k, attrs[k]);
-    });
-    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
-    return n;
-  }
   function currentRun() {
-    for (var i = 0; i < DATA.runs.length; i++) if (DATA.runs[i].id === state.run) return DATA.runs[i];
-    return DATA.runs[0] || null;
-  }
-  function runDates(run) {
-    var out = [];
-    if (!run) return out;
-    (run.days || []).forEach(function (d) { if (d.date) out.push(d.date); });
-    if (!out.length && run.week_start && run.week_end) {
-      var cur = run.week_start;
-      while (cur <= run.week_end) {
-        out.push(cur);
-        var dt = new Date(cur + "T00:00:00");
-        dt.setDate(dt.getDate() + 1);
-        var m = String(dt.getMonth() + 1).padStart(2, "0");
-        var day = String(dt.getDate()).padStart(2, "0");
-        cur = dt.getFullYear() + "-" + m + "-" + day;
-      }
-    }
-    return out;
-  }
-  function dayRow(run, dateStr) {
-    if (!run) return null;
-    var rows = run.days || [];
-    for (var i = 0; i < rows.length; i++) if (rows[i].date === dateStr) return rows[i];
-    return null;
-  }
-  function ruleByName(run, name) {
-    if (!run || !name) return null;
-    for (var i = 0; i < (run.rules || []).length; i++) if (run.rules[i].event_name === name) return run.rules[i];
-    return null;
-  }
-  function assetById(run, id) {
-    for (var i = 0; i < (run.assets || []).length; i++) if (run.assets[i].asset_id === id) return run.assets[i];
-    return null;
-  }
-  function postById(run, id) {
-    for (var i = 0; i < (run.posts || []).length; i++) if (run.posts[i].post_id === id) return run.posts[i];
-    return null;
-  }
-  function logsOn(run, dateStr) {
-    return (run && run.log || []).filter(function (e) { return e.date === dateStr; });
-  }
-  function statusInfo(value) {
-    if (value === null || value === undefined || value === "") return { label: I.unrecorded, kind: "unrecorded" };
-    var key = String(value).toLowerCase();
-    var map = { handled: I.handled, skipped: I.skipped, none: I.none, published: I.published, moved: I.moved, dropped: I.dropped, planned: I.planned };
-    if (map[key]) return { label: map[key], kind: key };
-    return { label: String(value), kind: "other" };
-  }
-  function badge(info) {
-    return el("span", { class: "badge " + info.kind, text: info.label });
-  }
-  function channelKind(status) {
-    var raw = status || "";
-    var s = raw.toLowerCase();
-    if (raw.indexOf("做") === 0 || s === "do" || /^do\b/.test(s)) return "do";
-    if (raw.indexOf("不做") === 0 || s.indexOf("don't") === 0 || s.indexOf("dont") === 0) return "skip";
-    if (raw.indexOf("待确认") >= 0 || s.indexOf("to confirm") >= 0) return "pending";
-    if (raw.indexOf("以后再说") === 0 || s.indexOf("later") === 0) return "later";
-    return "other";
-  }
-  function safeHref(url) {
-    if (!url) return null;
-    if (/^(https?:|mailto:)/i.test(url) || url.charAt(0) === "#" || url.charAt(0) === ".") return url;
-    if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.indexOf("//") === 0) return null;
-    return url;
-  }
-  function extLink(href, label) {
-    var u = safeHref(href);
-    if (!u) return el("span", { text: label || "" });
-    var a = el("a", { text: label || I.open_source, href: u });
-    if (/^(https?:|mailto:)/i.test(u)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-    return a;
-  }
-  function setHtml(node, html) { node.innerHTML = html || ""; return node; }
-  function escText(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function inlineMd(text) {
-    if (!text) return "";
-    var s = String(text);
-    var out = "";
-    var i = 0;
-    while (i < s.length) {
-      if (s.charAt(i) === "`") {
-        var j = s.indexOf("`", i + 1);
-        if (j !== -1) {
-          out += "<code>" + escText(s.slice(i + 1, j)) + "</code>";
-          i = j + 1;
-          continue;
-        }
-      }
-      if (s.charAt(i) === "*" && s.charAt(i + 1) === "*") {
-        var k = s.indexOf("**", i + 2);
-        if (k !== -1) {
-          out += "<strong>" + inlineMd(s.slice(i + 2, k)) + "</strong>";
-          i = k + 2;
-          continue;
-        }
-      }
-      if (s.charAt(i) === "[") {
-        var m = s.slice(i).match(/^\[([^\]]+)\]\(([^)]+)\)/);
-        if (m) {
-          var href = safeHref(m[2].trim());
-          var label = inlineMd(m[1]);
-          if (href) {
-            var extra = /^(https?:|mailto:)/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : "";
-            out += '<a href="' + escText(href) + '"' + extra + ">" + label + "</a>";
-          } else {
-            out += label;
-          }
-          i += m[0].length;
-          continue;
-        }
-      }
-      out += escText(s.charAt(i));
-      i += 1;
-    }
-    return out;
-  }
-  function sep() { return DATA.lang === "zh" ? "： " : ": "; }
-  function labeled(tag, cls, label, text) {
-    var node = el(tag, { class: cls || "" });
-    if (label) node.appendChild(el("strong", { text: label + sep() }));
-    var span = document.createElement("span");
-    span.innerHTML = inlineMd(text);
-    node.appendChild(span);
-    return node;
-  }
-  function prose(tag, cls, text) {
-    return el(tag, { class: cls || "", html: inlineMd(text) });
+    var sel = document.getElementById("week-select");
+    if (sel && sel.value) return sel.value;
+    var panel = document.querySelector('.run-panel[data-mod="plan"]:not([hidden]), .run-panel[data-mod="opportunities"]:not([hidden])');
+    return panel ? panel.getAttribute("data-run") || "" : "";
   }
 
-  function parseHash() {
-    var h = (location.hash || "").replace(/^#/, "");
-    if (!h) return;
-    var parts = {};
-    h.split("&").forEach(function (p) {
-      var kv = p.split("=");
-      if (kv[0]) parts[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+  function panel(mod, run) {
+    if (mod === "channels") return document.getElementById("view-channels");
+    if (mod === "profile") return document.getElementById("view-profile");
+    var sel = '.run-panel[data-mod="' + mod + '"]';
+    if (run) sel += '[data-run="' + run + '"]';
+    return document.querySelector(sel);
+  }
+
+  function currentHash() {
+    var mod = (checkedId("mod") || "mod-profile").replace(/^mod-/, "") || "profile";
+    var run = currentRun();
+    var sub = "";
+    if (mod === "channels") sub = checkedId("ch");
+    if (mod === "opportunities") sub = checkedId(run ? "opp-" + run : "opp");
+    if (mod === "plan") sub = checkedId(run ? "day-" + run : "day");
+    var hash = "#" + mod;
+    if (run && (mod === "opportunities" || mod === "plan")) hash += "/" + run;
+    if (sub) hash += "/" + sub;
+    return hash;
+  }
+
+  function applyRun(run) {
+    if (!run) return;
+    document.querySelectorAll(".run-panel").forEach(function (el) {
+      el.hidden = el.getAttribute("data-run") !== run;
     });
-    if (parts.r) state.run = parts.r;
-    if (parts.d) state.date = parts.d;
-    if (parts.t) state.tab = parts.t;
-  }
-  function writeHash() {
-    var parts = [];
-    if (DATA.has_stage_b) {
-      parts.push("r=" + encodeURIComponent(state.run || ""));
-      parts.push("d=" + encodeURIComponent(state.date || ""));
-    }
-    parts.push("t=" + encodeURIComponent(state.tab));
-    var next = "#" + parts.join("&");
-    if (location.hash !== next) history.replaceState(null, "", next);
+    var sel = document.getElementById("week-select");
+    if (sel && sel.value !== run) sel.value = run;
   }
 
-  function copyText(text, btn, area) {
-    function ok() {
-      var old = btn.textContent;
-      btn.textContent = I.copied;
-      setTimeout(function () { btn.textContent = old; }, 1500);
-      area.className = "copy-fallback";
+  function applyHash() {
+    var raw = (location.hash || "#profile").replace(/^#/, "");
+    var parts = raw.split("/").filter(Boolean);
+    var mod = parts[0] || "profile";
+    if (mods.indexOf(mod) < 0) mod = "profile";
+    var run = currentRun();
+    var sub = "";
+    if (mod === "channels") {
+      sub = parts[1] || "";
+    } else if (mod === "opportunities" || mod === "plan") {
+      if (parts.length >= 3) {
+        run = parts[1];
+        sub = parts.slice(2).join("/");
+      } else if (parts.length === 2) {
+        if (document.querySelector('.run-panel[data-run="' + parts[1] + '"]')) run = parts[1];
+        else sub = parts[1];
+      }
     }
-    function fallback() {
-      area.className = "copy-fallback on";
-      area.value = text;
-      area.focus();
-      area.select();
+    applyRun(run);
+    var modEl = document.getElementById("mod-" + mod);
+    if (modEl) modEl.checked = true;
+    if (sub) {
+      var el = document.getElementById(sub);
+      if (el) el.checked = true;
     }
-    function tryExec() {
+  }
+
+  function activateDetails(root, attr, selectedId) {
+    if (!root) return;
+    root.querySelectorAll("[" + attr + "]").forEach(function (el) {
+      el.classList.toggle("is-active", !!selectedId && el.getAttribute(attr) === selectedId);
+    });
+    root.querySelectorAll(".list label").forEach(function (lab) {
+      lab.classList.toggle("is-active", !!selectedId && lab.getAttribute("for") === selectedId);
+    });
+  }
+
+  function applyView() {
+    var modId = checkedId("mod") || "mod-profile";
+    var mod = modId.replace(/^mod-/, "") || "profile";
+    var run = currentRun();
+    document.querySelectorAll(".mod").forEach(function (el) {
+      var elMod = el.getAttribute("data-mod") || (el.id || "").replace(/^view-/, "");
+      var on = elMod === mod && !el.hidden;
+      el.classList.toggle("is-active", on);
+    });
+    activateDetails(document.getElementById("view-channels"), "data-ch-detail", checkedId("ch"));
+    activateDetails(panel("opportunities", run), "data-opp-detail", checkedId(run ? "opp-" + run : "opp"));
+    activateDetails(panel("plan", run), "data-day-detail", checkedId(run ? "day-" + run : "day"));
+  }
+
+  function syncHash() {
+    var next = currentHash();
+    if (location.hash !== next) {
+      if (history.replaceState) history.replaceState(null, "", next);
+      else location.hash = next;
+    }
+  }
+
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (!t) return;
+    if (t.id === "week-select") {
+      applyRun(t.value);
+      applyView();
+      syncHash();
+      return;
+    }
+    if (!t.name) return;
+    if (t.name === "mod" || t.name === "ch" || t.name.indexOf("opp") === 0 || t.name.indexOf("day") === 0) {
+      applyView();
+      syncHash();
+    }
+  });
+  window.addEventListener("hashchange", function () { applyHash(); applyView(); });
+  document.addEventListener("DOMContentLoaded", function () { applyHash(); applyView(); });
+
+  window.copyFrom = function (id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var text = el.getAttribute("data-copy") || el.textContent || "";
+    var copied = (btn && btn.getAttribute("data-copied")) || "Copied";
+    function done() {
+      if (!btn) return;
+      var label = btn.querySelector(".copy-label") || btn;
+      var prev = btn.getAttribute("data-label") || label.textContent;
+      btn.setAttribute("data-label", prev);
+      label.textContent = copied;
+      setTimeout(function () { label.textContent = prev; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { window.prompt("", text); });
+    } else {
       var ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "readonly");
@@ -503,625 +1052,12 @@ a.toc-chip:hover { border-color: var(--sage); color: var(--sage-dark); }
       ta.style.left = "-9999px";
       document.body.appendChild(ta);
       ta.select();
-      var succeeded = false;
-      try { succeeded = document.execCommand("copy"); } catch (err) { succeeded = false; }
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("", text); }
       document.body.removeChild(ta);
-      if (succeeded) ok(); else fallback();
     }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(ok, tryExec);
-    } else {
-      tryExec();
-    }
-  }
-
-  function renderChrome() {
-    var run = currentRun();
-    var weekSel = $("week-select");
-    var weekControls = $("week-controls");
-    var daybox = $("day-strip");
-    var flags = $("view-flags");
-    if (!DATA.has_stage_b) {
-      if (weekControls) weekControls.classList.add("hidden");
-      if (daybox) { daybox.classList.add("hidden"); daybox.innerHTML = ""; }
-      flags.innerHTML = "";
-      flags.appendChild(el("p", { class: "note", text: I.stage_a_note }));
-      $("goal-line").textContent = "";
-      return;
-    }
-    if (weekControls) weekControls.classList.remove("hidden");
-    if (daybox) daybox.classList.remove("hidden");
-    weekSel.innerHTML = "";
-    DATA.runs.forEach(function (r, idx) {
-      var opt = el("option", { value: r.id, text: r.label + (idx === DATA.runs.length - 1 ? " · " + I.latest : "") });
-      weekSel.appendChild(opt);
-    });
-    weekSel.value = state.run;
-    var dates = runDates(run);
-    if (dates.length && dates.indexOf(state.date) < 0) state.date = dates[0];
-    daybox.innerHTML = "";
-    (run && run.days || []).forEach(function (d) {
-      var logs = logsOn(run, d.date);
-      var cls = "day-btn" + (d.date === state.date ? " on" : "") + (d.date === DATA.today ? " is-today" : "") + (logs.length ? " has-log" : "");
-      var btn = el("button", { class: cls, type: "button" }, [
-        el("strong", { text: d.day || "" }),
-        el("small", { text: d.date || "" })
-      ]);
-      btn.addEventListener("click", function () { state.date = d.date; render(); });
-      daybox.appendChild(btn);
-    });
-    flags.innerHTML = "";
-    var bits = [];
-    bits.push(I.viewing + " " + (state.date || "") + " · " + I.today_is + " " + DATA.today);
-    if (state.date !== DATA.today) bits.push(I.not_today);
-    if (run && run.week_end && run.week_end < DATA.today) bits.push(I.historical_week);
-    flags.appendChild(el("p", { class: "meta", text: bits.join("  ·  ") }));
-    if (run && run.bottleneck) {
-      flags.appendChild(labeled("p", "", I.bottleneck, run.bottleneck));
-    }
-    if (run && run.growth_goal) {
-      var g = labeled("p", "meta", I.goal, run.growth_goal);
-      $("goal-line").replaceWith(g);
-      g.id = "goal-line";
-    } else {
-      $("goal-line").textContent = "";
-    }
-  }
-
-  function itemStatus(run, dateStr, kind, id) {
-    var logs = logsOn(run, dateStr).filter(function (e) {
-      if (kind === "event") return e.event_name === id;
-      if (kind === "post") return e.post_id === id;
-      if (kind === "asset") return e.asset_id === id;
-      return false;
-    });
-    if (!logs.length) return statusInfo(null);
-    return statusInfo(logs[logs.length - 1].status);
-  }
-
-  function renderToday() {
-    var root = $("panel-today");
-    root.innerHTML = "";
-    var run = currentRun();
-    if (!DATA.runs.length) {
-      root.appendChild(el("p", { class: "note", text: I.no_runs }));
-      return;
-    }
-    if (run && !run.has_plan) {
-      root.appendChild(el("p", { class: "note", text: I.no_plan_json }));
-    }
-    var row = dayRow(run, state.date);
-    root.appendChild(el("h2", { text: I.actions + " · " + (row && row.day ? row.day + " " : "") + state.date }));
-    if (!row) {
-      root.appendChild(el("p", { class: "note", text: I.no_plan_day }));
-    } else {
-      if (row.check) {
-        root.appendChild(labeled("p", "muted", I.check, row.check));
-      }
-      if (row.prep) {
-        root.appendChild(labeled("p", "muted", I.prep, row.prep));
-      }
-      var g1 = el("div", { class: "grid cols-2" });
-      var c1 = el("section", { class: "card" }, [el("h3", { text: I.opp_items })]);
-      if (!(row.items || []).length) c1.appendChild(el("p", { class: "muted", text: I.empty_section }));
-      (row.items || []).forEach(function (item) {
-        var st = itemStatus(run, state.date, "event", item.event_name);
-        var block = el("div", {});
-        var title = el("p", {});
-        title.appendChild(el("strong", { class: "mono", text: item.event_name }));
-        title.appendChild(document.createTextNode("  "));
-        title.appendChild(badge(st));
-        block.appendChild(title);
-        if (item.channel) block.appendChild(labeled("p", "muted", I.channel, item.channel));
-        if (item.max_hits != null) block.appendChild(labeled("p", "muted", I.max_hits, String(item.max_hits)));
-        if (item.where) block.appendChild(labeled("p", "", I.where, item.where));
-        if (item.how) block.appendChild(labeled("p", "", I.how, item.how));
-        c1.appendChild(block);
-      });
-      g1.appendChild(c1);
-      var c2 = el("section", { class: "card" }, [el("h3", { text: I.assets })]);
-      if (!(row.assets || []).length) c2.appendChild(el("p", { class: "muted", text: I.empty_section }));
-      (row.assets || []).forEach(function (id) {
-        var a = assetById(run, id) || { asset_id: id };
-        var st = itemStatus(run, state.date, "asset", id);
-        var block = el("div", {});
-        var title = el("p", {});
-        title.appendChild(el("strong", { class: "mono", text: a.asset_id || id }));
-        title.appendChild(document.createTextNode("  "));
-        title.appendChild(badge(st));
-        block.appendChild(title);
-        if (a.what) block.appendChild(prose("p", "", a.what));
-        if (a.channel || a.where) block.appendChild(el("p", { class: "muted", text: [a.channel, a.where].filter(Boolean).join(" · ") }));
-        c2.appendChild(block);
-      });
-      g1.appendChild(c2);
-      root.appendChild(g1);
-      var c3 = el("section", { class: "card" }, [el("h3", { text: I.posts })]);
-      if (!(row.posts || []).length) c3.appendChild(el("p", { class: "muted", text: I.empty_section }));
-      (row.posts || []).forEach(function (id) {
-        var p = postById(run, id) || { post_id: id };
-        var stLog = itemStatus(run, state.date, "post", id);
-        var st = stLog.kind === "unrecorded" ? statusInfo(p.status) : stLog;
-        var block = el("div", {});
-        var title = el("p", {});
-        title.appendChild(el("strong", { class: "mono", text: p.post_id || id }));
-        title.appendChild(document.createTextNode("  "));
-        title.appendChild(badge(st));
-        block.appendChild(title);
-        var rel = [p.channel, p.theme ? I.theme + " " + p.theme : "", p.hook].filter(Boolean).join(" · ");
-        if (rel) block.appendChild(el("p", { class: "muted", text: rel }));
-        c3.appendChild(block);
-      });
-      root.appendChild(c3);
-    }
-
-    var real = el("section", {});
-    real.appendChild(el("h2", { text: I.real }));
-    real.appendChild(el("p", { class: "muted", text: I.real_help }));
-    var realLogs = logsOn(run, state.date).filter(function (e) { return e.event_name; });
-    if (!realLogs.length) {
-      real.appendChild(el("p", { class: "note", text: I.real_none }));
-    } else {
-      realLogs.forEach(function (e) {
-        var card = el("article", { class: "card" });
-        var title = el("p", {});
-        title.appendChild(el("strong", { class: "mono", text: e.event_name }));
-        title.appendChild(document.createTextNode("  "));
-        title.appendChild(badge(statusInfo(e.status)));
-        card.appendChild(title);
-        if (e.reason) card.appendChild(prose("p", "", e.reason));
-        if (e.action) card.appendChild(prose("p", "", e.action));
-        if (e.result) card.appendChild(prose("p", "muted", e.result));
-        var links = el("p", {});
-        if (e.source_url) links.appendChild(extLink(e.source_url, I.open_source));
-        if (e.action_url) { links.appendChild(document.createTextNode("  ")); links.appendChild(extLink(e.action_url, I.open_source)); }
-        if (e.source_url || e.action_url) card.appendChild(links);
-        real.appendChild(card);
-      });
-    }
-    root.appendChild(real);
-
-    root.appendChild(el("h2", { text: I.daily_record }));
-    var daily = DATA.dailies[state.date];
-    if (!daily) root.appendChild(el("p", { class: "note", text: I.no_daily }));
-    else {
-      if (!realLogs.length) root.appendChild(el("p", { class: "muted", text: I.daily_not_log }));
-      var box = el("div", { class: "card" });
-      setHtml(box, daily.html || "");
-      root.appendChild(box);
-    }
-
-    if (run && (run.confirm || []).length) {
-      var conf = el("section", { class: "card" }, [el("h3", { text: I.confirm })]);
-      var ul = el("ul", { class: "list" });
-      run.confirm.forEach(function (item) {
-        var li = el("li", {});
-        setHtml(li, (item.checked ? "☑ " : "☐ ") + (item.html || ""));
-        ul.appendChild(li);
-      });
-      conf.appendChild(ul);
-      root.appendChild(conf);
-    }
-  }
-
-  function renderWeek() {
-    var root = $("panel-week");
-    root.innerHTML = "";
-    var run = currentRun();
-    if (!run) { root.appendChild(el("p", { class: "note", text: I.no_runs })); return; }
-    if (!run.has_plan) root.appendChild(el("p", { class: "note", text: I.no_plan_json }));
-    if (run.lede_html) { var le = el("div", { class: "note" }); setHtml(le, run.lede_html); root.appendChild(le); }
-    if (run.stage && run.stage.html) {
-      var st = el("section", { class: "card" }, [el("h3", { text: I.bottleneck })]);
-      setHtml(st.appendChild(el("div", {})), run.stage.html);
-      root.appendChild(st);
-    }
-    if (run.channels_html) {
-      var ch = el("section", { class: "card" }, [el("h3", { text: I.channels_week })]);
-      setHtml(ch.appendChild(el("div", {})), run.channels_html);
-      root.appendChild(ch);
-    }
-    if (run.metrics_html) {
-      var mt = el("section", { class: "card" }, [el("h3", { text: I.metrics })]);
-      setHtml(mt.appendChild(el("div", {})), run.metrics_html);
-      root.appendChild(mt);
-    }
-    root.appendChild(el("h2", { text: I.week_strip }));
-    var wrap = el("div", { class: "table-wrap" });
-    var table = el("table", {});
-    table.appendChild(el("thead", {}, [el("tr", {}, [
-      el("th", { text: I.day }),
-      el("th", { text: I.opp_items }),
-      el("th", { text: I.assets + " / " + I.posts }),
-      el("th", { text: I.check })
-    ])]));
-    var tb = el("tbody", {});
-    (run.days || []).forEach(function (d) {
-      var items = (d.items || []).map(function (it) {
-        return (it.event_name || "") + (it.max_hits != null ? " ×" + it.max_hits : "");
-      }).join("； ") || "—";
-      var extras = [].concat(d.assets || [], d.posts || []).join(", ") || "—";
-      var tr = el("tr", {});
-      if (d.date === state.date) tr.style.background = "var(--sage-soft)";
-      tr.appendChild(el("td", { text: (d.day || "") + " " + (d.date || "") }));
-      tr.appendChild(el("td", { text: items }));
-      tr.appendChild(el("td", { class: "mono", text: extras }));
-      tr.appendChild(el("td", { html: inlineMd(d.check || "") }));
-      tb.appendChild(tr);
-    });
-    table.appendChild(tb);
-    wrap.appendChild(table);
-    root.appendChild(wrap);
-    if ((DATA.channels_overview || []).length) {
-      root.appendChild(el("h2", { text: I.channels_map }));
-      var t2 = el("table", {});
-      t2.appendChild(el("thead", {}, [el("tr", {}, [
-        el("th", { text: I.channel }),
-        el("th", { text: I.status }),
-        el("th", { text: I.theme })
-      ])]));
-      var tb2 = el("tbody", {});
-      DATA.channels_overview.forEach(function (c) {
-        tb2.appendChild(el("tr", {}, [
-          el("td", { text: c.name }),
-          el("td", {}, [badge({ label: c.status, kind: channelKind(c.status) })]),
-          el("td", { text: c.play || "" })
-        ]));
-      });
-      t2.appendChild(tb2);
-      root.appendChild(el("div", { class: "table-wrap" }, [t2]));
-    }
-  }
-
-  function renderOpps() {
-    var root = $("panel-opps");
-    root.innerHTML = "";
-    var run = currentRun();
-    root.appendChild(el("h2", { text: I.themes }));
-    root.appendChild(el("p", { class: "muted", text: I.themes_help }));
-    var themes = (run && run.themes) || [];
-    var rules = (run && run.rules) || [];
-    if (!themes.length && !rules.length) root.appendChild(el("p", { class: "note", text: I.empty_section }));
-    var grid = el("div", { class: "grid cols-2" });
-    themes.forEach(function (t) {
-      var card = el("article", { class: "card" });
-      card.appendChild(el("div", { class: "kicker", text: I.themes }));
-      if (t.html) setHtml(card.appendChild(el("div", {})), t.html);
-      else card.appendChild(el("h3", { text: t.name || "" }));
-      grid.appendChild(card);
-    });
-    rules.forEach(function (r) {
-      var card = el("article", { class: "card" });
-      card.appendChild(el("div", { class: "kicker", text: I.channel + " · " + (r.channel || "") }));
-      card.appendChild(el("h3", { class: "mono", text: r.event_name }));
-      if (r.description) card.appendChild(prose("p", "", r.description));
-      var meta = [];
-      if (r.score != null) meta.push(I.score + " " + r.score);
-      if (r.mode) meta.push(r.mode);
-      if (r.limit_num != null) meta.push(I.limit + " " + r.limit_num);
-      if (meta.length) card.appendChild(el("p", { class: "muted", text: meta.join(" · ") }));
-      grid.appendChild(card);
-    });
-    root.appendChild(grid);
-    if (run) {
-      root.appendChild(el("h2", { text: I.real + " · " + state.date }));
-      root.appendChild(el("p", { class: "muted", text: I.real_help + " " + I.rules_note }));
-      var realLogs = logsOn(run, state.date).filter(function (e) { return e.event_name || e.post_id || e.asset_id; });
-      if (!realLogs.length) root.appendChild(el("p", { class: "note", text: I.real_none }));
-      realLogs.forEach(function (e) {
-        var card = el("article", { class: "card" });
-        var name = e.event_name || e.post_id || e.asset_id;
-        var title = el("p", {});
-        title.appendChild(el("strong", { class: "mono", text: name }));
-        title.appendChild(document.createTextNode("  "));
-        title.appendChild(badge(statusInfo(e.status)));
-        card.appendChild(title);
-        if (e.reason) card.appendChild(prose("p", "", e.reason));
-        if (e.action) card.appendChild(prose("p", "", e.action));
-        if (e.source_url) card.appendChild(el("p", {}, [extLink(e.source_url, I.open_source)]));
-        root.appendChild(card);
-      });
-    }
-  }
-
-  function relatedForPost(run, post) {
-    var bits = [];
-    if (post.day) bits.push(I.day + " " + post.day);
-    if (post.date) bits.push(post.date);
-    if (post.theme) bits.push(I.theme + " " + post.theme);
-    (post.material_assets || []).forEach(function (id) { bits.push(id); });
-    var match = ruleByName(run, post.theme);
-    if (match) bits.push(I.related + " " + match.event_name);
-    return bits.join(" · ");
-  }
-
-  function renderDrafts() {
-    var root = $("panel-drafts");
-    root.innerHTML = "";
-    var run = currentRun();
-    if (!run) { root.appendChild(el("p", { class: "note", text: I.no_runs })); return; }
-    root.appendChild(el("h2", { text: I.posts }));
-    if (!(run.posts || []).length) root.appendChild(el("p", { class: "note", text: I.no_posts }));
-    (run.posts || []).forEach(function (p) {
-      var card = el("article", { class: "card" });
-      var stLog = itemStatus(run, p.date || state.date, "post", p.post_id);
-      var st = stLog.kind === "unrecorded" ? statusInfo(p.status) : stLog;
-      var title = el("p", {});
-      title.appendChild(el("strong", { class: "mono", text: p.post_id }));
-      title.appendChild(document.createTextNode("  "));
-      title.appendChild(badge(st));
-      card.appendChild(title);
-      var rel = relatedForPost(run, p);
-      if (rel) card.appendChild(el("p", { class: "muted", text: rel }));
-      if (p.channel || p.format) card.appendChild(el("p", { class: "muted", text: [p.channel, p.format, p.window].filter(Boolean).join(" · ") }));
-      if (p.hook) card.appendChild(prose("p", "", p.hook));
-      if (p.cta) card.appendChild(prose("p", "muted", p.cta));
-      if (p.materials) card.appendChild(prose("p", "muted", p.materials));
-      if (p.draft) {
-        card.appendChild(el("div", { class: "draft", text: p.draft }));
-        var area = el("textarea", { class: "copy-fallback", readonly: "readonly" });
-        var btn = el("button", { class: "copy-btn", type: "button", text: I.copy });
-        btn.addEventListener("click", function () { copyText(p.draft, btn, area); });
-        card.appendChild(el("div", { class: "copy-row" }, [btn]));
-        card.appendChild(area);
-      } else {
-        card.appendChild(el("p", { class: "muted", text: I.draft_empty }));
-      }
-      root.appendChild(card);
-    });
-    root.appendChild(el("h2", { text: I.assets }));
-    if (!(run.assets || []).length) root.appendChild(el("p", { class: "note", text: I.no_assets }));
-    (run.assets || []).forEach(function (a) {
-      var card = el("article", { class: "card" });
-      card.appendChild(el("p", {}, [el("strong", { class: "mono", text: a.asset_id })]));
-      if (a.day) card.appendChild(el("p", { class: "muted", text: a.day }));
-      if (a.what) card.appendChild(prose("p", "", a.what));
-      if (a.channel || a.where) card.appendChild(el("p", { class: "muted", text: [a.channel, a.where].filter(Boolean).join(" · ") }));
-      root.appendChild(card);
-    });
-  }
-
-  function renderPlaybook() {
-    var root = $("panel-playbook");
-    root.innerHTML = "";
-    var run = currentRun();
-    if (!run || !run.playbook_html) {
-      root.appendChild(el("p", { class: "note", text: I.empty_section }));
-      return;
-    }
-    var art = el("article", { class: "playbook-body card" });
-    setHtml(art, run.playbook_html);
-    root.appendChild(art);
-  }
-
-  function renderBrief() {
-    var root = $("panel-brief");
-    if (!root) return;
-    root.innerHTML = "";
-    var brief = DATA.brief || {};
-    if (!(brief.sections || []).length && !brief.lede_html) {
-      root.appendChild(el("p", { class: "note", text: I.no_brief }));
-      return;
-    }
-    if (brief.lede_html) {
-      var lede = el("div", { class: "card brief-section" });
-      setHtml(lede, brief.lede_html);
-      root.appendChild(lede);
-    }
-    (brief.sections || []).forEach(function (sec) {
-      var card = el("section", { class: "card brief-section" + (sec.kind === "confirm" ? " confirm-card" : "") });
-      card.appendChild(el("h2", { text: sec.title || "" }));
-      if (sec.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), sec.html);
-      root.appendChild(card);
-    });
-  }
-
-  function renderOverviewTable() {
-    var rows = DATA.channels_overview || [];
-    if (!rows.length) return null;
-    var t = el("table", {});
-    t.appendChild(el("thead", {}, [el("tr", {}, [
-      el("th", { text: I.channel }),
-      el("th", { text: I.status }),
-      el("th", { text: I.theme })
-    ])]));
-    var tb = el("tbody", {});
-    rows.forEach(function (c) {
-      tb.appendChild(el("tr", {}, [
-        el("td", { text: c.name }),
-        el("td", {}, [channelBadge(c.status)]),
-        el("td", { text: c.play || "" })
-      ]));
-    });
-    t.appendChild(tb);
-    return el("div", { class: "table-wrap" }, [t]);
-  }
-
-  function renderChannels() {
-    var root = $("panel-channels");
-    if (!root) return;
-    root.innerHTML = "";
-    var channels = DATA.channels || [];
-    if (!channels.length && !(DATA.channels_overview || []).length) {
-      root.appendChild(el("p", { class: "note", text: I.no_channels }));
-      return;
-    }
-    root.appendChild(el("p", { class: "note", text: I.channels_note }));
-    (DATA.channel_notes || []).forEach(function (note) {
-      var card = el("section", { class: "card brief-section" });
-      if (note.title) card.appendChild(el("h3", { text: note.title }));
-      if (note.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), note.html);
-      root.appendChild(card);
-    });
-    var overview = renderOverviewTable();
-    if (overview) {
-      root.appendChild(el("h2", { text: I.channels_map }));
-      root.appendChild(overview);
-    }
-    if (!channels.length) return;
-    root.appendChild(el("h2", { text: I.channel_toc }));
-    var toc = el("div", { class: "channel-toc" });
-    channels.forEach(function (c) {
-      var a = el("a", { class: "toc-chip", href: "#channel-" + c.id });
-      a.appendChild(document.createTextNode(c.name + " "));
-      a.appendChild(channelBadge(c.status));
-      a.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        var target = $("channel-" + c.id);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      toc.appendChild(a);
-    });
-    root.appendChild(toc);
-    channels.forEach(function (c) {
-      var card = el("article", { class: "card channel-card", id: "channel-" + c.id });
-      var head = el("h3", {});
-      head.appendChild(el("span", { text: c.name }));
-      head.appendChild(document.createTextNode(" "));
-      head.appendChild(channelBadge(c.status));
-      card.appendChild(head);
-      if (c.why_html || c.why) {
-        var why = el("p", {});
-        why.appendChild(el("strong", { text: I.why + sep() }));
-        if (c.why_html) setHtml(why.appendChild(el("span", {})), c.why_html);
-        else why.appendChild(el("span", { html: inlineMd(c.why) }));
-        card.appendChild(why);
-      }
-      if (c.intro_html) setHtml(card.appendChild(el("div", { class: "brief-body" })), c.intro_html);
-      (c.sections || []).forEach(function (sec) {
-        if (sec.title) card.appendChild(el("h4", { class: "subhead", text: sec.title }));
-        if (sec.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), sec.html);
-      });
-      root.appendChild(card);
-    });
-  }
-
-  function renderConfirm() {
-    var root = $("panel-confirm");
-    if (!root) return;
-    root.innerHTML = "";
-    root.appendChild(el("p", { class: "note", text: I.confirm_note }));
-    var pending = (DATA.channels || []).filter(function (c) { return channelKind(c.status) === "pending"; });
-    if (pending.length) {
-      root.appendChild(el("h2", { text: I.pending_channels }));
-      var list = el("div", {});
-      pending.forEach(function (c) {
-        var card = el("article", { class: "card confirm-card" });
-        var head = el("h3", {});
-        head.appendChild(el("span", { text: c.name }));
-        head.appendChild(document.createTextNode(" "));
-        head.appendChild(channelBadge(c.status));
-        card.appendChild(head);
-        if (c.why_html || c.why) {
-          var why = el("p", {});
-          why.appendChild(el("strong", { text: I.why + sep() }));
-          if (c.why_html) setHtml(why.appendChild(el("span", {})), c.why_html);
-          else why.appendChild(el("span", { html: inlineMd(c.why) }));
-          card.appendChild(why);
-        }
-        var jump = el("p", {});
-        var a = el("a", { href: "#channel-" + c.id, text: I.jump });
-        a.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          state.tab = "channels";
-          render();
-          var target = $("channel-" + c.id);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-        jump.appendChild(a);
-        card.appendChild(jump);
-        list.appendChild(card);
-      });
-      root.appendChild(list);
-    }
-    var confirm = DATA.brief && DATA.brief.confirm;
-    if (confirm) {
-      var card = el("section", { class: "card confirm-card" });
-      card.appendChild(el("h2", { text: confirm.title || I.brief_confirm }));
-      if (confirm.html) setHtml(card.appendChild(el("div", { class: "brief-body" })), confirm.html);
-      root.appendChild(card);
-    }
-    if (!pending.length && !confirm) {
-      root.appendChild(el("p", { class: "muted", text: I.empty_section }));
-    }
-  }
-
-  function renderFooter() {
-    var run = currentRun();
-    var ul = $("source-list");
-    ul.innerHTML = "";
-    function add(label, href) {
-      if (!href) return;
-      var li = el("li", {});
-      li.appendChild(el("span", { text: label + sep() }));
-      li.appendChild(extLink(href, href));
-      ul.appendChild(li);
-    }
-    add(I.source_brief, DATA.brief_rel);
-    add(I.source_map, DATA.map_rel);
-    if (run) {
-      add(I.source_playbook, run.playbook_rel);
-      add(I.source_plan, run.plan_rel);
-    }
-    var daily = DATA.dailies[state.date];
-    if (daily && daily.rel) add(I.source_daily, daily.rel);
-  }
-
-  function applyTabVisibility() {
-    var vis = visibleTabs();
-    ALL_TABS.forEach(function (id) {
-      var btn = $("tab-" + id);
-      if (btn) btn.style.display = vis.indexOf(id) >= 0 ? "" : "none";
-    });
-    if (vis.indexOf(state.tab) < 0) state.tab = DATA.default_tab || vis[0] || "brief";
-  }
-
-  function showTab() {
-    applyTabVisibility();
-    ALL_TABS.forEach(function (id) {
-      var btn = $("tab-" + id);
-      var panel = $("panel-" + id);
-      if (btn) btn.className = (state.tab === id) ? "on" : "";
-      if (panel) panel.className = "panel" + (state.tab === id ? " on" : "");
-    });
-  }
-
-  function render() {
-    if (!currentRun() && DATA.runs.length) state.run = DATA.runs[DATA.runs.length - 1].id;
-    renderChrome();
-    renderToday();
-    renderWeek();
-    renderOpps();
-    renderDrafts();
-    renderPlaybook();
-    renderBrief();
-    renderChannels();
-    renderConfirm();
-    renderFooter();
-    showTab();
-    writeHash();
-  }
-
-  parseHash();
-  $("week-select").addEventListener("change", function () {
-    state.run = this.value;
-    var run = currentRun();
-    var dates = runDates(run);
-    if (dates.indexOf(DATA.today) >= 0) state.date = DATA.today;
-    else if (dates.length) {
-      var inWeek = (run.daily_dates || []).filter(function (d) { return dates.indexOf(d) >= 0; });
-      state.date = inWeek.length ? inWeek[inWeek.length - 1] : dates[0];
-    }
-    render();
-  });
-  ALL_TABS.forEach(function (id) {
-    var btn = $("tab-" + id);
-    if (btn) btn.addEventListener("click", function () { state.tab = id; render(); });
-  });
-  window.addEventListener("hashchange", function () { parseHash(); render(); });
-  render();
+  };
 })();
 
-</script>
+  </script>
 </body>
 </html>
