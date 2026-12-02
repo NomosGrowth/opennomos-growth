@@ -10,35 +10,35 @@ OpenNomos 官方**增长 Skills**：一套有证据支撑的增长 Playbook 方�
 
 | 路径 | 作用 |
 | --- | --- |
-| `skills/playbook/` | Playbook 方法 Skill（`opennomos-playbook`）。`SKILL.md` 是主流程和质量标准，`references/` 是按需读取的详细方法：工具与证据规则、项目简报、判断视角、渠道扫描、各渠道知识、输出文件的模板（brief、渠道地图、每周 Playbook、计划 JSON）、规则 JSON，以及主动发布（账号盘点、内容日历、发布效果） |
+| `skills/opennomos-playbook/` | Playbook 方法 Skill（`opennomos-playbook`）。`SKILL.md` 是主流程和质量标准；`references/` 是按需读取的详细方法；`scripts/` 是零依赖的 Stage B 本地 HTML 预览工作台生成器 |
 | `skills/opennomos/` | 接入 Skill（`opennomos`）：配置 MCP（支持 `OPENNOMOS_API_KEY` 直连或 OAuth 登录）、验证连接、工具和项目记忆怎么用 |
-| `projects/` | 每个产品一个目录：根目录放 `brief.md`（项目背景）和 `channel-map.md`（渠道地图），`runs/<日期>/` 放每周的 Playbook 和计划 JSON，`daily/<日期>.md` 记当天执行了什么。`projects/opennomos/` 是我们自己的真实记录 |
-| `examples/` | 按 `projects/<产品>/` 结构的示例项目：brief、渠道地图、一周的运行和每日记录（示意数据） |
+| `projects/` | 本地运行 Skill 时生成的工作目录（默认已被 `.gitignore` 忽略）：每个产品一个目录，包含 `brief.md`、`channel-map.md`、周度 `runs/<日期>/`、`daily/<日期>.md` 与 `preview/index.html` |
+| `examples/` | 按 `projects/<产品>/` 结构的示例项目：brief、渠道地图、一周的运行、每日记录与生成的预览页（示意数据） |
 | `docs/` | [安装](docs/installation.md)、[规则结构](docs/rule-schema.md)、[服务边界](docs/service-boundaries.md) |
 
-## 从 clone 到第一份 Playbook
+## 快速开始：从安装到第一份 Playbook
 
-**1. 克隆仓库**
+**1. 安装 Skill**
+
+最快方式（一键安装 `opennomos-playbook` 和 `opennomos`）：
+
+```bash
+npx skills add NomosGrowth/opennomos-growth
+```
+
+或者克隆仓库后，在仓库目录打开 Codex / Claude Code 让 Agent 安装：
 
 ```bash
 git clone https://github.com/NomosGrowth/opennomos-growth
 cd opennomos-growth
+codex      # 或 claude
 ```
-
-**2. 在这个目录里打开 Codex 或 Claude Code**
-
-```bash
-codex      # 或
-claude
-```
-
-**3. 让 Agent 安装 Skill**
 
 > 帮我把这个仓库里 skills/ 下的 Skill 都装上
 
-Agent 会把 `skills/playbook`（连同 `references/`）和 `skills/opennomos` 装到它自己的 Skill 目录，之后新会话也能用。
+Agent 会把 `skills/opennomos-playbook`（连同 `references/` 和 `scripts/`）以及 `skills/opennomos` 装到它自己的 Skill 目录，之后新会话也能用。生成可选的本地 HTML 预览页需要 **Python 3.10+**。
 
-**4.（建议）让 Agent 接入 OpenNomos**
+**2.（建议）让 Agent 接入 OpenNomos**
 
 这一步不是必须的。没有 MCP，Playbook 也可以用公开来源跑完。接上之后，关键词量、AI 回答检查、案例库和部分竞品信号会更完整。
 
@@ -54,11 +54,11 @@ Agent 按 `skills/opennomos` 执行，支持**直接提供 `OPENNOMOS_API_KEY`�
   - Codex：`codex mcp add opennomos --url https://mcp.opennomos.com/mcp`，再 `codex mcp login opennomos`
   - Claude Code：`claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp`，然后在 Claude Code 里输入 `/mcp`，选 OpenNomos 认证
 
-**5. 如果已经接入，Agent 做一次真实调用验证**
+**3. 如果已经接入，Agent 做一次真实调用验证**
 
 Agent 会调用一次 `discover_tools`（或 `list_case_tags`）。调用成功才算接通；如果宿主需要重启才能看到新工具，Agent 会告诉你。
 
-**6. 开始写 Playbook**
+**4. 开始写 Playbook**
 
 > 给 <你的产品名或网址> 做一份增长 Playbook
 
@@ -78,7 +78,7 @@ Agent 会调用一次 `discover_tools`（或 `list_case_tags`）。调用成功�
 - `<产品>-growth-playbook-YYYY-MM-DD.md`：本周的一页纸。当前阶段和卡点、本周渠道（链接到地图）、本周机会、目标与计量、**规则 JSON**（[规则结构](docs/rule-schema.md)）、**D1–D7 计划表**、**内容日历**（自己的账号发什么、什么时候发、要准备哪些素材）、一次性资产、各渠道本周要点、需要你确认的事项。
 - `<产品>-growth-plan-YYYY-MM-DD.json`：同一套规则和 D1–D7 计划的结构化版本，加上状态快照 `snapshot`、自有发布的 `content_calendar`、一次性资产 `assets`，和起初为空的执行记录 `log`（[格式](docs/rule-schema.md)）。
 
-第二段写完后，还会生成一份只读工作台 `projects/<产品>/preview/index.html`。用浏览器打开可看产品档案、渠道、机会和执行计划。第一阶段结束不生成预览页。Markdown 和计划 JSON 仍是真源。重新生成：`python3 scripts/render_preview.py projects/<产品>`。
+第二段写完后，还会生成一份只读工作台 `projects/<产品>/preview/index.html`（需要 Python 3.10+）。用浏览器打开可看产品档案、渠道、机会和执行计划。第一阶段结束不生成预览页。Markdown 和计划 JSON 仍是真源。重新生成：`python3 skills/opennomos-playbook/scripts/render_preview.py projects/<产品>`（全局安装时使用 `<已安装 Skill 目录>/scripts/render_preview.py`；在仓库根目录仍支持 `scripts/render_preview.py`）。
 
 完整示例项目见 [examples/](examples/)。
 

@@ -15,4 +15,4 @@ jobs:
       - name: Validate Skill structure and links
         run: python3 scripts/validate_repo.py
       - name: Preview generator self-check
-        run: python3 scripts/render_preview.py --check examples/projects/northstar-notes
+        run: python3 skills/opennomos-playbook/scripts/render_preview.py --check examples/projects/northstar-notes

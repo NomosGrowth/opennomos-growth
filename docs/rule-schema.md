@@ -14,9 +14,9 @@ tied together by `event_name`, own posts by `post_id`, and assets by `asset_id`:
 | `log` | What was actually handled each day, and what came of it | the agent, one entry each time the user reports one |
 
 The weekly playbook shows the same `rules` array and the same D1–D7 plan as a table,
-and the same `content_calendar` as its 内容日历 table.
+and the same `content_calendar` as its content calendar table.
 Rules, plan items, posts and assets carry a `channel` that matches a section in
-`projects/<product>/channel-map.md`; only channels marked 做 there are used.
+`projects/<product>/channel-map.md`; only channels marked `do` (or `做` in Chinese) there are used.
 Example: [northstar-notes-growth-plan-2026-11-09.json](../examples/projects/northstar-notes/runs/2026-11-09/northstar-notes-growth-plan-2026-11-09.json).
 
 ## Rules
@@ -26,7 +26,7 @@ Rules match the opportunity event shape used by OpenNomos:
 ```json
 {
   "event_name": "incumbent_switch_thread",
-  "channel": "社区",
+  "channel": "Community",
   "action_category": "opportunity",
   "description": "A post from the last 7 days where a remote product team wants to leave a named AI note-taker; author still replying; skip vendor self-promotion",
   "score": 4,
@@ -41,7 +41,7 @@ metric; activation, retention and paid numbers are reported separately. A one-of
 action (submitting to one directory) is an asset, not a rule.
 
 - `event_name`: snake_case identifier
-- `channel`: the channel's name as written in `channel-map.md` (a 做 channel)
+- `channel`: the channel's name as written in `channel-map.md` (a `do` channel)
 - `action_category`: always `opportunity`
 - `description`: what counts as one hit: who, where, how recent, what disqualifies it
 - `score`: points per hit, set by how close this kind of hit is to the growth goal; not all the same
@@ -56,7 +56,7 @@ exceeding it is fine. No minute or hour accounting.
 
 ```json
 { "day": "D1", "date": "2026-11-09",
-  "items": [ { "event_name": "incumbent_switch_thread", "channel": "社区", "max_hits": 2,
+  "items": [ { "event_name": "incumbent_switch_thread", "channel": "Community", "max_hits": 2,
                "where": "r/ProductManagement", "how": "reply with a concrete answer" } ],
   "assets": [], "posts": ["x_build_log_d1"],
   "prep": "Comparison page template",
@@ -66,19 +66,19 @@ exceeding it is fine. No minute or hour accounting.
 ## Content calendar
 
 One object per own post. Full guidance is in the Skill's
-[owned-publishing reference](../skills/playbook/references/owned-publishing.md).
+[owned-publishing reference](../skills/opennomos-playbook/references/owned-publishing.md).
 
 ```json
 { "post_id": "x_build_log_d1", "channel": "X", "day": "D1", "date": "2026-11-09",
-  "window": "09:00–11:00 PT（待验证）", "format": "thread + screenshot",
+  "window": "09:00–11:00 PT (unverified)", "format": "thread + screenshot",
   "theme": "week_one_numbers", "hook": "…", "cta": "https://…?utm_campaign=…",
   "materials": ["signup chart screenshot"], "material_assets": [], "draft": "…",
   "status": "planned" }
 ```
 
 - `post_id`: snake_case, unique in the week; listed in that day's `posts` in `plan`
-- `channel`: the channel's name in `channel-map.md` (a 做 channel)
-- `window`: posting window; labelled 待验证 until the account's own results confirm it
+- `channel`: the channel's name in `channel-map.md` (a `do` channel)
+- `window`: posting window; labelled `unverified` (or `待验证` in Chinese) until the account's own results confirm it
 - `materials`: what has to be made for the post; `material_assets` names `asset_id`s due on or before `day`
 - `status`: `planned` when written; what happened goes in `log`
 

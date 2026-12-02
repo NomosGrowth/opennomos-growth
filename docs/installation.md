@@ -1,28 +1,33 @@
 # Installation
 
-## 1. Clone
+## 1. Install the Skills
+
+**Option A — One-command install (recommended)**
+
+```bash
+npx skills add NomosGrowth/opennomos-growth
+```
+
+**Option B — Clone and install with your agent**
 
 ```bash
 git clone https://github.com/NomosGrowth/opennomos-growth
 cd opennomos-growth
 ```
 
-## 2. Install the Skills with your agent
-
 Open Codex or Claude Code in the repo directory and say:
 
 > Install all the Skills under skills/ in this repo for me.
 > （帮我把这个仓库里 skills/ 下的 Skill 都装上）
 
-Each Skill is a folder. Install the whole folder: `skills/playbook` must keep its
-`references/` directory next to `SKILL.md`.
+Each Skill is a folder. Install the whole folder: `skills/opennomos-playbook` must keep both its `references/` and `scripts/` directories next to `SKILL.md`. Generating the optional Stage B HTML workbench preview requires **Python 3.10+**.
 
 | Skill folder | Skill name | Purpose |
 | --- | --- | --- |
-| `skills/playbook` | `opennomos-playbook` | Growth Playbook method |
+| `skills/opennomos-playbook` | `opennomos-playbook` | Growth Playbook method and Stage B preview renderer |
 | `skills/opennomos` | `opennomos` | Connect, verify and use OpenNomos |
 
-## 3. Connect OpenNomos (recommended)
+## 2. Connect OpenNomos (recommended)
 
 This is optional. The Playbook method can run on public sources without MCP.
 Connecting it makes the research fuller. If you skip this step, still write the
@@ -62,13 +67,13 @@ Endpoints:
 - REST: `https://service.opennomos.com`
 - Console & API keys: `https://tools.opennomos.com/console` (`/console/keys`)
 
-## 4. Verify once
+## 3. Verify once
 
 The agent calls one real tool (`discover_tools`, or `list_case_tags`). Only a successful
 call counts. If it fails, the Playbook Skill cannot use hosted data yet; the agent should
 say which step is missing.
 
-## 5. First Playbook
+## 4. First Playbook
 
 > Use OpenNomos to write a growth Playbook for <product name or URL>.
 > （用 OpenNomos 给 <产品> 做一份增长 Playbook）
@@ -78,9 +83,8 @@ first. The Skill then works in two stages:
 
 1. **Map.** It writes `projects/<product>/brief.md` (complete project background) and
    `projects/<product>/channel-map.md` (look at every channel; write only those that
-   fit, each with enough to confirm and a status), then stops and asks you which channels to do (做),
-   skip (不做) or leave for later (以后再说).
-2. **Week.** From the 做 channels it writes `projects/<product>/runs/YYYY-MM-DD/`
+   fit, each with enough to confirm and a status), then stops and asks you which channels to mark `do`, `don't`, or `later` (in Chinese: `做` / `不做` / `以后再说`).
+2. **Week.** From the `do` channels it writes `projects/<product>/runs/YYYY-MM-DD/`
    (a second run that day goes in `YYYY-MM-DD-b/`):
    - `<product>-growth-playbook-YYYY-MM-DD.md` — the week: stage, channels in play,
      opportunities, rule set JSON (see [rule-schema.md](rule-schema.md)), D1–D7 plan,

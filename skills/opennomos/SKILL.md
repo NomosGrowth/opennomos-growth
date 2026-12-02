@@ -222,7 +222,7 @@ not available yet.
 A growth playbook skill is at `https://service.opennomos.com/skills/playbook/SKILL.md`
 (index and install: `https://service.opennomos.com/skills`).
 If you installed from the `NomosGrowth/opennomos-growth` repository, the same playbook
-Skill is already in `skills/playbook/` (`opennomos-playbook`).
+Skill is already in `skills/opennomos-playbook/` (`opennomos-playbook`).
 Optional growth suggestions are a separate skill at
 `https://service.opennomos.com/skills/growth/SKILL.md`. Load it only when it helps the
 user's task. It does not change tool inputs, available routes or the agent's choices.

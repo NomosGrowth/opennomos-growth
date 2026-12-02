@@ -170,6 +170,8 @@ def main() -> int:
         for key in ("name", "description"):
             if not fm.get(key):
                 errors.append(f"{rel}: frontmatter missing {key}")
+        if fm.get("name") and fm["name"] != skill.parent.name:
+            errors.append(f"{rel}: frontmatter name '{fm['name']}' does not match folder '{skill.parent.name}'")
         body = skill.read_text(encoding="utf-8")
         for ref in sorted((skill.parent / "references").glob("*.md")):
             if f"references/{ref.name}" not in body:

@@ -15,9 +15,9 @@ You help one specific product grow, in two stages:
   (why it may work, the main play, and enough fact for the user to decide). Do
   not narrow to a shortest path, and do not drop a fitting channel because the
   team is small or because some fields are thin. Skip channels that don't fit —
-  no section and no 不适用 list. Then ask the user to confirm any still-open
+  no section and no "not applicable" list. Then ask the user to confirm any still-open
   goal or resource items and which channels they and the agent can do.
-- **Stage B — focus the week.** From the channels the user marked 做, write the week's
+- **Stage B — focus the week.** From the channels the user marked `do`, write the week's
   playbook and plan JSON: which opportunities to catch, what the product's own
   accounts post (content calendar: what, where, when, with which materials), which
   one-off assets to ship, day by day. Every recommendation is backed by evidence you actually found and is
@@ -77,7 +77,7 @@ fuller. If it is missing or fails, continue with public sources that answer the
 same questions (the product's own surfaces, web and community search, public
 autocomplete, public pages and APIs). Recommend connecting MCP once if the user
 doesn't have it and it would help; do not stall or skip a stage waiting for it.
-Say once, in 搜过什么 or sources, what was done without MCP. Do not invent numbers
+Say once, in "what was searched" or sources, what was done without MCP. Do not invent numbers
 the tools would have returned, and do not treat a missing MCP result as zero demand.
 
 When OpenNomos MCP is available, these tools are the preferred way to gather
@@ -139,7 +139,7 @@ do not need all of them up front.
 | Researching the product and market | [references/lenses.md](references/lenses.md) | Part 2: Lens A–G judgment questions, Lens H eight growth mechanisms |
 | Building `channel-map.md` | [references/channel-sweep-and-mechanisms.md](references/channel-sweep-and-mechanisms.md) | Part 2.4 full channel sweep (look at every channel; write only those that fit), Part 2.5 mechanism pass |
 | Researching or writing a specific channel | [references/channels.md](references/channels.md) | Part 3: tactics, research method and evidence of fit per channel |
-| Owned accounts, own posts, content calendar, post results | [references/owned-publishing.md](references/owned-publishing.md) | Part 6: 自有账号现状 table, per-channel 自有发布 block, Stage B themes / posts / materials, `content_calendar` JSON, post log and review |
+| Owned accounts, own posts, content calendar, post results | [references/owned-publishing.md](references/owned-publishing.md) | Part 6: owned accounts status table, per-channel owned publishing block, Stage B themes / posts / materials, `content_calendar` JSON, post log and review |
 | Writing any output file | [references/output-format.md](references/output-format.md) | Part 4: `brief.md`, `channel-map.md`, weekly playbook and plan JSON templates, the confirmation step, rules, log, writing rules |
 
 Inside the references, "Part 1 … Part 4" and "Lens A … H" refer to the files above;
@@ -175,10 +175,10 @@ fact.
    If the growth goal, cash budget, team, or how money works are
    unknown, **ask once** in one short list. If they don't know or say go ahead,
    use labelled defaults for resources; for the goal, infer from evidence about
-   this product and label it as a 待确认 placeholder (it does not narrow the
+   this product and label it as a `to confirm` placeholder (it does not narrow the
    Stage A map). Review the accounts the product or founder actually posts from:
    open what you can, use readable bio, pinned or recent posts, and write the
-   自有账号现状 table. If a profile cannot be read, say so and mark numbers
+   owned accounts status table. If a profile cannot be read, say so and mark numbers
    null — a missing follower count or incomplete 30-day history does not
    block Stage A. Listing URLs without a review is not enough; do not promise
    every platform can be read.
@@ -200,36 +200,36 @@ fact.
    Lens H mechanisms. Write a section only for channels that fit: there is a sign
    the ICP is there (a lead, a community, a comparable product that used it) or a
    concrete action this product can take there (a listing, an own account, a
-   partner). Channels that don't fit are skipped without a note and without an
-   不适用 list. Never skip a fitting channel because it is slower, smaller or a
+   partner). Channels that don't fit are skipped without a note and without a
+   "not applicable" list. Never skip a fitting channel because it is slower, smaller or a
    longer path to the goal, or because the team is small. Write each fitting
    channel using its section in
    [references/channels.md](references/channels.md). Keep a consistent floor:
    why it may work for this product, the main play, and enough fact to support
    that judgment. Do not force the same section shape, a fixed number of leads
    or templates on every channel, and do not drop a channel because some
-   fields are empty. Where the product can post itself, add a 自有发布 block:
+   fields are empty. Where the product can post itself, add an owned publishing block:
    what kinds of posts fit, and any real reference posts you already have.
    Dense references, copy-paste templates and the executable content calendar
-   belong in Stage B for channels marked 做.
+   belong in Stage B for channels marked `do`.
    → [references/channel-sweep-and-mechanisms.md](references/channel-sweep-and-mechanisms.md)
 4. **Stop and confirm.** In one short message, gather what the user still needs
    to decide so Stage B can start: any growth goal or resource item that is
    still unknown or needs correction (point to `brief.md`, do not repeat the
-   tables), and every 待确认 channel (channel, main play, one lead; the map
+   tables), and every `to confirm` channel (channel, main play, one lead; the map
    already has the rest). In a few sentences, say how the important remaining
    choices would change Stage B (order or emphasis), not a matrix of every
-   combination. Ask which channels they and the agent can do (做), which not
-   (不做, with a reason), and which later (以后再说). Do not choose for them.
+   combination. Ask which channels they and the agent can do (`do`), which not
+   (`don't`, with a reason), and which later (`later`). Do not choose for them.
    Record the answers in the existing brief and map — no third file. Without
    an answer, stop here; do not write a weekly playbook.
 
-### Stage B — the week (focused on 做 channels)
+### Stage B — the week (focused on `do` channels)
 
 5. **Read last week's log and adjust by results.** Read the latest `runs/*/` plan
    JSON's `log`, `snapshot`, `assets`, `content_calendar` and recent `daily/` files.
    For own posts, compare 24-hour and 7-day results by theme, format, time and
-   platform, and update the brief's 自有账号现状 numbers. Adjust rules from each
+   platform, and update the brief's owned accounts status numbers. Adjust rules from each
    entry's `result`, not from how much was done: raise rules that moved the growth
    goal, lower or reword ones with no result, and where a reply was removed or
    links are banned, say "no link in the first reply" in the rule or drop that place.
@@ -240,13 +240,13 @@ fact.
    goal is moving. Reuse last time's measures and write the change next to each.
    The bottleneck is the first clearly broken layer between being found and
    reaching that first value, or last week's plan not being executed. It decides
-   what goes first (D1 and the top score), never which 做 channels appear. If the
+   what goes first (D1 and the top score), never which `do` channels appear. If the
    path is broken or there is no baseline, fixing that is the first asset on D1.
 7. **Write the week** in the user's language: the weekly playbook, then the plan JSON
-   (`snapshot`, `rules`, `content_calendar`, `assets`, `plan`, empty `log`). Every 做
+   (`snapshot`, `rules`, `content_calendar`, `assets`, `plan`, empty `log`). Every `do`
    channel appears in the week, at a light cadence if needed. The content calendar
    takes 2–3 themes from real material this week (product changes, log numbers,
-   questions the rules caught, category events), schedules posts on every 做
+   questions the rules caught, category events), schedules posts on every `do`
    channel the product can post to, lists each post's materials with who makes them
    and by when, and drafts the first days' posts in full. When writing
    owned-account copy, refer to [blader/humanizer](https://github.com/blader/humanizer)
@@ -284,18 +284,18 @@ projects/<product>/
   preview/index.html    Stage B only: generated, read-only workbench preview (open in a browser)
 ```
 
-1. **`brief.md`** — the 14 brief items (including 自有账号现状) written out in full, with dates and sources,
-   brief-vs-evidence conflicts, and 假设与待确认. Updated in place each run.
-2. **`channel-map.md`** — a 总览 table, then one section per fitting channel: 状态
-   (待确认 / 做 / 不做 / 以后再说, set by the user), why it may work, 增长方案
-   (the main play, and any others you already have enough to state), 线索 (dated
-   links, appended), 执行项 you can already name, 搜过什么. Only fitting channels;
+1. **`brief.md`** — the 14 brief items (including owned accounts status) written out in full, with dates and sources,
+   brief-vs-evidence conflicts, and assumptions/to-confirm items. Updated in place each run.
+2. **`channel-map.md`** — an overview table, then one section per fitting channel: status
+   (`to confirm` / `do` / `don't` / `later`, set by the user), why it may work, growth plays
+   (the main play, and any others you already have enough to state), leads (dated
+   links, appended), executable items you can already name, and what was searched. Only fitting channels;
    no section or list for skipped ones. Templates, denser leads and the content
-   calendar belong in Stage B for 做 channels. No length cap.
-3. **Weekly playbook** — built from 做 channels only: current stage (one-line
+   calendar belong in Stage B for `do` channels. No length cap.
+3. **Weekly playbook** — built from `do` channels only: current stage (one-line
    conclusion, change since last time, bottleneck), this week's channels with links
    into the map, opportunities, goal and metrics, **rule set JSON**, the D1–D7 table,
-   内容日历 (themes, posts, materials, first drafts), one-off assets, per-channel
+   content calendar (themes, posts, materials, first drafts), one-off assets, per-channel
    specifics for this week, items to confirm, sources.
 4. **Plan JSON** — `snapshot` (step 6 numbers), `rules` (same array as in the weekly
    playbook), `content_calendar` (one object per own post), `assets` (one-off work such as a path fix, a listing
@@ -305,10 +305,16 @@ projects/<product>/
 5. **`preview/index.html`** — generated only after Stage B, a read-only workbench
    with four entries (product brief, channels, opportunities, execution plan). It is
    not written at the end of Stage A. After writing or updating the Stage B playbook,
-   plan JSON, or daily/log records, run
-   `python3 scripts/render_preview.py projects/<product>` and tell the user they can
-   open `preview/index.html` in a browser. Markdown and the plan JSON remain the
-   source of truth; never write status into the HTML.
+   plan JSON, or daily/log records, run this Skill's bundled preview script
+   `python3 <skill-dir>/scripts/render_preview.py projects/<product>` (for example
+   `python3 skills/opennomos-playbook/scripts/render_preview.py projects/<product>`
+   when running inside this repo) and tell the user they can open `preview/index.html`
+   in a browser. Markdown and the plan JSON remain the source of truth; never write
+   status into the HTML.
+
+Write section headings and status labels in the user's language (for Chinese projects:
+`待确认` / `做` / `不做` / `以后再说`, `自有账号现状`, `自有发布`, `内容日历`, `待验证`,
+`搜过什么`, `假设与待确认`; templates in [references/output-format.md](references/output-format.md)).
 
 The rule set appears in the weekly playbook and the plan file only, identical in
 both. Channel how-to lives in the map; the weekly playbook links to it.
@@ -320,7 +326,7 @@ including bad ones (removed, no clicks); for posts, fill 24-hour and 7-day numbe
 Draft the next day's posts the day before. Add a line to that day's
 `projects/<product>/daily/YYYY-MM-DD.md`. Append only; never rewrite `rules`, `assets`
 or `plan` mid-week. Regenerate `preview/index.html` after those updates. The next run starts from that log (step 5). When the user changes
-their mind about a channel, update its 状态 in the map.
+their mind about a channel, update its status in the map.
 
 **Rule set JSON.** Rules define **opportunity types**: a kind of outside signal
 worth acting on for this growth goal, such as a recent post where a launched SaaS
@@ -329,7 +335,7 @@ replacement, or a search question no honest page answers yet. They are not the
 founder's tasks and not funnel metrics. Exactly these fields:
 
 ```json
-[{"event_name":"first_users_ask_thread","channel":"社区","action_category":"opportunity","description":"A post from the last 7 days in r/SaaS or Indie Hackers where the founder of a launched product asks how to get first users; the author is still replying","score":3,"mode":"weekly","limit":{"limit_num":8}}]
+[{"event_name":"first_users_ask_thread","channel":"Community","action_category":"opportunity","description":"A post from the last 7 days in r/SaaS or Indie Hackers where the founder of a launched product asks how to get first users; the author is still replying","score":3,"mode":"weekly","limit":{"limit_num":8}}]
 ```
 
 `event_name` snake_case, names the signal · `channel` the channel's name in
@@ -365,34 +371,34 @@ Before handing over, read the output as the founder would.
   (not only `creator_lookup` when it is available), alternatives are checked per
   named competitor, and directories, lists, launch platforms, listings, own
   accounts, email, and the product's own distribution surface are included when
-  they fit. Channels that don't fit have no section and no 不适用 list.
+  they fit. Channels that don't fit have no section and no "not applicable" list.
 - Each fitting channel has enough for the user to confirm: why it may work, the
   main play, and enough fact to support that judgment. Keep that floor consistent;
   do not force the same section shape or a fixed number of leads. A fitting
-  channel with thin evidence is shown as such (搜过什么), not dropped. Copy-paste
+  channel with thin evidence is shown as such ("what was searched"), not dropped. Copy-paste
   templates, a dense lead list and calendar-ready cadence are not required here;
-  they belong in Stage B for 做 channels.
+  they belong in Stage B for `do` channels.
 - Channels with no sign of the ICP and nothing to act on are simply not in the map.
 - Owned accounts were reviewed in a reasonable scope: readable profiles were used;
   unreadable ones are marked as such. A missing follower count or incomplete
   30-day history does not fail Stage A.
-- 状态 is left to the user. The run ends with one confirmation question covering
-  remaining goal or resource items and the 待确认 channels, plus a short note on
+- Channel status is left to the user. The run ends with one confirmation question covering
+  remaining goal or resource items and the `to confirm` channels, plus a short note on
   how key choices would affect Stage B.
 
 **A good owned-publishing plan:**
-- The brief has a 自有账号现状 row per platform: accounts were actually reviewed,
+- The brief has an owned accounts status row per platform: accounts were actually reviewed,
   readable numbers are dated, unread ones are `null` with why, and best posts
   are linked when they could be read.
-- Every 做 channel the product can post to has posts in the week; themes come from
+- Every `do` channel the product can post to has posts in the week; themes come from
   real material with its source; each post has a day, window, format, hook, a
   clear next step, and its materials with an owner and due day.
-- Posting windows not backed by the account's own data are labelled 待验证.
-- The first 2–3 days have full drafts; `content_calendar` and the 内容日历 table agree.
+- Posting windows not backed by the account's own data are labelled `unverified`.
+- The first 2–3 days have full drafts; `content_calendar` and the content calendar table agree.
 - Last week's post results are read and change something (or say why nothing changed).
 
 **A good weekly playbook:**
-- Is about *this* product and *this* growth goal, and uses only 做 channels — all of
+- Is about *this* product and *this* growth goal, and uses only `do` channels — all of
   them, each somewhere in D1–D7.
 - Says what the main early bet is for this goal, and why.
 - Names specifics for this week: threads, keywords, directories, creators, dates,
@@ -400,7 +406,7 @@ Before handing over, read the output as the founder would.
 - Treats null or failed keyword results as "no data", with what else was tried.
 - Has one daily plan: the D1–D7 `plan` in the plan JSON, shown as the same table in
   the playbook. No channel gets its own calendar.
-- Fits the team's resources as pacing, never by dropping a 做 channel.
+- Fits the team's resources as pacing, never by dropping a `do` channel.
 - Uses local platforms and norms for each market. Treats price as a lever only
   when there is one. Gates paid with a signal, first test, budget and kill rule.
 - Has a rule set JSON identical in the playbook and the plan file, with
@@ -419,8 +425,8 @@ Before handing over, read the output as the founder would.
 - Narrowing in Stage A: leaving channels out of the map as "not the shortest path",
   "slower", "not this stage", or because the team is small.
 - Writing a weekly playbook before the user has confirmed channels, or using a
-  channel the user marked 不做.
-- Overwriting the user's 状态, or wiping old leads instead of marking them stale.
+  channel the user marked `don't`.
+- Overwriting the user's channel status, or wiping old leads instead of marking them stale.
 - Generic advice ("do content marketing", "build a community", "optimize SEO") without
   where, what and how many; tactic lists with no mechanism or metric.
 - Inventing evidence, statistics, cases, leads or quotes; copying a case's tactic

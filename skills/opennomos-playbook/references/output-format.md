@@ -44,7 +44,7 @@ projects/<product>/
   link, numbers so far), and anything changed. Handled items also go into the plan
   file's `log`; the daily file does not replace it.
 - Nothing else goes in the project folder: no weekly reviews, reports or scratch files.
-  The one exception is generated `preview/index.html` (from
+  The one exception is generated `preview/index.html` (from this Skill's
   `scripts/render_preview.py`), a read-only workbench written only after Stage B
   (product brief, channels, opportunities, and the execution plan). It is not
   generated at the end of Stage A. If the renderer is called on a Stage A-only
