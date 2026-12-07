@@ -42,7 +42,7 @@ The agent follows [`skills/opennomos/SKILL.md`](../skills/opennomos/SKILL.md). B
 
 **Option A — Direct API key (`OPENNOMOS_API_KEY`, no `login` needed)**
 
-Create a key at `https://tools.opennomos.com/console/keys` and export `OPENNOMOS_API_KEY` in your shell:
+Create a key at `https://opennomos.com/console/keys` and export `OPENNOMOS_API_KEY` in your shell:
 
 - **Codex**:
   `codex mcp add opennomos --url https://mcp.opennomos.com/mcp --bearer-token-env-var OPENNOMOS_API_KEY`
@@ -65,7 +65,7 @@ Endpoints:
 
 - MCP: `https://mcp.opennomos.com/mcp` (Streamable HTTP, `OPENNOMOS_API_KEY` Bearer or OAuth)
 - REST: `https://service.opennomos.com`
-- Console & API keys: `https://tools.opennomos.com/console` (`/console/keys`)
+- Console & API keys: `https://opennomos.com/console` (`/console/keys`)
 
 ## 3. Verify once
 

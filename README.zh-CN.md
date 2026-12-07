@@ -1,6 +1,6 @@
 # OpenNomos Growth Skills
 
-[English](README.md) | 中文 | [在线工作台](https://tools.opennomos.com/zh)
+[English](README.md) | 中文 | [在线工作台](https://opennomos.com/zh)
 
 **OpenNomos** 是一套 AI 驱动的增长运营系统，围绕 **Playbook + Opportunity + Daily Plan + Feedback** 完整闭环构建，帮助独立开发者与小型团队把一个产品网址，转化为有证据支撑的增长策略、真实客户机会、每日可执行计划，并根据实际执行反馈持续迭代。
 
@@ -8,7 +8,7 @@
 
 ## 两种使用方式：开源版 vs 在线版
 
-| 维度 | 开源版（本仓库） | 在线版（[tools.opennomos.com](https://tools.opennomos.com/zh)） |
+| 维度 | 开源版（本仓库） | 在线版（[opennomos.com](https://opennomos.com/zh)） |
 | --- | --- | --- |
 | **使用方式** | 本地安装，接入 Claude Code / Codex / Cursor | 浏览器直接使用，输入产品网址即可启动 |
 | **核心闭环** | 完整两阶段 **Playbook** + 本地日志与静态 HTML 预览 | **Playbook + Opportunity + Daily Plan + Feedback** 全托管闭环 |
@@ -32,7 +32,7 @@
 
 ### 方式一：在线直接使用（零配置）
 
-直接打开 **[tools.opennomos.com](https://tools.opennomos.com/zh)**，登录后输入你的产品网址。系统会自动跑完 Stage A 产品建档与渠道调研，停下来请你确认本阶段要做的渠道，再生成周度 Playbook 与可交互的每日工作台。
+直接打开 **[opennomos.com](https://opennomos.com/zh)**，登录后输入你的产品网址。系统会自动跑完 Stage A 产品建档与渠道调研，停下来请你确认本阶段要做的渠道，再生成周度 Playbook 与可交互的每日工作台。
 
 ### 方式二：在本地 AI 客户端运行开源 Skill
 
@@ -64,7 +64,7 @@ Agent 会把 `skills/opennomos-playbook`（连同 `references/` 和 `scripts/`�
 
 Agent 按 `skills/opennomos` 执行，支持**直接提供 `OPENNOMOS_API_KEY`（免浏览器 `login`）**或 **OAuth 登录**两种方式：
 
-- **直接用 `OPENNOMOS_API_KEY`（免 `login`）**（在 `https://tools.opennomos.com/console/keys` 创建后导出 `OPENNOMOS_API_KEY`）：
+- **直接用 `OPENNOMOS_API_KEY`（免 `login`）**（在 `https://opennomos.com/console/keys` 创建后导出 `OPENNOMOS_API_KEY`）：
   - Codex：`codex mcp add opennomos --url https://mcp.opennomos.com/mcp --bearer-token-env-var OPENNOMOS_API_KEY`
   - Claude Code：`claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp --header "Authorization: Bearer $OPENNOMOS_API_KEY"`
   - 同一个 key 也可以直接调用 REST 接口（`https://service.opennomos.com/v1/tools`）。
@@ -108,7 +108,7 @@ Agent 会调用一次 `discover_tools`（或 `list_case_tags`）。调用成功�
 
 - **人工把关**：OpenNomos 不替你发帖、回复或发消息。
 - **浏览器边界**：`browser_guidance` 只返回指引，且只在你已经在用 OpenNomos `fetch_url`、而该调用读不了页面时才需要；浏览器操作由你的 Agent 用它自己的工具完成。
-- **开源与云端边界**：本仓库不是可自托管的 OpenNomos 云端后端。实时研究工具、案例库检索、项目记忆与在线工作台运行在 [tools.opennomos.com](https://tools.opennomos.com/zh)，详见 [docs/service-boundaries.md](docs/service-boundaries.md)。
+- **开源与云端边界**：本仓库不是可自托管的 OpenNomos 云端后端。实时研究工具、案例库检索、项目记忆与在线工作台运行在 [opennomos.com](https://opennomos.com/zh)，详见 [docs/service-boundaries.md](docs/service-boundaries.md)。
 
 ## 参与贡献
 

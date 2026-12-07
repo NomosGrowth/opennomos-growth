@@ -16,11 +16,11 @@ configuration first; preserve other servers and reuse a working connection.
 
 - MCP server: `https://mcp.opennomos.com/mcp` (Streamable HTTP; OAuth or `OPENNOMOS_API_KEY` Bearer token).
 - REST API: `https://service.opennomos.com`.
-- Console & API keys: `https://tools.opennomos.com/console` (`/console/keys`).
+- Console & API keys: `https://opennomos.com/console` (`/console/keys`).
 
 Two authentication options work on the same MCP endpoint:
 
-1. **API key (`OPENNOMOS_API_KEY`, no browser login):** Create a key at `https://tools.opennomos.com/console/keys` and pass it as a Bearer token. If `OPENNOMOS_API_KEY` is already set in the environment or supplied by the user, wire it directly and skip browser `login`.
+1. **API key (`OPENNOMOS_API_KEY`, no browser login):** Create a key at `https://opennomos.com/console/keys` and pass it as a Bearer token. If `OPENNOMOS_API_KEY` is already set in the environment or supplied by the user, wire it directly and skip browser `login`.
 2. **OAuth (browser login):** Add the URL without a key and sign in once in the browser.
 
 ### Codex
@@ -145,7 +145,7 @@ curl --fail-with-body https://service.opennomos.com/v1/tools \
 
 Call a tool with `POST /v1/tools/<name>` and a JSON body. Keep keys in the host's
 credential store or environment, not in this skill, git history or chat output.
-Create or rotate keys at `https://tools.opennomos.com/console/keys`.
+Create or rotate keys at `https://opennomos.com/console/keys`.
 No separate provider accounts or upstream keys are needed by the agent.
 
 ## Discover and use

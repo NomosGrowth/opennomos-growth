@@ -1,6 +1,6 @@
 # OpenNomos Growth Skills
 
-English | [中文](README.zh-CN.md) | [Online Workbench](https://tools.opennomos.com/en)
+English | [中文](README.zh-CN.md) | [Online Workbench](https://opennomos.com/en)
 
 **OpenNomos** is an AI-driven growth operating system built around a four-step loop — **Playbook + Opportunity + Daily Plan + Feedback** — helping solo builders and small teams turn a product URL into a grounded growth strategy, real buyer conversations, daily execution, and continuous iteration.
 
@@ -8,7 +8,7 @@ This repository contains the official open-source **OpenNomos Skills**: the comp
 
 ## Two ways to run OpenNomos
 
-| | Open Source (this repo) | OpenNomos Cloud ([tools.opennomos.com](https://tools.opennomos.com/en)) |
+| | Open Source (this repo) | OpenNomos Cloud ([opennomos.com](https://opennomos.com/en)) |
 | --- | --- | --- |
 | **How you run it** | Local install in Claude Code, Codex, or Cursor | Directly in the browser — paste a product URL |
 | **Core loop** | **Playbook** (Stage A → Confirm → Stage B) + local log & HTML preview | **Playbook + Opportunity + Daily Plan + Feedback** hosted end to end |
@@ -32,7 +32,7 @@ This repository contains the official open-source **OpenNomos Skills**: the comp
 
 ### Option A — Use online (zero setup)
 
-Open **[tools.opennomos.com](https://tools.opennomos.com/en)**, sign in, and paste your product URL. OpenNomos runs Stage A research, pauses for you to choose which channels to adopt, and generates your weekly Playbook and interactive Daily Workbench.
+Open **[opennomos.com](https://opennomos.com/en)**, sign in, and paste your product URL. OpenNomos runs Stage A research, pauses for you to choose which channels to adopt, and generates your weekly Playbook and interactive Daily Workbench.
 
 ### Option B — Run locally in your AI coding agent
 
@@ -64,7 +64,7 @@ The Playbook can run on public sources without MCP. Connecting MCP gives your ag
 
 The agent follows `skills/opennomos`. You can connect either with **`OPENNOMOS_API_KEY` (no browser login)** or with **OAuth**:
 
-- **With `OPENNOMOS_API_KEY`** (create one at `https://tools.opennomos.com/console/keys`, export `OPENNOMOS_API_KEY`):
+- **With `OPENNOMOS_API_KEY`** (create one at `https://opennomos.com/console/keys`, export `OPENNOMOS_API_KEY`):
   - Codex: `codex mcp add opennomos --url https://mcp.opennomos.com/mcp --bearer-token-env-var OPENNOMOS_API_KEY`
   - Claude Code: `claude mcp add --transport http opennomos https://mcp.opennomos.com/mcp --header "Authorization: Bearer $OPENNOMOS_API_KEY"`
   - The same key also works directly with REST (`https://service.opennomos.com/v1/tools`).
@@ -108,7 +108,7 @@ While you execute through the week, tell the agent what you handled (`"log this 
 
 - **Human-in-the-loop**: OpenNomos never posts, replies, or messages anyone for you.
 - **Browser boundaries**: `browser_guidance` returns guidance only, and only when you are already using OpenNomos `fetch_url` and it cannot read a page; your agent does any browsing with its own tools.
-- **Service boundaries**: This repository is not a self-hosted copy of the OpenNomos cloud backend. Hosted data tools, case retrieval, project memory, and the cloud runtime live on [tools.opennomos.com](https://tools.opennomos.com/en). See [docs/service-boundaries.md](docs/service-boundaries.md).
+- **Service boundaries**: This repository is not a self-hosted copy of the OpenNomos cloud backend. Hosted data tools, case retrieval, project memory, and the cloud runtime live on [opennomos.com](https://opennomos.com/en). See [docs/service-boundaries.md](docs/service-boundaries.md).
 
 ## Contributing
 
