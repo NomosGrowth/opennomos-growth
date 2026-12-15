@@ -97,6 +97,7 @@ evidence. Open the original source behind any promising result before relying on
 | `list_case_tags`, `search_growth_cases`, `get_growth_case` | Growth case library tagged by industry, product_type, geo, channels | Find what lookalike products actually did. `search_growth_cases` filters **by tags only** (industry, product_type, geo, channels) — free-text queries are not supported. Get tag values from `list_case_tags` first; search returns ids and titles, then read full bodies with `get_growth_case` (up to 5 per call). |
 | `memory_add`, `memory_search` | Persistent notes per project | Keep research findings, assumptions and decisions across sessions. |
 | `track`, `log_action`, `get_briefing` | Experiment tracking | Record started experiments and outcomes if the user wants follow-up over time. |
+| `create_sync_token` | Short-lived (10 min) push token for `sync_cloud.py` | Only when the user asks to push local `projects/<product>/` files to the OpenNomos Cloud workbench and has no `OPENNOMOS_API_KEY` set locally. Never upload without explicit user confirmation. |
 
 **Tool rules you must not forget** (full list and fallbacks in
 [references/tools-and-evidence.md](references/tools-and-evidence.md)):
@@ -222,7 +223,10 @@ fact.
    combination. Ask which channels they and the agent can do (`do`), which not
    (`don't`, with a reason), and which later (`later`). Do not choose for them.
    Record the answers in the existing brief and map — no third file. Without
-   an answer, stop here; do not write a weekly playbook.
+   an answer, stop here; do not write a weekly playbook. If OpenNomos MCP is
+   connected (or `OPENNOMOS_API_KEY` is set), add one short optional line asking
+   whether the user wants to sync this project to the OpenNomos Cloud workbench —
+   **never upload local files automatically**.
 
 ### Stage B — the week (focused on `do` channels)
 
@@ -257,7 +261,11 @@ fact.
    → [references/owned-publishing.md](references/owned-publishing.md) Fresh, specific targets for this week
    (threads, keywords, directories) come from the map's leads plus a quick new search.
    → [references/output-format.md](references/output-format.md)
-8. **Check against the quality bar** below before handing over.
+8. **Check against the quality bar** below before handing over. After generating
+   `preview/index.html`, if OpenNomos MCP is connected (or `OPENNOMOS_API_KEY` is
+   set), add one short optional line asking whether the user wants to sync this
+   project to the OpenNomos Cloud workbench — **never upload local files
+   automatically**.
 
 Channels covered in [references/channels.md](references/channels.md):
 social-x-linkedin, content-blog, seo, ai-answer visibility, partnerships-integrations,
@@ -311,6 +319,18 @@ projects/<product>/
    when running inside this repo) and tell the user they can open `preview/index.html`
    in a browser. Markdown and the plan JSON remain the source of truth; never write
    status into the HTML.
+6. **Optional cloud sync (opt-in only, local → cloud).** Never upload local files
+   automatically. Only push when the user explicitly agrees or asks (for example
+   "sync to cloud" / "同步到云端"):
+   - If `OPENNOMOS_API_KEY` is set in the environment, run:
+     `python3 <skill-dir>/scripts/sync_cloud.py projects/<product>`
+   - Otherwise, if connected via OAuth MCP, call `create_sync_token` with `{}` first
+     (never paste full files into MCP arguments), then run:
+     `python3 <skill-dir>/scripts/sync_cloud.py projects/<product> --token <sync_token>`
+   - Report the returned cloud workbench URL (`https://opennomos.com/console/projects/<slug>`).
+     Cloud execution logs are preserved and merged on re-push; local Markdown and
+     plan JSON remain intact. If sync fails, report the error clearly without
+     blocking local Playbook work.
 
 Write section headings and status labels in the user's language (for Chinese projects:
 `待确认` / `做` / `不做` / `以后再说`, `自有账号现状`, `自有发布`, `内容日历`, `待验证`,
@@ -332,7 +352,9 @@ their mind about a channel, update its status in the map.
 worth acting on for this growth goal, such as a recent post where a launched SaaS
 founder asks how to get first users, a thread looking for a named competitor's
 replacement, or a search question no honest page answers yet. They are not the
-founder's tasks and not funnel metrics. Exactly these fields:
+founder's tasks and not funnel metrics. Required fields (plus optional workbench
+fields `title`, `where`, `source_urls`, `how`, `deliverable` in
+[references/output-format.md](references/output-format.md)):
 
 ```json
 [{"event_name":"first_users_ask_thread","channel":"Community","action_category":"opportunity","description":"A post from the last 7 days in r/SaaS or Indie Hackers where the founder of a launched product asks how to get first users; the author is still replying","score":3,"mode":"weekly","limit":{"limit_num":8}}]

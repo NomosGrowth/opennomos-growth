@@ -102,6 +102,8 @@ Agent 会调用一次 `discover_tools`（或 `list_case_tags`）。调用成功�
 
 执行过程中，每处理一条机会或发出一条帖子就告诉 Agent（「记一条：我按 `incumbent_switch_thread` 回了 <链接>」或「`x_build_log_d2` 发了：<链接>」），它会往计划文件的 `log` 里追加一条，并在 `projects/<产品>/daily/<日期>.md` 记一行。下周再让它跑，它会先更新 brief 和地图（新线索追加，新渠道标「待确认」），再读上周的记录，写新一周。
 
+**可选：一键推送到在线工作台。** 本地文件默认不会自动上传。当你希望把本地生成的 Playbook 放到 [opennomos.com](https://opennomos.com/zh) 在线查看和打卡时，直接对 Agent 说「同步到云端」即可（或手动运行 `python3 skills/opennomos-playbook/scripts/sync_cloud.py projects/<产品>`，支持 `OPENNOMOS_API_KEY` 以及 OAuth 用户通过 MCP `create_sync_token` 签发的短效 Token）。重复推送会自动合并执行日志，不会覆盖你在网页端已勾掉的任务。
+
 > “Skill 装上并能读到”不等于“线上服务已接通”。鉴权或工具调用失败时，Agent 应说清楚，不要编造工具结果，并用公开来源把 Playbook 做完。
 
 ## 安全与边界

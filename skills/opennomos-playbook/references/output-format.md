@@ -257,7 +257,9 @@ Grouped links (product, buyers, competitors/cases, keyword data with date).
 
 Rules describe **opportunity types**, the outside signals worth acting on for this
 growth goal, in channels marked 做. They are not the founder's tasks and not funnel
-metrics. Usually one or more per recurring channel, with exactly these fields:
+metrics. Usually one or more per recurring channel.
+
+Required fields:
 
 - `event_name` — snake_case name of the signal, e.g. `first_users_ask_thread`,
   `competitor_replacement_thread`, `unanswered_search_question`
@@ -273,6 +275,14 @@ metrics. Usually one or more per recurring channel, with exactly these fields:
   loose, generous suggestion, not a cap or a quota: the user may go several times
   over it. Don't shrink the suggested number; no per-hit minute arithmetic.
 - Do **not** include `contribution_enabled`.
+
+Optional workbench fields (recommended — used directly by the OpenNomos Cloud workbench when synced, so each opportunity shows a readable title, clickable evidence links, and one-click copyable copy):
+
+- `title` — concise human-readable opportunity title in the user's language
+- `where` — specific subreddit, X search query, directory, or target list
+- `source_urls` — array of grounded URLs discovered during research (`string[]`)
+- `how` — concrete execution steps (`string[]`)
+- `deliverable` — `{ "format": "reply" | "post" | "outreach" | "listing", "title"?: "...", "body": "<ready-to-copy full copy or template>" }`
 
 A one-off action (submit to one directory, fix one listing) is an asset, not a rule:
 put it in `assets` and on its day in the plan. It is a rule only when such signals keep recurring week after week (e.g.
@@ -316,10 +326,14 @@ actually handled and what came of it.
     "mentions": 0, "visits_30d": null, "signups_30d": null },
   "rules": [
     { "event_name": "incumbent_switch_thread", "channel": "社区", "action_category": "opportunity",
-      "description": "…", "score": 4, "mode": "weekly", "limit": { "limit_num": 10 } }
+      "title": "在竞品切换求助帖中提供真实对比回复",
+      "description": "…", "where": "r/ProductManagement",
+      "source_urls": ["https://…"], "how": ["先回答具体痛点，再附对比页链接"],
+      "deliverable": { "format": "reply", "body": "可直接复制修改的完整回复正文…" },
+      "score": 4, "mode": "weekly", "limit": { "limit_num": 10 } }
   ],
   "content_calendar": [
-    { "post_id": "x_build_log_d1", "channel": "X", "day": "D1", "date": "2026-11-09",
+    { "post_id": "x_build_log_d1", "opportunity_id": "incumbent_switch_thread", "channel": "X", "day": "D1", "date": "2026-11-09",
       "window": "09:00–11:00 PT（待验证）", "format": "thread + screenshot",
       "theme": "week_one_numbers", "hook": "…", "cta": "https://…?utm_campaign=…",
       "materials": ["signup chart screenshot"], "material_assets": [], "draft": "…",
@@ -331,8 +345,10 @@ actually handled and what came of it.
   ],
   "plan": [
     { "day": "D1", "date": "2026-11-09",
-      "items": [ { "event_name": "incumbent_switch_thread", "max_hits": 2,
-                   "where": "r/ProductManagement", "how": "reply with a concrete answer" } ],
+      "items": [ { "event_name": "incumbent_switch_thread", "channel": "社区",
+                   "title": "回复 r/ProductManagement 竞品切换帖", "max_hits": 2,
+                   "where": "r/ProductManagement", "how": "reply with a concrete answer",
+                   "content_draft": "可直接复制发送的回复草稿…" } ],
       "assets": ["fix_trial_cta"],
       "posts": ["x_build_log_d1"],
       "prep": "Comparison page template",
@@ -345,6 +361,9 @@ actually handled and what came of it.
 - `rules` is the same array as the weekly playbook's rule JSON.
 - `plan` has one entry per day, D1–D7. `items[].event_name` must name a rule in
   `rules`; `max_hits` is a loose, generous suggestion; exceeding it is fine.
+  Optional `title` and `content_draft` on each item (and optional `opportunity_id`
+  on `content_calendar` entries) enable rich task cards, one-click copyable drafts,
+  and Daily Plan ↔ Opportunity links when synced to OpenNomos Cloud.
   No minute or hour accounting in the plan.
 - `snapshot` holds the date, the bottleneck, and the measures taken this run for
   this product and goal. Fields are not fixed: include what you measured, omit what

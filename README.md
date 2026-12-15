@@ -102,6 +102,8 @@ See [examples/](examples/) for a full example project.
 
 While you execute through the week, tell the agent what you handled (`"log this one: I replied to <link> for incumbent_switch_thread"`, or `"posted x_build_log_d2: <link>"`). It appends an entry to the plan's `log` and a line to `projects/<product>/daily/<date>.md`. Next week, ask again: the agent refreshes the brief and channel map, reads last week's log, and writes the new week.
 
+**Optional — Push to OpenNomos Cloud workbench.** Local files are never uploaded automatically. Whenever you want to view or track a local project on [opennomos.com](https://opennomos.com/en), tell the agent `"sync to cloud"` (or run `python3 skills/opennomos-playbook/scripts/sync_cloud.py projects/<product>` with `OPENNOMOS_API_KEY`, or `--token` from MCP `create_sync_token` for OAuth users). Re-pushing merges execution logs without overwriting items you already checked off online.
+
 > Installed and readable is not the same as connected. If auth or a tool call fails, the agent should say so, never invent tool results, and continue the Playbook with public sources.
 
 ## Safety & boundaries

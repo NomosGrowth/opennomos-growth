@@ -49,6 +49,14 @@ action (submitting to one directory) is an asset, not a rule.
 - `limit.limit_num`: a loose, generous suggested number of hits for that period; not a cap, and going several times over is fine
 - Do **not** include `contribution_enabled`
 
+Optional workbench fields (recommended for richer display when synced to OpenNomos Cloud):
+
+- `title`: short human-readable title in the user's language
+- `where`: concrete target platform, community, or search query
+- `source_urls`: array of grounded URLs discovered during research
+- `how`: concrete step-by-step execution bullets (`string[]`)
+- `deliverable`: `{ "format": "reply" | "post" | "outreach" | "listing", "title"?: "...", "body": "<ready-to-copy copy>" }`
+
 ## Plan
 
 One entry per day. Each item names a rule; `max_hits` is a loose, generous suggestion;
@@ -56,12 +64,17 @@ exceeding it is fine. No minute or hour accounting.
 
 ```json
 { "day": "D1", "date": "2026-11-09",
-  "items": [ { "event_name": "incumbent_switch_thread", "channel": "Community", "max_hits": 2,
-               "where": "r/ProductManagement", "how": "reply with a concrete answer" } ],
+  "items": [ { "event_name": "incumbent_switch_thread", "channel": "Community",
+               "title": "Reply to competitor-switch threads in r/ProductManagement",
+               "max_hits": 2, "where": "r/ProductManagement",
+               "how": "reply with a concrete answer",
+               "content_draft": "Ready-to-copy reply draft…" } ],
   "assets": [], "posts": ["x_build_log_d1"],
   "prep": "Comparison page template",
   "check": "2 replies posted and logged" }
 ```
+
+`title` and `content_draft` on plan items (as well as `opportunity_id` on `content_calendar` posts) are optional and fully backward-compatible; when present, the OpenNomos Cloud workbench renders one-click copyable drafts and links daily tasks directly to their parent opportunity.
 
 ## Content calendar
 

@@ -212,6 +212,24 @@ is: when you do not know where a signup came from, leave it `unknown`; the brief
 reports that share instead of hiding it. Weekly reviews and watching for new replies are
 not available yet.
 
+## Sync local playbooks to Cloud (optional, opt-in)
+
+When a user works locally with `opennomos-playbook` and explicitly asks to push a
+project to the OpenNomos Cloud workbench (`opennomos.com`), use the one-way push
+endpoint `POST https://service.opennomos.com/v1/sync/push` via the bundled
+zero-dependency script (`sync_cloud.py`) instead of sending large files through
+chat/MCP tool arguments:
+
+- **Never upload local project files automatically** — only push after the user
+  agrees or asks ("sync to cloud" / "同步到云端").
+- **With `OPENNOMOS_API_KEY`**: run
+  `python3 <playbook-skill-dir>/scripts/sync_cloud.py projects/<product>`.
+- **With OAuth MCP (no local API key)**: call `create_sync_token` (`{}`) to mint
+  a short-lived (10-minute) push-only token, then pass it via `--token <sync_token>`
+  to `sync_cloud.py`.
+- Re-pushing updates the cloud artifacts while preserving and deduplicating
+  execution log entries recorded on the web workbench.
+
 ## Connection problems
 
 - `401`: complete OAuth or replace an invalid key. A revoked connection needs fresh authorization. A token that is not a JWT (three dot-separated parts) was issued without `resource`; refresh it with `resource=https://mcp.opennomos.com/mcp`.
